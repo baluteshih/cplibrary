@@ -176,6 +176,9 @@ CompileFlags:
 
 Diagnostics:
   UnusedIncludes: None
+
+InlayHints:
+  Enabled: No
 EOF
 
 echo "=== [5/5] Installing Vim plugins and coc-clangd ==="
