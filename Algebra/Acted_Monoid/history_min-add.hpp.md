@@ -8,7 +8,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"Algebra/Monoid/history_min_with_add.hpp\"\n\ntemplate<typename\
+  bundledCode: "#line 2 \"Algebra/Acted_Monoid/history_min-add.hpp\"\n\ntemplate<typename\
     \ T>\nstruct history_min_add_tag {\n    T v, hv;\n    history_min_add_tag() :\
     \ v(), hv() {}\n    history_min_add_tag(T _v, T _hv) : v(_v), hv(_hv) {}\n   \
     \ history_min_add_tag(T _v) : v(_v), hv(std::min(_v, 0)) {}\n    history_min_add_tag&\
@@ -44,15 +44,15 @@ data:
     \        is >> v.val;\n        return is;\n    }\n};\n"
   dependsOn: []
   isVerificationFile: false
-  path: Algebra/Monoid/history_min_with_add.hpp
+  path: Algebra/Acted_Monoid/history_min-add.hpp
   requiredBy: []
-  timestamp: '2026-11-02 10:56:38+08:00'
+  timestamp: '2026-11-08 20:24:30+08:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
-documentation_of: Algebra/Monoid/history_min_with_add.hpp
+documentation_of: Algebra/Acted_Monoid/history_min-add.hpp
 layout: document
 redirect_from:
-- /library/Algebra/Monoid/history_min_with_add.hpp
-- /library/Algebra/Monoid/history_min_with_add.hpp.html
-title: Algebra/Monoid/history_min_with_add.hpp
+- /library/Algebra/Acted_Monoid/history_min-add.hpp
+- /library/Algebra/Acted_Monoid/history_min-add.hpp.html
+title: Algebra/Acted_Monoid/history_min-add.hpp
 ---

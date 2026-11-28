@@ -333,8 +333,8 @@ data:
   isVerificationFile: false
   path: Tree/centroid_divide_and_conquer.hpp
   requiredBy:
-  - Tree/CentroidTree.hpp
   - Tree/CentroidDS/DistanceSolver.hpp
+  - Tree/CentroidTree.hpp
   timestamp: '2026-11-07 14:46:12+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

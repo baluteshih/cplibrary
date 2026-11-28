@@ -43,10 +43,10 @@ data:
   isVerificationFile: false
   path: Algebra/NullFunc.hpp
   requiredBy:
+  - Sequence/mo_solver.hpp
+  - Tree/CentroidDS/DistanceSolver.hpp
   - Tree/CentroidTree.hpp
   - Tree/centroid_divide_and_conquer.hpp
-  - Tree/CentroidDS/DistanceSolver.hpp
-  - Sequence/mo_solver.hpp
   - Enumerate/bfs_enumerate.hpp
   timestamp: '2026-06-18 20:44:31+08:00'
   verificationStatus: LIBRARY_ALL_AC

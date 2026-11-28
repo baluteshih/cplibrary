@@ -1,7 +1,10 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: String/RollbackRepetition.hpp
+    title: String/RollbackRepetition.hpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -33,7 +36,8 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: String/kmp.hpp
-  requiredBy: []
+  requiredBy:
+  - String/RollbackRepetition.hpp
   timestamp: '2026-11-07 14:46:12+08:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

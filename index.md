@@ -3,6 +3,9 @@ data:
   libraryCategories:
   - name: Algebra/Acted_Monoid
     pages:
+    - icon: ':warning:'
+      path: Algebra/Acted_Monoid/history_min-add.hpp
+      title: Algebra/Acted_Monoid/history_min-add.hpp
     - icon: ':heavy_check_mark:'
       path: Algebra/Acted_Monoid/min_v-add.hpp
       title: Algebra/Acted_Monoid/min_v-add.hpp
@@ -45,9 +48,6 @@ data:
     - icon: ':heavy_check_mark:'
       path: Algebra/Monoid/concept.hpp
       title: Algebra/Monoid/concept.hpp
-    - icon: ':warning:'
-      path: Algebra/Monoid/history_min_with_add.hpp
-      title: Algebra/Monoid/history_min_with_add.hpp
     - icon: ':heavy_check_mark:'
       path: Algebra/Monoid/linear_transform.hpp
       title: Algebra/Monoid/linear_transform.hpp
@@ -537,6 +537,9 @@ data:
       title: Sequence/same_position.hpp
   - name: String
     pages:
+    - icon: ':warning:'
+      path: String/RollbackRepetition.hpp
+      title: String/RollbackRepetition.hpp
     - icon: ':heavy_check_mark:'
       path: String/RollingHash.hpp
       title: String/RollingHash.hpp

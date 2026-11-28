@@ -49,8 +49,8 @@ data:
   isVerificationFile: false
   path: Algebra/Monoid/sum_and_size.hpp
   requiredBy:
-  - Algebra/Acted_Monoid/sum_and_size-linear_transform.hpp
   - Algebra/Acted_Monoid/sum_and_size-add.hpp
+  - Algebra/Acted_Monoid/sum_and_size-linear_transform.hpp
   timestamp: '2026-10-03 12:08:22+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
