@@ -1,0 +1,17 @@
+title: cplibrary
+description: A personal competitive programming library.
+url: https://baluteshih.github.io
+baseurl: /cplibrary
+repository: baluteshih/cplibrary
+source_branch: main
+theme: null
+plugins: []
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - not_ready
+  - docs/problems

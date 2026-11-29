@@ -1,0 +1,28 @@
+---
+layout: page
+title: Tests
+section: tests
+permalink: /tests/
+---
+<div class="page-heading"><h1>Tests</h1><p class="lead">Verification programs grouped by directory.</p></div>
+{% assign tests = site.pages | where: 'layout', 'document' | where: 'data.isVerificationFile', true %}
+{% assign passed = tests | where: 'data.verificationStatus', 'TEST_ACCEPTED' | size %}
+{% assign failed = tests | where: 'data.verificationStatus', 'TEST_WRONG_ANSWER' | size %}
+{% assign pending = tests.size | minus: passed | minus: failed %}
+<section class="test-summary" aria-labelledby="test-summary-heading">
+  <h2 id="test-summary-heading">Summary</h2>
+  <div class="test-summary-controls" role="group" aria-label="Filter tests by status">
+    <button data-test-filter="all" aria-pressed="true"><span>All</span><strong>{{ tests.size }}</strong></button>
+    <button data-test-filter="passed" aria-pressed="false"><span><span class="status-pass" aria-hidden="true">✓</span> Passed</span><strong>{{ passed }}</strong></button>
+    <button data-test-filter="failed" aria-pressed="false"><span><span class="status-fail" aria-hidden="true">×</span> Failed</span><strong>{{ failed }}</strong></button>
+    <button data-test-filter="pending" aria-pressed="false"><span><span class="status-unknown" aria-hidden="true">○</span> Pending</span><strong>{{ pending }}</strong></button>
+  </div>
+  {% if tests.size > 0 %}
+  <div class="test-status-bar" role="img" aria-label="{{ passed }} passed, {{ failed }} failed, {{ pending }} pending out of {{ tests.size }} tests">
+    <span class="bar-passed" style="width:{{ passed | times: 100.0 | divided_by: tests.size }}%"></span><span class="bar-failed" style="width:{{ failed | times: 100.0 | divided_by: tests.size }}%"></span><span class="bar-pending" style="width:{{ pending | times: 100.0 | divided_by: tests.size }}%"></span>
+  </div>
+  {% endif %}
+  <p class="status-note">Verification-helper records; pending means no current result. Select a status to filter the files below.</p>
+</section>
+<section class="catalog-section"><div class="section-heading"><h2 id="catalog">Files</h2><a href="{{ '/' | relative_url }}">Library</a></div>{% include catalog.html kind='tests' %}</section>
+<p id="test-filter-message" class="status-note" role="status">Showing {{ tests.size }} of {{ tests.size }} tests.</p>

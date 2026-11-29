@@ -31,6 +31,9 @@ jobs:
     - name: Generate custom testcases
       run: python3 .verify-helper/generate_custom_tests.py
 
+    - name: Prepare documentation metadata
+      run: python3 .verify-helper/prepare_docs.py
+
     - name: Run tests
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

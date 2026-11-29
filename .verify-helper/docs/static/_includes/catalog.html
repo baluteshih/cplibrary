@@ -1,0 +1,19 @@
+{% assign homepage = site.pages | where: 'layout', 'toppage' | first %}
+{% if include.kind == 'tests' %}{% assign categories = homepage.data.verificationCategories %}{% else %}{% assign categories = homepage.data.libraryCategories %}{% endif %}
+<div class="catalog-grid">
+{% assign categories = categories | sort: 'name' %}
+{% if include.kind == 'tests' %}
+{% assign groups = categories | group_by_exp: 'category', 'site.data.test_groups[category.name] | default: category.name' %}
+{% else %}
+{% assign groups = categories | group_by: 'name' %}
+{% endif %}
+{% assign groups = groups | sort: 'name' %}
+{% for group in groups %}
+{% assign entries = '' | split: ',' %}
+{% for category in group.items %}{% assign entries = entries | concat: category.pages %}{% endfor %}
+{% assign entries = entries | sort: 'path' %}
+<section class="category-card" id="category-{% if group.name == '.' %}root{% else %}{{ group.name | slugify }}{% endif %}" data-category="{{ group.name | escape }}"><h3><span class="folder-icon">▱</span>{{ group.name | escape }}<span class="count">{{ entries.size }}</span></h3><ul>
+{% for item in entries %}
+<li{% if include.kind == 'tests' %} data-test-status="{% case item.icon %}{% when ':heavy_check_mark:' %}passed{% when ':x:' %}failed{% else %}pending{% endcase %}"{% endif %}><a href="{{ item.path | append: '.html' | relative_url }}"><span class="file-name">{{ item.title | split: '/' | last | escape }}</span><span class="status-icon" title="{{ item.icon | escape }}">{% include status-icon.html icon=item.icon %}</span><small>{{ item.path | escape }}</small></a></li>
+{% endfor %}</ul></section>
+{% endfor %}</div>

@@ -1,0 +1,71 @@
+# Repository-relative file paths or glob patterns. Patterns are case-sensitive.
+# Use * for one path component and ** for any number of directories.
+# Matching rules are combined. Edit this file, then rebuild the documentation.
+
+"DataStructure/*SegmentTree.hpp":
+  - 線段樹
+  - segment tree
+  - segtree
+  - 區間查詢
+
+"DataStructure/ZkwSegmentTree.hpp":
+  - 迭代線段樹
+  - iterative
+
+"DataStructure/PointerSegmentTree.hpp":
+  - 指標
+  - 動態
+  - 可持久化
+  - pointer
+  - dynamic
+  - persistent
+
+"DataStructure/BIT.hpp":
+  - 樹狀陣列
+  - BIT
+  - fenwick
+
+"DataStructure/*DisjointSet.hpp":
+  - 並查集
+  - DSU
+  - disjoint set union
+
+"DataStructure/*Unionfind.hpp":
+  - 並查集
+  - DSU
+  - disjoint set union
+
+"Geometry/*[Cc]onvex*.hpp":
+  - 凸包
+  - convex hull
+
+"Geometry/half_plane*.hpp":
+  - 半平面交
+  - HPI
+  - half plane intersection
+
+"Geometry/*circle*.hpp":
+  - 圓
+  - circle
+
+"Geometry/polygon.hpp":
+  - 多邊形
+  - polygon
+
+"Graph/Dijkstra.hpp":
+  - 最短路
+  - shortest path
+
+"Flow/**/*.hpp":
+  - 網路流
+  - 最大流
+  - 最小費用流
+
+"String/sais.hpp":
+  - 後綴
+  - suffix array
+
+"Geometry/rotating*.hpp":
+  - 旋轉
+  - 掃描線
+  - rotating sweep

@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Prepare documentation metadata for local preview and CI. Does not run tests."""
+import json
+from pathlib import Path
+
+import yaml
+
+
+def test_groups(root):
+    test_root = root / 'test'
+    groups = {}
+    directories = {p.parent for p in test_root.rglob('*.test.cpp') if '.tmt' not in p.relative_to(test_root).parts}
+    for directory in sorted(directories):
+        owner = directory
+        while owner != test_root:
+            if (owner / '.tmt').is_dir():
+                groups[directory.relative_to(root).as_posix()] = owner.parent.relative_to(root).as_posix()
+                break
+            owner = owner.parent
+    return groups
+
+
+def search_aliases(root):
+    config = root / '.verify-helper/docs/aliases.yml'
+    rules = yaml.safe_load(config.read_text(encoding='utf-8'))
+    if rules is None:
+        return {}
+    if not isinstance(rules, dict):
+        raise ValueError(f'{config}: expected a mapping of file patterns to keyword lists')
+    aliases = {}
+    for pattern, keywords in rules.items():
+        if not isinstance(pattern, str) or not pattern or Path(pattern).is_absolute() or '..' in Path(pattern).parts:
+            raise ValueError(f'{config}: expected a repository-relative file pattern, got {pattern!r}')
+        if not isinstance(keywords, list) or any(not isinstance(word, str) or not word.strip() for word in keywords):
+            raise ValueError(f'{config}: {pattern!r} must contain a list of nonempty strings')
+        for path in sorted(root.glob(pattern)):
+            if path.is_file():
+                key = path.relative_to(root).as_posix()
+                aliases[key] = list(dict.fromkeys(aliases.get(key, []) + keywords))
+    return aliases
+
+
+def prepare_docs(root):
+    # Read and validate user configuration before writing generated data.
+    data = {'test_groups': test_groups(root), 'search_aliases': search_aliases(root)}
+    directory = root / '.verify-helper/docs/static/_data'
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, values in data.items():
+        destination = directory / f'{name}.json'
+        content = json.dumps(values, indent=2, sort_keys=True, ensure_ascii=False) + '\n'
+        if not destination.exists() or destination.read_text(encoding='utf-8') != content:
+            destination.write_text(content, encoding='utf-8')
+    print(f'Documentation metadata: {len(data["test_groups"])} grouped test directories, '
+          f'{len(data["search_aliases"])} files with search aliases.')
+
+
+if __name__ == '__main__':
+    prepare_docs(Path(__file__).resolve().parent.parent)
