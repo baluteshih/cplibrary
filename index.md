@@ -45,6 +45,9 @@ data:
       title: Algebra/size_value.hpp
   - name: Algebra/Monoid
     pages:
+    - icon: ':warning:'
+      path: Algebra/Monoid/and_v.hpp
+      title: Algebra/Monoid/and_v.hpp
     - icon: ':heavy_check_mark:'
       path: Algebra/Monoid/concept.hpp
       title: Algebra/Monoid/concept.hpp
@@ -60,6 +63,9 @@ data:
     - icon: ':warning:'
       path: Algebra/Monoid/mul_v.hpp
       title: Algebra/Monoid/mul_v.hpp
+    - icon: ':warning:'
+      path: Algebra/Monoid/or_v.hpp
+      title: Algebra/Monoid/or_v.hpp
     - icon: ':heavy_check_mark:'
       path: Algebra/Monoid/reversable_linear_transform.hpp
       title: Algebra/Monoid/reversable_linear_transform.hpp

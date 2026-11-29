@@ -41,9 +41,9 @@ data:
   isVerificationFile: false
   path: Algebra/Tag/add_tag.hpp
   requiredBy:
-  - Algebra/Acted_Monoid/sum_and_size-add.hpp
-  - Algebra/Acted_Monoid/sum_v-add.hpp
   - Algebra/Acted_Monoid/min_v-add.hpp
+  - Algebra/Acted_Monoid/sum_v-add.hpp
+  - Algebra/Acted_Monoid/sum_and_size-add.hpp
   timestamp: '2026-11-02 10:56:38+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
