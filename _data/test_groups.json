@@ -1,0 +1,17 @@
+{
+  "test/0_custom/bounded_flow": "test/0_custom",
+  "test/0_custom/circle-coverage": "test/0_custom",
+  "test/0_custom/convex-hull-3d": "test/0_custom",
+  "test/0_custom/convex-hull-3d-distance": "test/0_custom",
+  "test/0_custom/convex-hulls": "test/0_custom",
+  "test/0_custom/convex-line-intersection": "test/0_custom",
+  "test/0_custom/convex-minkowski": "test/0_custom",
+  "test/0_custom/convex-queries": "test/0_custom",
+  "test/0_custom/half-plane-intersection": "test/0_custom",
+  "test/0_custom/max_bounded_flow": "test/0_custom",
+  "test/0_custom/min_bounded_flow": "test/0_custom",
+  "test/0_custom/polygon-containment": "test/0_custom",
+  "test/0_custom/polygon-cover": "test/0_custom",
+  "test/0_custom/polygon-outline": "test/0_custom",
+  "test/4_codeforces/106033E": "test/4_codeforces"
+}

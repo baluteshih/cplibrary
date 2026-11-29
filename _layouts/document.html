@@ -1,11 +1,11 @@
 ---
 layout: page
 ---
-
-{% include document_header.html %}
-
-{{ content }}
-
-{% include document_body.html %}
-
-{% include document_footer.html %}
+<div class="breadcrumb"><a href="{{ '/' | relative_url }}">Library</a><span>/</span>{% if page.data.isVerificationFile %}<a href="{{ '/tests/' | relative_url }}">Tests</a><span>/</span>{% endif %}{{ page.data.path | split: '/' | first | escape }}</div>
+<div class="document-heading"><h1>{{ page.title | split: '/' | last | escape }}</h1><p class="file-path">{{ page.data.path | escape }}</p><div class="document-meta"><span class="badge">{% include status-icon.html icon=page.data._verificationStatusIcon %} {{ page.data.verificationStatus | escape }}</span><a href="https://github.com/{{ site.repository }}/blob/{{ site.source_branch }}/{{ page.data.path | escape }}">GitHub ↗</a></div>{% if page.data.attributes.PROBLEM contains "://" %}<a class="problem-link" href="{{ page.data.attributes.PROBLEM | escape }}">Problem ↗</a>{% elsif page.data.attributes.PROBLEM %}<p class="status-note">Local problem · {{ page.data.attributes.PROBLEM | escape }}</p>{% endif %}</div>
+<div class="prose document-prose">{{ content }}</div>
+<section class="code-section"><div class="section-heading"><h2 id="code">Code</h2><div class="code-controls"><div class="code-tabs" role="group" aria-label="Code version"><button data-code="original" aria-pressed="true">Source</button><button data-code="bundled" aria-pressed="false">Bundled</button></div><button id="copy-code">Copy</button></div></div><div data-panel="original" id="unbundled">{% include highlight.html extension=page.data._pathExtension content=page.data.code %}</div><div data-panel="bundled" id="bundled" hidden>{% include highlight.html extension=page.data._pathExtension content=page.data.bundledCode %}</div><p id="copy-message" role="status"></p></section>
+{% include relations.html title='Verified with' entries=page.data._extendedVerifiedWith %}
+{% include relations.html title='Depends on' entries=page.data._extendedDependsOn %}
+{% include relations.html title='Required by' entries=page.data._extendedRequiredBy %}
+<p class="timestamp">Last updated · {{ page.data.timestamp | escape }}</p>

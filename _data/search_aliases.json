@@ -1,0 +1,119 @@
+{
+  "DataStructure/BIT.hpp": [
+    "樹狀陣列",
+    "BIT",
+    "fenwick"
+  ],
+  "DataStructure/DisjointSet.hpp": [
+    "並查集",
+    "DSU",
+    "disjoint set union"
+  ],
+  "DataStructure/PointerSegmentTree.hpp": [
+    "線段樹",
+    "segment tree",
+    "segtree",
+    "區間查詢",
+    "指標",
+    "動態",
+    "可持久化",
+    "pointer",
+    "dynamic",
+    "persistent"
+  ],
+  "DataStructure/PotentialDisjointSet.hpp": [
+    "並查集",
+    "DSU",
+    "disjoint set union"
+  ],
+  "DataStructure/SegmentTree.hpp": [
+    "線段樹",
+    "segment tree",
+    "segtree",
+    "區間查詢"
+  ],
+  "DataStructure/ZkwSegmentTree.hpp": [
+    "線段樹",
+    "segment tree",
+    "segtree",
+    "區間查詢",
+    "迭代線段樹",
+    "iterative"
+  ],
+  "Flow/Dinic.hpp": [
+    "網路流",
+    "最大流",
+    "最小費用流"
+  ],
+  "Flow/bounded_cost_circulation.hpp": [
+    "網路流",
+    "最大流",
+    "最小費用流"
+  ],
+  "Flow/bounded_flow.hpp": [
+    "網路流",
+    "最大流",
+    "最小費用流"
+  ],
+  "Flow/min_cost_circulation.hpp": [
+    "網路流",
+    "最大流",
+    "最小費用流"
+  ],
+  "Flow/min_cost_circulation_old.hpp": [
+    "網路流",
+    "最大流",
+    "最小費用流"
+  ],
+  "Flow/min_cost_max_flow.hpp": [
+    "網路流",
+    "最大流",
+    "最小費用流"
+  ],
+  "Geometry/circle.hpp": [
+    "圓",
+    "circle"
+  ],
+  "Geometry/circle_cover.hpp": [
+    "圓",
+    "circle"
+  ],
+  "Geometry/convex.hpp": [
+    "凸包",
+    "convex hull"
+  ],
+  "Geometry/convexHull3D.hpp": [
+    "凸包",
+    "convex hull"
+  ],
+  "Geometry/half_plane_intersection.hpp": [
+    "半平面交",
+    "HPI",
+    "half plane intersection"
+  ],
+  "Geometry/minimum_enclosing_circle.hpp": [
+    "圓",
+    "circle"
+  ],
+  "Geometry/outerTangentBetweenConvex.hpp": [
+    "凸包",
+    "convex hull"
+  ],
+  "Geometry/polygon.hpp": [
+    "多邊形",
+    "polygon"
+  ],
+  "Geometry/rotating_sweepline.hpp": [
+    "旋轉",
+    "掃描線",
+    "rotating sweep"
+  ],
+  "Graph/Dijkstra.hpp": [
+    "最短路",
+    "shortest path"
+  ],
+  "String/sais.hpp": [
+    "後綴",
+    "suffix array"
+  ]
+}
