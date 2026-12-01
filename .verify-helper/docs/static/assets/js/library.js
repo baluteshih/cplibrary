@@ -151,7 +151,7 @@
     message.textContent = hits.length ? `${hits.length} results${hits.length > 30 ? " (showing 30)" : ""}` : 'No results. Try a shorter query or another search scope.';
     hits.slice(0,30).forEach(({item}) => {
       const a=document.createElement('a'); a.href=item.url;
-      const title=document.createElement('strong'); title.textContent=item.title.split('/').pop();
+      const title=document.createElement('strong'); title.textContent=item.title===item.path?item.title.split('/').pop():item.title;
       const path=document.createElement('small'); path.textContent=`${item.kind === 'tests' ? 'TEST' : 'LIBRARY'} · ${item.path}`;
       const summary=document.createElement('p'); summary.textContent=item.summary.slice(0,110);
       a.append(title,path,summary); results.append(a);
