@@ -2,19 +2,19 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Sequence/monge_k_link_shortest_path.hpp
     title: Fixed-Link Shortest Path in Monge Graphs
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/LARSCH.test.cpp
     title: test/0_custom/LARSCH.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/0_custom/monge_k_link_shortest_path.test.cpp
     title: test/0_custom/monge_k_link_shortest_path.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://noshi91.hatenablog.com/entry/2023/02/18/005856
@@ -106,10 +106,10 @@ data:
   requiredBy:
   - Sequence/monge_k_link_shortest_path.hpp
   timestamp: '2026-12-01 19:50:27+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/0_custom/LARSCH.test.cpp
   - test/0_custom/monge_k_link_shortest_path.test.cpp
+  - test/0_custom/LARSCH.test.cpp
 documentation_of: Sequence/LARSCH.hpp
 layout: document
 title: LARSCH

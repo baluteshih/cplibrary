@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Sequence/LARSCH.hpp
     title: LARSCH
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Sequence/SMAWK.hpp
     title: SMAWK
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Sequence/monge_k_link_shortest_path.hpp
     title: Fixed-Link Shortest Path in Monge Graphs
   - icon: ':question:'
@@ -15,9 +15,9 @@ data:
     title: assumption.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/aplusb
@@ -117,28 +117,29 @@ data:
     \    };\n    auto finish = [&](ST cost, std::vector<int> p) -> std::pair<ST, std::vector<int>>\
     \ {\n        return {minimize ? cost : -cost, std::move(p)};\n    };\n\n    if\
     \ (k == 1) return finish(weight(0, n), {0, n});\n    if (k == n) {\n        std::vector<int>\
-    \ all(n + 1);\n        std::iota(all.begin(), all.end(), 0);\n        return finish(path_weight(all),\
-    \ std::move(all));\n    }\n\n    auto extreme_path = [&](int u, int t, ST charge,\
-    \ auto cmp) -> std::vector<int> {\n        int m = t - u;\n        std::vector<CT>\
-    \ dp(m + 1, CT(0));\n        std::vector<int> pre(m + 1, -1), path;\n        LARSCH\
-    \ solver(m, [&](int i, int j) -> CT {\n            return dp[j] + CT(weight(u\
-    \ + j, u + i)) + CT(charge);\n        }, cmp);\n        for (int i = 1; i <= m;\
-    \ ++i) {\n            int j = solver.query(i);\n            pre[i] = j;\n    \
-    \        dp[i] = dp[j] + CT(weight(u + j, u + i)) + CT(charge);\n        }\n \
-    \       for (int x = m; x != -1; x = pre[x]) path.push_back(u + x);\n        std::reverse(path.begin(),\
-    \ path.end());\n        return path;\n    };\n\n    auto one_edge_update = [&](const\
-    \ std::vector<int> &path, int delta) -> std::pair<ST, std::vector<int>> {\n  \
-    \      int r = int(path.size()) - 1, u = path[0], t = path[r], nr = r + delta;\n\
-    \        assert(1 <= nr && nr <= t - u);\n        std::vector<std::vector<int>>\
-    \ lv(nr + 1), lp(nr + 1);\n        lv[0] = {u};\n        std::vector<ST> cur_d\
-    \ = {ST(0)};\n        for (int lay = 1; lay <= nr; ++lay) {\n            const\
-    \ auto &X = lv[lay - 1];\n            int yl = (lay == nr ? t : delta == 1 ? std::max(path[lay\
-    \ - 1], u + 1) : path[lay]);\n            int yr = (lay == nr ? t : delta == 1\
-    \ ? std::min(path[lay], t - 1) : path[lay + 1]);\n            int xn = int(X.size()),\
-    \ y_off = 0;\n            auto &V = lv[lay], &P = lp[lay];\n            std::vector<ST>\
-    \ nd;\n            V.reserve(yr - yl + 1), P.reserve(yr - yl + 1), nd.reserve(yr\
-    \ - yl + 1);\n            if (X.back() == yl) {\n                if (xn >= 2)\
-    \ {\n                    int bc = 0;\n                    ST bv = cur_d[0] + weight(X[0],\
+    \ all(n + 1);\n        std::iota(all.begin(), all.end(), 0);\n        ST total\
+    \ = path_weight(all);\n        return finish(total, std::move(all));\n    }\n\n\
+    \    auto extreme_path = [&](int u, int t, ST charge, auto cmp) -> std::vector<int>\
+    \ {\n        int m = t - u;\n        std::vector<CT> dp(m + 1, CT(0));\n     \
+    \   std::vector<int> pre(m + 1, -1), path;\n        LARSCH solver(m, [&](int i,\
+    \ int j) -> CT {\n            return dp[j] + CT(weight(u + j, u + i)) + CT(charge);\n\
+    \        }, cmp);\n        for (int i = 1; i <= m; ++i) {\n            int j =\
+    \ solver.query(i);\n            pre[i] = j;\n            dp[i] = dp[j] + CT(weight(u\
+    \ + j, u + i)) + CT(charge);\n        }\n        for (int x = m; x != -1; x =\
+    \ pre[x]) path.push_back(u + x);\n        std::reverse(path.begin(), path.end());\n\
+    \        return path;\n    };\n\n    auto one_edge_update = [&](const std::vector<int>\
+    \ &path, int delta) -> std::pair<ST, std::vector<int>> {\n        int r = int(path.size())\
+    \ - 1, u = path[0], t = path[r], nr = r + delta;\n        assert(1 <= nr && nr\
+    \ <= t - u);\n        std::vector<std::vector<int>> lv(nr + 1), lp(nr + 1);\n\
+    \        lv[0] = {u};\n        std::vector<ST> cur_d = {ST(0)};\n        for (int\
+    \ lay = 1; lay <= nr; ++lay) {\n            const auto &X = lv[lay - 1];\n   \
+    \         int yl = (lay == nr ? t : delta == 1 ? std::max(path[lay - 1], u + 1)\
+    \ : path[lay]);\n            int yr = (lay == nr ? t : delta == 1 ? std::min(path[lay],\
+    \ t - 1) : path[lay + 1]);\n            int xn = int(X.size()), y_off = 0;\n \
+    \           auto &V = lv[lay], &P = lp[lay];\n            std::vector<ST> nd;\n\
+    \            V.reserve(yr - yl + 1), P.reserve(yr - yl + 1), nd.reserve(yr - yl\
+    \ + 1);\n            if (X.back() == yl) {\n                if (xn >= 2) {\n \
+    \                   int bc = 0;\n                    ST bv = cur_d[0] + weight(X[0],\
     \ yl);\n                    for (int col = 1; col < xn - 1; ++col)\n         \
     \               if (ST v = cur_d[col] + weight(X[col], yl); v < bv) bv = v, bc\
     \ = col;\n                    V.push_back(yl), P.push_back(bc), nd.push_back(bv);\n\
@@ -186,22 +187,23 @@ data:
     \ std::less_equal<>());\n                L += int(p_min[id].size()) - 1, U +=\
     \ int(p_max[id].size()) - 1;\n            }\n        }\n        if (L <= k &&\
     \ k <= U) {\n            if (b == 1) {\n                auto ans_p = monge_path_exchange(p_min[0],\
-    \ p_max[0], k);\n                return finish(path_weight(ans_p), std::move(ans_p));\n\
-    \            }\n        } else {\n            bool add = (U < k);\n          \
-    \  auto &ps = add ? p_max : p_min;\n            auto [nc, w0] = adjust(bounds,\
-    \ ps, add ? 1 : -1, add ? k - U : L - k);\n            charge = nc;\n        \
-    \    if (b == 1) return finish(w0, std::move(ps[0]));\n        }\n    }\n    assert(false);\n\
-    \    return finish(ST(0), {});\n}\n#line 5 \"test/0_custom/monge_k_link_shortest_path.test.cpp\"\
-    \n\nvoid test() {\n    std::mt19937_64 rng(880301);\n\n    // 1. Paper Example\
-    \ (Table 2, Section 3.3):\n    //    k = 4, w(i, j) = (x[j] - x[i])^2, x = {0,\
-    \ 1, 2, 9, 10, 11, 12, 13, 14}\n    {\n        std::vector<long long> x = {0,\
-    \ 1, 2, 9, 10, 11, 12, 13, 14};\n        auto w = [&](int i, int j) {\n      \
-    \      long long d = x[j] - x[i];\n            return d * d;\n        };\n   \
-    \     auto [cost, path] = monge_k_link_shortest_path(8, 4, w);\n        assert(cost\
-    \ == 66);\n        assert(int(path.size()) == 5 && path.front() == 0 && path.back()\
-    \ == 8);\n        long long check = 0;\n        for (int i = 0; i < 4; ++i) {\n\
-    \            assert(path[i] < path[i + 1]);\n            check += w(path[i], path[i\
-    \ + 1]);\n        }\n        assert(check == cost);\n    }\n\n    // 2. Exhaustive\
+    \ p_max[0], k);\n                ST total = path_weight(ans_p);\n            \
+    \    return finish(total, std::move(ans_p));\n            }\n        } else {\n\
+    \            bool add = (U < k);\n            auto &ps = add ? p_max : p_min;\n\
+    \            auto [nc, w0] = adjust(bounds, ps, add ? 1 : -1, add ? k - U : L\
+    \ - k);\n            charge = nc;\n            if (b == 1) return finish(w0, std::move(ps[0]));\n\
+    \        }\n    }\n    assert(false);\n    return finish(ST(0), {});\n}\n#line\
+    \ 5 \"test/0_custom/monge_k_link_shortest_path.test.cpp\"\n\nvoid test() {\n \
+    \   std::mt19937_64 rng(880301);\n\n    // 1. Paper Example (Table 2, Section\
+    \ 3.3):\n    //    k = 4, w(i, j) = (x[j] - x[i])^2, x = {0, 1, 2, 9, 10, 11,\
+    \ 12, 13, 14}\n    {\n        std::vector<long long> x = {0, 1, 2, 9, 10, 11,\
+    \ 12, 13, 14};\n        auto w = [&](int i, int j) {\n            long long d\
+    \ = x[j] - x[i];\n            return d * d;\n        };\n        auto [cost, path]\
+    \ = monge_k_link_shortest_path(8, 4, w);\n        assert(cost == 66);\n      \
+    \  assert(int(path.size()) == 5 && path.front() == 0 && path.back() == 8);\n \
+    \       long long check = 0;\n        for (int i = 0; i < 4; ++i) {\n        \
+    \    assert(path[i] < path[i + 1]);\n            check += w(path[i], path[i +\
+    \ 1]);\n        }\n        assert(check == cost);\n    }\n\n    // 2. Exhaustive\
     \ small n & all k in [1, n]:\n    //    Compare against O(n^2 k) brute-force DP\
     \ across:\n    //    - random concave Monge graphs (with heavy ties / collinearity)\n\
     \    //    - degenerate all-zero / linear / constant-slope graphs (maximum collinearity)\n\
@@ -372,8 +374,8 @@ data:
   isVerificationFile: true
   path: test/0_custom/monge_k_link_shortest_path.test.cpp
   requiredBy: []
-  timestamp: '2026-12-01 19:50:27+08:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-01 20:40:18+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/0_custom/monge_k_link_shortest_path.test.cpp
 layout: document

@@ -514,7 +514,7 @@ data:
       title: Polynomial/shift.hpp
   - name: Sequence
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Sequence/LARSCH.hpp
       title: LARSCH
     - icon: ':heavy_check_mark:'
@@ -523,7 +523,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Sequence/MonotoneConvex1D1D.hpp
       title: Monotone Convex 1D/1D DP
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Sequence/SMAWK.hpp
       title: SMAWK
     - icon: ':heavy_check_mark:'
@@ -544,7 +544,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Sequence/mo_solver.hpp
       title: Sequence/mo_solver.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Sequence/monge_k_link_shortest_path.hpp
       title: Fixed-Link Shortest Path in Monge Graphs
     - icon: ':heavy_check_mark:'
@@ -641,7 +641,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/0_custom/OfflineBichromaticNearest.test.cpp
       title: test/0_custom/OfflineBichromaticNearest.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/0_custom/monge_k_link_shortest_path.test.cpp
       title: test/0_custom/monge_k_link_shortest_path.test.cpp
     - icon: ':heavy_check_mark:'

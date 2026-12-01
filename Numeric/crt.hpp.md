@@ -68,8 +68,8 @@ data:
   isVerificationFile: false
   path: Numeric/crt.hpp
   requiredBy:
-  - Misc/bigint.hpp
   - Convolution/convolution.hpp
+  - Misc/bigint.hpp
   timestamp: '2026-02-27 19:30:58+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

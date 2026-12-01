@@ -63,8 +63,8 @@ data:
   isVerificationFile: false
   path: Numeric/factor_transform.hpp
   requiredBy:
-  - Convolution/lcm_convolution.hpp
   - Convolution/gcd_convolution.hpp
+  - Convolution/lcm_convolution.hpp
   timestamp: '2026-06-18 21:28:00+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

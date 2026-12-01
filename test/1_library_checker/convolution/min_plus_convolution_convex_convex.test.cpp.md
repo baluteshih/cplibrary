@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Sequence/SMAWK.hpp
     title: SMAWK
   - icon: ':question:'
