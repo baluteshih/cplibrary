@@ -12,16 +12,16 @@ struct LARSCH {
     struct Node {
         int r0, step, n, cur = 0, pushed = 0, state = 0;
         std::vector<int> cols;
-        Node(int r0, int step, int n) : r0(r0), step(step), n(n) {}
+        Node(int _r0, int _step, int _n) : r0(_r0), step(_step), n(_n) {}
     };
     F f;
     Compare comp;
     std::vector<Node> nodes;
 
-    LARSCH(int n, F f, Compare comp = Compare(), int r0 = 1)
-        : f(std::move(f)), comp(std::move(comp)) {
-        assert(n >= 0);
-        for (int step = 1, rn = n; rn > 0; rn /= 2) {
+    LARSCH(int _n, F _f, Compare _comp = Compare(), int _r0 = 1)
+        : f(std::move(_f)), comp(std::move(_comp)) {
+        assert(_n >= 0);
+        for (int r0 = _r0, step = 1, rn = _n; rn > 0; rn /= 2) {
             nodes.emplace_back(r0, step, rn);
             if (rn == 1) break;
             r0 += step, step *= 2;

@@ -14,9 +14,9 @@ struct MonotoneConcave1D1D {
     Compare comp;
     std::vector<std::pair<int, int>> stk; // {col, expire_row}, strictly decreasing expire_row
 
-    MonotoneConcave1D1D(int n, F f, Compare comp = Compare(), int r0 = 1)
-        : r0(r0), cur(r0), r_end(r0 + n), f(std::move(f)), comp(std::move(comp)) {
-        assert(n >= 0);
+    MonotoneConcave1D1D(int _n, F _f, Compare _comp = Compare(), int _r0 = 1)
+        : r0(_r0), cur(_r0), r_end(_r0 + _n), f(std::move(_f)), comp(std::move(_comp)) {
+        assert(_n >= 0);
     }
 
     void push(int col) {

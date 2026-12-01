@@ -14,9 +14,9 @@ struct MonotoneConvex1D1D {
     Compare comp;
     std::deque<std::pair<int, int>> dq; // {col, start_row}
 
-    MonotoneConvex1D1D(int n, F f, Compare comp = Compare(), int r0 = 1)
-        : r0(r0), cur(r0), r_end(r0 + n), f(std::move(f)), comp(std::move(comp)) {
-        assert(n >= 0);
+    MonotoneConvex1D1D(int _n, F _f, Compare _comp = Compare(), int _r0 = 1)
+        : r0(_r0), cur(_r0), r_end(_r0 + _n), f(std::move(_f)), comp(std::move(_comp)) {
+        assert(_n >= 0);
     }
 
     void push(int col) {
