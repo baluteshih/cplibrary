@@ -14,6 +14,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: Misc/BigInteger.hpp
     title: BigInteger
+  - icon: ':x:'
+    path: Misc/BinaryBigInteger.hpp
+    title: BinaryBigInteger
   - icon: ':heavy_check_mark:'
     path: Numbers/bell_number.hpp
     title: Numbers/bell_number.hpp
@@ -38,7 +41,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Polynomial/Bostan_Mori.hpp
     title: Polynomial/Bostan_Mori.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Polynomial/NTT.hpp
     title: Polynomial/NTT.hpp
   - icon: ':heavy_check_mark:'
@@ -63,12 +66,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
+  - icon: ':x:'
+    path: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - icon: ':x:'
+    path: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+  - icon: ':x:'
+    path: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/convolution/convolution.test.cpp
     title: test/1_library_checker/convolution/convolution.test.cpp
@@ -138,9 +150,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
     title: test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/atcoder/ac-library
@@ -255,8 +267,9 @@ data:
   - Convolution/OnlineConvolution.hpp
   - Convolution/convolution.hpp
   - Misc/BigInteger.hpp
+  - Misc/BinaryBigInteger.hpp
   timestamp: '2026-05-29 21:39:52+08:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k.test.cpp
   - test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp
@@ -281,7 +294,10 @@ data:
   - test/1_library_checker/convolution/convolution.test.cpp
   - test/1_library_checker/convolution/convolution_online.test.cpp
   - test/1_library_checker/convolution/convolution_mod_1000000007.test.cpp
+  - test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
+  - test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/division_of_big_integers.test.cpp
   - test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
 documentation_of: Numeric/internal_primitive_root.hpp
