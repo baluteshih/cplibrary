@@ -39,11 +39,11 @@ data:
     \ F, typename Compare = std::less<>>\nstruct MonotoneConcave1D1D {\n    int r0,\
     \ cur, r_end;\n    F f;\n    Compare comp;\n    std::vector<std::pair<int, int>>\
     \ stk; // {col, expire_row}, strictly decreasing expire_row\n\n    MonotoneConcave1D1D(int\
-    \ n, F f, Compare comp = Compare(), int r0 = 1)\n        : r0(r0), cur(r0), r_end(r0\
-    \ + n), f(std::move(f)), comp(std::move(comp)) {\n        assert(n >= 0);\n  \
-    \  }\n\n    void push(int col) {\n        assert(cur < r_end);\n        while\
-    \ (stk.size() >= 2 && stk.back().second <= cur) stk.pop_back();\n        int lo\
-    \ = cur;\n        while (!stk.empty()) {\n            int r = stk.back().second;\n\
+    \ _n, F _f, Compare _comp = Compare(), int _r0 = 1)\n        : r0(_r0), cur(_r0),\
+    \ r_end(_r0 + _n), f(std::move(_f)), comp(std::move(_comp)) {\n        assert(_n\
+    \ >= 0);\n    }\n\n    void push(int col) {\n        assert(cur < r_end);\n  \
+    \      while (stk.size() >= 2 && stk.back().second <= cur) stk.pop_back();\n \
+    \       int lo = cur;\n        while (!stk.empty()) {\n            int r = stk.back().second;\n\
     \            int t = monotone_split<false>(f, comp, stk.back().first, col, lo,\
     \ r);\n            if (t == cur) return;\n            if (t == r) lo = r, stk.pop_back();\n\
     \            else { stk.emplace_back(col, t); return; }\n        }\n        stk.emplace_back(col,\
@@ -60,25 +60,26 @@ data:
     \ better than or equal to v, else r\ntemplate<typename F, typename Compare = std::less<>>\n\
     struct MonotoneConcave1D1D {\n    int r0, cur, r_end;\n    F f;\n    Compare comp;\n\
     \    std::vector<std::pair<int, int>> stk; // {col, expire_row}, strictly decreasing\
-    \ expire_row\n\n    MonotoneConcave1D1D(int n, F f, Compare comp = Compare(),\
-    \ int r0 = 1)\n        : r0(r0), cur(r0), r_end(r0 + n), f(std::move(f)), comp(std::move(comp))\
-    \ {\n        assert(n >= 0);\n    }\n\n    void push(int col) {\n        assert(cur\
-    \ < r_end);\n        while (stk.size() >= 2 && stk.back().second <= cur) stk.pop_back();\n\
-    \        int lo = cur;\n        while (!stk.empty()) {\n            int r = stk.back().second;\n\
-    \            int t = monotone_split<false>(f, comp, stk.back().first, col, lo,\
-    \ r);\n            if (t == cur) return;\n            if (t == r) lo = r, stk.pop_back();\n\
-    \            else { stk.emplace_back(col, t); return; }\n        }\n        stk.emplace_back(col,\
-    \ r_end);\n    }\n\n    int get_argmin() {\n        assert(cur < r_end);\n   \
-    \     while (stk.size() >= 2 && stk.back().second <= cur) stk.pop_back();\n  \
-    \      assert(!stk.empty());\n        ++cur;\n        return stk.back().first;\n\
-    \    }\n\n    int query(int i) {\n        assert(i == cur && cur < r_end);\n \
-    \       push(cur - r0);\n        return get_argmin();\n    }\n};\n"
+    \ expire_row\n\n    MonotoneConcave1D1D(int _n, F _f, Compare _comp = Compare(),\
+    \ int _r0 = 1)\n        : r0(_r0), cur(_r0), r_end(_r0 + _n), f(std::move(_f)),\
+    \ comp(std::move(_comp)) {\n        assert(_n >= 0);\n    }\n\n    void push(int\
+    \ col) {\n        assert(cur < r_end);\n        while (stk.size() >= 2 && stk.back().second\
+    \ <= cur) stk.pop_back();\n        int lo = cur;\n        while (!stk.empty())\
+    \ {\n            int r = stk.back().second;\n            int t = monotone_split<false>(f,\
+    \ comp, stk.back().first, col, lo, r);\n            if (t == cur) return;\n  \
+    \          if (t == r) lo = r, stk.pop_back();\n            else { stk.emplace_back(col,\
+    \ t); return; }\n        }\n        stk.emplace_back(col, r_end);\n    }\n\n \
+    \   int get_argmin() {\n        assert(cur < r_end);\n        while (stk.size()\
+    \ >= 2 && stk.back().second <= cur) stk.pop_back();\n        assert(!stk.empty());\n\
+    \        ++cur;\n        return stk.back().first;\n    }\n\n    int query(int\
+    \ i) {\n        assert(i == cur && cur < r_end);\n        push(cur - r0);\n  \
+    \      return get_argmin();\n    }\n};\n"
   dependsOn:
   - Sequence/monotone_split.hpp
   isVerificationFile: false
   path: Sequence/MonotoneConcave1D1D.hpp
   requiredBy: []
-  timestamp: '2026-12-01 16:55:45+08:00'
+  timestamp: '2026-12-01 19:50:27+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/0_custom/MonotoneConcave1D1D.test.cpp

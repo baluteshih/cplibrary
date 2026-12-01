@@ -476,12 +476,12 @@ data:
   verifiedWith:
   - test/2_aoj/common_tangent.test.cpp
   - test/2_aoj/intersection_of_a_circle_and_a_polygon.test.cpp
-  - test/2_aoj/minimum_enclosing_circle.test.cpp
+  - test/2_aoj/tangent_to_a_circle.test.cpp
   - test/2_aoj/cross_points_of_circles.test.cpp
   - test/2_aoj/area_of_intersection_between_two_circles.test.cpp
-  - test/2_aoj/cross_points_of_a_circle_and_a_line.test.cpp
+  - test/2_aoj/minimum_enclosing_circle.test.cpp
   - test/2_aoj/type_of_circle.test.cpp
-  - test/2_aoj/tangent_to_a_circle.test.cpp
+  - test/2_aoj/cross_points_of_a_circle_and_a_line.test.cpp
   - test/0_custom/circle-coverage/circle-coverage.test.cpp
 documentation_of: Geometry/circle.hpp
 layout: document

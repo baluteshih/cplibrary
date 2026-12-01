@@ -311,8 +311,8 @@ data:
   timestamp: '2026-11-07 14:46:12+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/tree/vertex_add_range_contour_sum_on_tree.test.cpp
   - test/1_library_checker/tree/vertex_get_range_contour_add_on_tree.test.cpp
+  - test/1_library_checker/tree/vertex_add_range_contour_sum_on_tree.test.cpp
 documentation_of: Tree/CentroidTree.hpp
 layout: document
 redirect_from:

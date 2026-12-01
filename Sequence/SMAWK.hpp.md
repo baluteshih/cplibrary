@@ -1,14 +1,20 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':x:'
+    path: Sequence/monge_k_link_shortest_path.hpp
+    title: Fixed-Link Shortest Path in Monge Graphs
   _extendedVerifiedWith:
+  - icon: ':x:'
+    path: test/0_custom/monge_k_link_shortest_path.test.cpp
+    title: test/0_custom/monge_k_link_shortest_path.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/convolution/min_plus_convolution_convex_convex.test.cpp
     title: test/1_library_checker/convolution/min_plus_convolution_convex_convex.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Sequence/SMAWK.hpp\"\n\n// Supports both:\n// - f(r, c):\
@@ -58,11 +64,13 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: Sequence/SMAWK.hpp
-  requiredBy: []
+  requiredBy:
+  - Sequence/monge_k_link_shortest_path.hpp
   timestamp: '2026-12-01 16:20:33+08:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/1_library_checker/convolution/min_plus_convolution_convex_convex.test.cpp
+  - test/0_custom/monge_k_link_shortest_path.test.cpp
 documentation_of: Sequence/SMAWK.hpp
 layout: document
 title: SMAWK

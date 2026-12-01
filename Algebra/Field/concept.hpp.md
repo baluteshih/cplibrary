@@ -115,20 +115,20 @@ data:
   isVerificationFile: false
   path: Algebra/Field/concept.hpp
   requiredBy:
+  - Matrix/Vector.hpp
+  - Matrix/Matrix.hpp
   - Graph/count_spanning_tree.hpp
   - Graph/count_eulerian_circuits.hpp
-  - Matrix/Matrix.hpp
-  - Matrix/Vector.hpp
   timestamp: '2026-11-02 10:56:38+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/linear_algebra/matrix_det.test.cpp
-  - test/1_library_checker/linear_algebra/matrix_rank.test.cpp
   - test/1_library_checker/linear_algebra/matrix_product.test.cpp
-  - test/1_library_checker/linear_algebra/matrix_det_arbitrary_mod.test.cpp
   - test/1_library_checker/linear_algebra/pow_of_matrix.test.cpp
-  - test/1_library_checker/linear_algebra/inverse_matrix.test.cpp
+  - test/1_library_checker/linear_algebra/matrix_det.test.cpp
+  - test/1_library_checker/linear_algebra/matrix_det_arbitrary_mod.test.cpp
+  - test/1_library_checker/linear_algebra/matrix_rank.test.cpp
   - test/1_library_checker/linear_algebra/system_of_linear_equations.test.cpp
+  - test/1_library_checker/linear_algebra/inverse_matrix.test.cpp
   - test/1_library_checker/graph/counting_eulerian_circuits.test.cpp
   - test/1_library_checker/graph/counting_spanning_tree_directed.test.cpp
   - test/1_library_checker/graph/counting_spanning_tree_undirected.test.cpp

@@ -1,14 +1,20 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':x:'
+    path: Sequence/monge_k_link_shortest_path.hpp
+    title: Fixed-Link Shortest Path in Monge Graphs
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/LARSCH.test.cpp
     title: test/0_custom/LARSCH.test.cpp
-  _isVerificationFailed: false
+  - icon: ':x:'
+    path: test/0_custom/monge_k_link_shortest_path.test.cpp
+    title: test/0_custom/monge_k_link_shortest_path.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://noshi91.hatenablog.com/entry/2023/02/18/005856
@@ -19,22 +25,22 @@ data:
     \ better than u in row r\n// Default (r0 = 1): query(i) for i = 1..n returns leftmost\
     \ argopt in [0, i).\ntemplate<typename F, typename Compare = std::less<>>\nstruct\
     \ LARSCH {\n    struct Node {\n        int r0, step, n, cur = 0, pushed = 0, state\
-    \ = 0;\n        std::vector<int> cols;\n        Node(int r0, int step, int n)\
-    \ : r0(r0), step(step), n(n) {}\n    };\n    F f;\n    Compare comp;\n    std::vector<Node>\
-    \ nodes;\n\n    LARSCH(int n, F f, Compare comp = Compare(), int r0 = 1)\n   \
-    \     : f(std::move(f)), comp(std::move(comp)) {\n        assert(n >= 0);\n  \
-    \      for (int step = 1, rn = n; rn > 0; rn /= 2) {\n            nodes.emplace_back(r0,\
-    \ step, rn);\n            if (rn == 1) break;\n            r0 += step, step *=\
-    \ 2;\n        }\n    }\n\n    bool select(int r, int u, int v) {\n        if constexpr\
-    \ (std::invocable<F&, int, int, int>) return f(r, u, v);\n        else return\
-    \ comp(f(r, v), f(r, u));\n    }\n\n    void push_at(int d, int x) {\n       \
-    \ auto &nd = nodes[d];\n        while (int(nd.cols.size()) > nd.pushed &&\n  \
-    \             select(nd.r0 + (nd.cur + int(nd.cols.size()) - 1 - nd.pushed) *\
-    \ nd.step, nd.cols.back(), x))\n            nd.cols.pop_back();\n        if (nd.cur\
-    \ + int(nd.cols.size()) - nd.pushed < nd.n) nd.cols.push_back(x);\n    }\n\n \
-    \   int get_at(int d) {\n        auto &nd = nodes[d];\n        assert(nd.cur <\
-    \ nd.n);\n        int cur = nd.cur++;\n        if (cur % 2 == 0) {\n         \
-    \   if (int(nd.cols.size()) > nd.pushed) {\n                if (d + 1 < int(nodes.size()))\
+    \ = 0;\n        std::vector<int> cols;\n        Node(int _r0, int _step, int _n)\
+    \ : r0(_r0), step(_step), n(_n) {}\n    };\n    F f;\n    Compare comp;\n    std::vector<Node>\
+    \ nodes;\n\n    LARSCH(int _n, F _f, Compare _comp = Compare(), int _r0 = 1)\n\
+    \        : f(std::move(_f)), comp(std::move(_comp)) {\n        assert(_n >= 0);\n\
+    \        for (int r0 = _r0, step = 1, rn = _n; rn > 0; rn /= 2) {\n          \
+    \  nodes.emplace_back(r0, step, rn);\n            if (rn == 1) break;\n      \
+    \      r0 += step, step *= 2;\n        }\n    }\n\n    bool select(int r, int\
+    \ u, int v) {\n        if constexpr (std::invocable<F&, int, int, int>) return\
+    \ f(r, u, v);\n        else return comp(f(r, v), f(r, u));\n    }\n\n    void\
+    \ push_at(int d, int x) {\n        auto &nd = nodes[d];\n        while (int(nd.cols.size())\
+    \ > nd.pushed &&\n               select(nd.r0 + (nd.cur + int(nd.cols.size())\
+    \ - 1 - nd.pushed) * nd.step, nd.cols.back(), x))\n            nd.cols.pop_back();\n\
+    \        if (nd.cur + int(nd.cols.size()) - nd.pushed < nd.n) nd.cols.push_back(x);\n\
+    \    }\n\n    int get_at(int d) {\n        auto &nd = nodes[d];\n        assert(nd.cur\
+    \ < nd.n);\n        int cur = nd.cur++;\n        if (cur % 2 == 0) {\n       \
+    \     if (int(nd.cols.size()) > nd.pushed) {\n                if (d + 1 < int(nodes.size()))\
     \ push_at(d + 1, nd.cols[nd.pushed]);\n                ++nd.pushed;\n        \
     \    }\n            assert(nd.pushed > 0);\n            int best = nd.cols[nd.state];\n\
     \            int b = (cur + 1 == nd.n ? nd.cols[nd.pushed - 1] : get_at(d + 1));\n\
@@ -60,22 +66,22 @@ data:
     \ better than u in row r\n// Default (r0 = 1): query(i) for i = 1..n returns leftmost\
     \ argopt in [0, i).\ntemplate<typename F, typename Compare = std::less<>>\nstruct\
     \ LARSCH {\n    struct Node {\n        int r0, step, n, cur = 0, pushed = 0, state\
-    \ = 0;\n        std::vector<int> cols;\n        Node(int r0, int step, int n)\
-    \ : r0(r0), step(step), n(n) {}\n    };\n    F f;\n    Compare comp;\n    std::vector<Node>\
-    \ nodes;\n\n    LARSCH(int n, F f, Compare comp = Compare(), int r0 = 1)\n   \
-    \     : f(std::move(f)), comp(std::move(comp)) {\n        assert(n >= 0);\n  \
-    \      for (int step = 1, rn = n; rn > 0; rn /= 2) {\n            nodes.emplace_back(r0,\
-    \ step, rn);\n            if (rn == 1) break;\n            r0 += step, step *=\
-    \ 2;\n        }\n    }\n\n    bool select(int r, int u, int v) {\n        if constexpr\
-    \ (std::invocable<F&, int, int, int>) return f(r, u, v);\n        else return\
-    \ comp(f(r, v), f(r, u));\n    }\n\n    void push_at(int d, int x) {\n       \
-    \ auto &nd = nodes[d];\n        while (int(nd.cols.size()) > nd.pushed &&\n  \
-    \             select(nd.r0 + (nd.cur + int(nd.cols.size()) - 1 - nd.pushed) *\
-    \ nd.step, nd.cols.back(), x))\n            nd.cols.pop_back();\n        if (nd.cur\
-    \ + int(nd.cols.size()) - nd.pushed < nd.n) nd.cols.push_back(x);\n    }\n\n \
-    \   int get_at(int d) {\n        auto &nd = nodes[d];\n        assert(nd.cur <\
-    \ nd.n);\n        int cur = nd.cur++;\n        if (cur % 2 == 0) {\n         \
-    \   if (int(nd.cols.size()) > nd.pushed) {\n                if (d + 1 < int(nodes.size()))\
+    \ = 0;\n        std::vector<int> cols;\n        Node(int _r0, int _step, int _n)\
+    \ : r0(_r0), step(_step), n(_n) {}\n    };\n    F f;\n    Compare comp;\n    std::vector<Node>\
+    \ nodes;\n\n    LARSCH(int _n, F _f, Compare _comp = Compare(), int _r0 = 1)\n\
+    \        : f(std::move(_f)), comp(std::move(_comp)) {\n        assert(_n >= 0);\n\
+    \        for (int r0 = _r0, step = 1, rn = _n; rn > 0; rn /= 2) {\n          \
+    \  nodes.emplace_back(r0, step, rn);\n            if (rn == 1) break;\n      \
+    \      r0 += step, step *= 2;\n        }\n    }\n\n    bool select(int r, int\
+    \ u, int v) {\n        if constexpr (std::invocable<F&, int, int, int>) return\
+    \ f(r, u, v);\n        else return comp(f(r, v), f(r, u));\n    }\n\n    void\
+    \ push_at(int d, int x) {\n        auto &nd = nodes[d];\n        while (int(nd.cols.size())\
+    \ > nd.pushed &&\n               select(nd.r0 + (nd.cur + int(nd.cols.size())\
+    \ - 1 - nd.pushed) * nd.step, nd.cols.back(), x))\n            nd.cols.pop_back();\n\
+    \        if (nd.cur + int(nd.cols.size()) - nd.pushed < nd.n) nd.cols.push_back(x);\n\
+    \    }\n\n    int get_at(int d) {\n        auto &nd = nodes[d];\n        assert(nd.cur\
+    \ < nd.n);\n        int cur = nd.cur++;\n        if (cur % 2 == 0) {\n       \
+    \     if (int(nd.cols.size()) > nd.pushed) {\n                if (d + 1 < int(nodes.size()))\
     \ push_at(d + 1, nd.cols[nd.pushed]);\n                ++nd.pushed;\n        \
     \    }\n            assert(nd.pushed > 0);\n            int best = nd.cols[nd.state];\n\
     \            int b = (cur + 1 == nd.n ? nd.cols[nd.pushed - 1] : get_at(d + 1));\n\
@@ -97,11 +103,13 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: Sequence/LARSCH.hpp
-  requiredBy: []
-  timestamp: '2026-12-01 16:37:11+08:00'
-  verificationStatus: LIBRARY_ALL_AC
+  requiredBy:
+  - Sequence/monge_k_link_shortest_path.hpp
+  timestamp: '2026-12-01 19:50:27+08:00'
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/0_custom/LARSCH.test.cpp
+  - test/0_custom/monge_k_link_shortest_path.test.cpp
 documentation_of: Sequence/LARSCH.hpp
 layout: document
 title: LARSCH

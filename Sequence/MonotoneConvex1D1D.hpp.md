@@ -38,17 +38,17 @@ data:
     \ x in [l, r) where v is strictly better than u, else r\ntemplate<typename F,\
     \ typename Compare = std::less<>>\nstruct MonotoneConvex1D1D {\n    int r0, cur,\
     \ r_end;\n    F f;\n    Compare comp;\n    std::deque<std::pair<int, int>> dq;\
-    \ // {col, start_row}\n\n    MonotoneConvex1D1D(int n, F f, Compare comp = Compare(),\
-    \ int r0 = 1)\n        : r0(r0), cur(r0), r_end(r0 + n), f(std::move(f)), comp(std::move(comp))\
-    \ {\n        assert(n >= 0);\n    }\n\n    void push(int col) {\n        assert(cur\
-    \ < r_end);\n        while (dq.size() >= 2 && dq[1].second <= cur) dq.pop_front();\n\
-    \        int pos = r_end;\n        while (!dq.empty()) {\n            int lo =\
-    \ std::max(dq.back().second, cur);\n            pos = monotone_split<true>(f,\
-    \ comp, dq.back().first, col, lo, r_end);\n            if (pos == lo) dq.pop_back();\n\
-    \            else break;\n        }\n        if (dq.empty()) dq.emplace_back(col,\
-    \ cur);\n        else if (pos < r_end) dq.emplace_back(col, pos);\n    }\n\n \
-    \   int get_argmin() {\n        assert(cur < r_end);\n        while (dq.size()\
-    \ >= 2 && dq[1].second <= cur) dq.pop_front();\n        assert(!dq.empty());\n\
+    \ // {col, start_row}\n\n    MonotoneConvex1D1D(int _n, F _f, Compare _comp =\
+    \ Compare(), int _r0 = 1)\n        : r0(_r0), cur(_r0), r_end(_r0 + _n), f(std::move(_f)),\
+    \ comp(std::move(_comp)) {\n        assert(_n >= 0);\n    }\n\n    void push(int\
+    \ col) {\n        assert(cur < r_end);\n        while (dq.size() >= 2 && dq[1].second\
+    \ <= cur) dq.pop_front();\n        int pos = r_end;\n        while (!dq.empty())\
+    \ {\n            int lo = std::max(dq.back().second, cur);\n            pos =\
+    \ monotone_split<true>(f, comp, dq.back().first, col, lo, r_end);\n          \
+    \  if (pos == lo) dq.pop_back();\n            else break;\n        }\n       \
+    \ if (dq.empty()) dq.emplace_back(col, cur);\n        else if (pos < r_end) dq.emplace_back(col,\
+    \ pos);\n    }\n\n    int get_argmin() {\n        assert(cur < r_end);\n     \
+    \   while (dq.size() >= 2 && dq[1].second <= cur) dq.pop_front();\n        assert(!dq.empty());\n\
     \        ++cur;\n        return dq.front().first;\n    }\n\n    int query(int\
     \ i) {\n        assert(i == cur && cur < r_end);\n        push(cur - r0);\n  \
     \      return get_argmin();\n    }\n};\n"
@@ -60,11 +60,11 @@ data:
     \ strictly better than u, else r\ntemplate<typename F, typename Compare = std::less<>>\n\
     struct MonotoneConvex1D1D {\n    int r0, cur, r_end;\n    F f;\n    Compare comp;\n\
     \    std::deque<std::pair<int, int>> dq; // {col, start_row}\n\n    MonotoneConvex1D1D(int\
-    \ n, F f, Compare comp = Compare(), int r0 = 1)\n        : r0(r0), cur(r0), r_end(r0\
-    \ + n), f(std::move(f)), comp(std::move(comp)) {\n        assert(n >= 0);\n  \
-    \  }\n\n    void push(int col) {\n        assert(cur < r_end);\n        while\
-    \ (dq.size() >= 2 && dq[1].second <= cur) dq.pop_front();\n        int pos = r_end;\n\
-    \        while (!dq.empty()) {\n            int lo = std::max(dq.back().second,\
+    \ _n, F _f, Compare _comp = Compare(), int _r0 = 1)\n        : r0(_r0), cur(_r0),\
+    \ r_end(_r0 + _n), f(std::move(_f)), comp(std::move(_comp)) {\n        assert(_n\
+    \ >= 0);\n    }\n\n    void push(int col) {\n        assert(cur < r_end);\n  \
+    \      while (dq.size() >= 2 && dq[1].second <= cur) dq.pop_front();\n       \
+    \ int pos = r_end;\n        while (!dq.empty()) {\n            int lo = std::max(dq.back().second,\
     \ cur);\n            pos = monotone_split<true>(f, comp, dq.back().first, col,\
     \ lo, r_end);\n            if (pos == lo) dq.pop_back();\n            else break;\n\
     \        }\n        if (dq.empty()) dq.emplace_back(col, cur);\n        else if\
@@ -79,7 +79,7 @@ data:
   isVerificationFile: false
   path: Sequence/MonotoneConvex1D1D.hpp
   requiredBy: []
-  timestamp: '2026-12-01 16:55:45+08:00'
+  timestamp: '2026-12-01 19:50:27+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/0_custom/MonotoneConvex1D1D.test.cpp

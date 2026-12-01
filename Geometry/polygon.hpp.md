@@ -363,37 +363,37 @@ data:
   isVerificationFile: false
   path: Geometry/polygon.hpp
   requiredBy:
+  - Geometry/outerTangentBetweenConvex.hpp
+  - Geometry/circle.hpp
+  - Geometry/convex.hpp
   - Geometry/furthest_pair.hpp
   - Geometry/minimum_enclosing_circle.hpp
-  - Geometry/circle.hpp
   - Geometry/circle_cover.hpp
-  - Geometry/convex.hpp
-  - Geometry/outerTangentBetweenConvex.hpp
   timestamp: '2026-11-08 14:42:51+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/2_aoj/area.test.cpp
+  - test/2_aoj/convex_cut.test.cpp
   - test/2_aoj/common_tangent.test.cpp
   - test/2_aoj/intersection_of_a_circle_and_a_polygon.test.cpp
-  - test/2_aoj/minimum_enclosing_circle.test.cpp
+  - test/2_aoj/tangent_to_a_circle.test.cpp
   - test/2_aoj/cross_points_of_circles.test.cpp
   - test/2_aoj/area_of_intersection_between_two_circles.test.cpp
-  - test/2_aoj/cross_points_of_a_circle_and_a_line.test.cpp
-  - test/2_aoj/type_of_circle.test.cpp
-  - test/2_aoj/convex_cut.test.cpp
-  - test/2_aoj/area.test.cpp
   - test/2_aoj/polygon-point_containment.test.cpp
-  - test/2_aoj/tangent_to_a_circle.test.cpp
-  - test/0_custom/outerTangentBetweenConvex.test.cpp
-  - test/0_custom/convex-queries/convex-queries.test.cpp
-  - test/0_custom/polygon-outline/polygon-outline.test.cpp
-  - test/0_custom/convex-line-intersection/convex-line-intersection.test.cpp
-  - test/0_custom/polygon-cover/polygon-cover.test.cpp
-  - test/0_custom/circle-coverage/circle-coverage.test.cpp
-  - test/0_custom/convex-minkowski/convex-minkowski.test.cpp
-  - test/0_custom/polygon-containment/polygon-containment.test.cpp
-  - test/0_custom/convex-hulls/convex-hulls.test.cpp
+  - test/2_aoj/minimum_enclosing_circle.test.cpp
+  - test/2_aoj/type_of_circle.test.cpp
+  - test/2_aoj/cross_points_of_a_circle_and_a_line.test.cpp
   - test/1_library_checker/geometry/furthest_pair.test.cpp
   - test/1_library_checker/geometry/static_convex_hull.test.cpp
+  - test/0_custom/outerTangentBetweenConvex.test.cpp
+  - test/0_custom/convex-queries/convex-queries.test.cpp
+  - test/0_custom/convex-line-intersection/convex-line-intersection.test.cpp
+  - test/0_custom/circle-coverage/circle-coverage.test.cpp
+  - test/0_custom/polygon-cover/polygon-cover.test.cpp
+  - test/0_custom/convex-minkowski/convex-minkowski.test.cpp
+  - test/0_custom/polygon-outline/polygon-outline.test.cpp
+  - test/0_custom/convex-hulls/convex-hulls.test.cpp
+  - test/0_custom/polygon-containment/polygon-containment.test.cpp
 documentation_of: Geometry/polygon.hpp
 layout: document
 redirect_from:
