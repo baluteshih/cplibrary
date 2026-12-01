@@ -54,7 +54,8 @@ auto monge_k_link_shortest_path(int n, int k, WFn &&w) {
     if (k == n) {
         std::vector<int> all(n + 1);
         std::iota(all.begin(), all.end(), 0);
-        return finish(path_weight(all), std::move(all));
+        ST total = path_weight(all);
+        return finish(total, std::move(all));
     }
 
     auto extreme_path = [&](int u, int t, ST charge, auto cmp) -> std::vector<int> {
@@ -178,7 +179,8 @@ auto monge_k_link_shortest_path(int n, int k, WFn &&w) {
         if (L <= k && k <= U) {
             if (b == 1) {
                 auto ans_p = monge_path_exchange(p_min[0], p_max[0], k);
-                return finish(path_weight(ans_p), std::move(ans_p));
+                ST total = path_weight(ans_p);
+                return finish(total, std::move(ans_p));
             }
         } else {
             bool add = (U < k);
