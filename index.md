@@ -378,11 +378,11 @@ data:
       path: Misc/2sat.hpp
       title: Misc/2sat.hpp
     - icon: ':heavy_check_mark:'
+      path: Misc/BigInteger.hpp
+      title: BigInteger
+    - icon: ':heavy_check_mark:'
       path: Misc/MultiInt.hpp
       title: Misc/MultiInt.hpp
-    - icon: ':heavy_check_mark:'
-      path: Misc/bigint.hpp
-      title: Misc/bigint.hpp
     - icon: ':heavy_check_mark:'
       path: Misc/cyc_bitonic_search.hpp
       title: Misc/cyc_bitonic_search.hpp
@@ -720,11 +720,14 @@ data:
   - name: test/1_library_checker/biginteger
     pages:
     - icon: ':heavy_check_mark:'
-      path: test/1_library_checker/biginteger/addition.test.cpp
-      title: test/1_library_checker/biginteger/addition.test.cpp
+      path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
+      title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/1_library_checker/biginteger/multiplication.test.cpp
-      title: test/1_library_checker/biginteger/multiplication.test.cpp
+      path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+      title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+      title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
   - name: test/1_library_checker/convolution
     pages:
     - icon: ':heavy_check_mark:'

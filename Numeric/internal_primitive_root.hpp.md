@@ -12,8 +12,8 @@ data:
     path: Convolution/convolution.hpp
     title: Convolution/convolution.hpp
   - icon: ':heavy_check_mark:'
-    path: Misc/bigint.hpp
-    title: Misc/bigint.hpp
+    path: Misc/BigInteger.hpp
+    title: BigInteger
   - icon: ':heavy_check_mark:'
     path: Numbers/bell_number.hpp
     title: Numbers/bell_number.hpp
@@ -61,11 +61,14 @@ data:
     title: Polynomial/shift.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/biginteger/addition.test.cpp
-    title: test/1_library_checker/biginteger/addition.test.cpp
+    path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/biginteger/multiplication.test.cpp
-    title: test/1_library_checker/biginteger/multiplication.test.cpp
+    path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/convolution/convolution.test.cpp
     title: test/1_library_checker/convolution/convolution.test.cpp
@@ -251,7 +254,7 @@ data:
   - Numbers/bell_number.hpp
   - Convolution/OnlineConvolution.hpp
   - Convolution/convolution.hpp
-  - Misc/bigint.hpp
+  - Misc/BigInteger.hpp
   timestamp: '2026-05-29 21:39:52+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -278,8 +281,9 @@ data:
   - test/1_library_checker/convolution/convolution.test.cpp
   - test/1_library_checker/convolution/convolution_online.test.cpp
   - test/1_library_checker/convolution/convolution_mod_1000000007.test.cpp
-  - test/1_library_checker/biginteger/addition.test.cpp
-  - test/1_library_checker/biginteger/multiplication.test.cpp
+  - test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
 documentation_of: Numeric/internal_primitive_root.hpp
 layout: document
 redirect_from:

@@ -67,11 +67,14 @@ data:
     path: test/0_custom/polygon-outline/polygon-outline.test.cpp
     title: test/0_custom/polygon-outline/polygon-outline.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/biginteger/addition.test.cpp
-    title: test/1_library_checker/biginteger/addition.test.cpp
+    path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/biginteger/multiplication.test.cpp
-    title: test/1_library_checker/biginteger/multiplication.test.cpp
+    path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/convolution/bitwise_and_convolution.test.cpp
     title: test/1_library_checker/convolution/bitwise_and_convolution.test.cpp
@@ -817,8 +820,9 @@ data:
   - test/1_library_checker/data_structure/range_reverse_range_sum.test.cpp
   - test/1_library_checker/data_structure/point_set_range_composite.test.cpp
   - test/1_library_checker/data_structure/point_set_range_composite_large_array.test.cpp
-  - test/1_library_checker/biginteger/addition.test.cpp
-  - test/1_library_checker/biginteger/multiplication.test.cpp
+  - test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
 documentation_of: assumption.hpp
 layout: document
 redirect_from:

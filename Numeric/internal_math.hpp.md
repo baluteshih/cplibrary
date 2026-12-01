@@ -21,8 +21,8 @@ data:
     path: Matrix/Matrix.hpp
     title: Matrix/Matrix.hpp
   - icon: ':heavy_check_mark:'
-    path: Misc/bigint.hpp
-    title: Misc/bigint.hpp
+    path: Misc/BigInteger.hpp
+    title: BigInteger
   - icon: ':heavy_check_mark:'
     path: Numbers/bell_number.hpp
     title: Numbers/bell_number.hpp
@@ -88,11 +88,14 @@ data:
     title: Polynomial/shift.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/biginteger/addition.test.cpp
-    title: test/1_library_checker/biginteger/addition.test.cpp
+    path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/biginteger/multiplication.test.cpp
-    title: test/1_library_checker/biginteger/multiplication.test.cpp
+    path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+    title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/convolution/bitwise_and_convolution.test.cpp
     title: test/1_library_checker/convolution/bitwise_and_convolution.test.cpp
@@ -438,7 +441,7 @@ data:
   - Convolution/OnlineConvolution.hpp
   - Convolution/convolution.hpp
   - Convolution/xor_convolution.hpp
-  - Misc/bigint.hpp
+  - Misc/BigInteger.hpp
   timestamp: '2026-05-29 21:39:52+08:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
@@ -507,8 +510,9 @@ data:
   - test/1_library_checker/data_structure/unionfind_with_potential.test.cpp
   - test/1_library_checker/data_structure/point_set_range_composite.test.cpp
   - test/1_library_checker/data_structure/point_set_range_composite_large_array.test.cpp
-  - test/1_library_checker/biginteger/addition.test.cpp
-  - test/1_library_checker/biginteger/multiplication.test.cpp
+  - test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
 documentation_of: Numeric/internal_math.hpp
 layout: document
 redirect_from:
