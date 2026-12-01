@@ -12,12 +12,12 @@ int main() {
         std::cin >> i;
     for (int &i : b)
         std::cin >> i;
-    auto f = [&](int i, int j) {
-        if (0 <= i - j && i - j < n)
-            return b[j] + a[i - j];
-        return 2100000000 + (i - j); 
+    auto select = [&](int i, int u, int v) {
+        if (i - u >= n) return true;
+        if (i - v < 0) return false;
+        return b[v] + a[i - v] < b[u] + a[i - u];
     };
-    auto c = SMAWK(n + m - 1, m, f);
+    auto c = SMAWK(n + m - 1, m, select);
     for (int i = 0; i < int(c.size()); ++i)
-        std::cout << f(i, c[i]) << " \n"[i + 1 == int(c.size())];
+        std::cout << b[c[i]] + a[i - c[i]] << " \n"[i + 1 == int(c.size())];
 }
