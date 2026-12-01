@@ -10,6 +10,12 @@ data:
     path: test/0_custom/LARSCH.test.cpp
     title: test/0_custom/LARSCH.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/0_custom/MonotoneConcave1D1D.test.cpp
+    title: test/0_custom/MonotoneConcave1D1D.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/MonotoneConvex1D1D.test.cpp
+    title: test/0_custom/MonotoneConvex1D1D.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/0_custom/OfflineBichromaticNearest.test.cpp
     title: test/0_custom/OfflineBichromaticNearest.test.cpp
   - icon: ':heavy_check_mark:'
@@ -643,11 +649,13 @@ data:
   - test/3_yukicoder/2114.test.cpp
   - test/5_NCOJ/929.test.cpp
   - test/5_NCOJ/123.test.cpp
+  - test/0_custom/MonotoneConcave1D1D.test.cpp
   - test/0_custom/outerTangentBetweenConvex.test.cpp
   - test/0_custom/max_bounded_flow/max_bounded_flow.test.cpp
   - test/0_custom/OfflineBichromaticNearest.test.cpp
   - test/0_custom/convex-queries/convex-queries.test.cpp
   - test/0_custom/polygon-outline/polygon-outline.test.cpp
+  - test/0_custom/MonotoneConvex1D1D.test.cpp
   - test/0_custom/convex-line-intersection/convex-line-intersection.test.cpp
   - test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp
   - test/0_custom/polygon-cover/polygon-cover.test.cpp

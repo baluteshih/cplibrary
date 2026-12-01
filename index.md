@@ -518,6 +518,12 @@ data:
       path: Sequence/LARSCH.hpp
       title: LARSCH
     - icon: ':heavy_check_mark:'
+      path: Sequence/MonotoneConcave1D1D.hpp
+      title: Monotone Concave 1D/1D DP
+    - icon: ':heavy_check_mark:'
+      path: Sequence/MonotoneConvex1D1D.hpp
+      title: Monotone Convex 1D/1D DP
+    - icon: ':heavy_check_mark:'
       path: Sequence/SMAWK.hpp
       title: SMAWK
     - icon: ':heavy_check_mark:'
@@ -538,6 +544,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: Sequence/mo_solver.hpp
       title: Sequence/mo_solver.hpp
+    - icon: ':heavy_check_mark:'
+      path: Sequence/monotone_split.hpp
+      title: Sequence/monotone_split.hpp
     - icon: ':heavy_check_mark:'
       path: Sequence/occur_position.hpp
       title: Sequence/occur_position.hpp
@@ -620,6 +629,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/0_custom/LARSCH.test.cpp
       title: test/0_custom/LARSCH.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/0_custom/MonotoneConcave1D1D.test.cpp
+      title: test/0_custom/MonotoneConcave1D1D.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/0_custom/MonotoneConvex1D1D.test.cpp
+      title: test/0_custom/MonotoneConvex1D1D.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/0_custom/OfflineBichromaticNearest.test.cpp
       title: test/0_custom/OfflineBichromaticNearest.test.cpp
