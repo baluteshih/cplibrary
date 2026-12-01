@@ -7,6 +7,9 @@ data:
     title: default_code.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: test/0_custom/LARSCH.test.cpp
+    title: test/0_custom/LARSCH.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/0_custom/OfflineBichromaticNearest.test.cpp
     title: test/0_custom/OfflineBichromaticNearest.test.cpp
   - icon: ':heavy_check_mark:'
@@ -653,6 +656,7 @@ data:
   - test/0_custom/convex-minkowski/convex-minkowski.test.cpp
   - test/0_custom/polygon-containment/polygon-containment.test.cpp
   - test/0_custom/convex-hull-3d-distance/convex-hull-3d-distance.test.cpp
+  - test/0_custom/LARSCH.test.cpp
   - test/0_custom/convex-hulls/convex-hulls.test.cpp
   - test/0_custom/bounded_flow/bounded_flow.test.cpp
   - test/0_custom/half-plane-intersection/half-plane-intersection.test.cpp

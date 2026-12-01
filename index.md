@@ -515,6 +515,9 @@ data:
   - name: Sequence
     pages:
     - icon: ':heavy_check_mark:'
+      path: Sequence/LARSCH.hpp
+      title: LARSCH
+    - icon: ':heavy_check_mark:'
       path: Sequence/SMAWK.hpp
       title: SMAWK
     - icon: ':heavy_check_mark:'
@@ -614,6 +617,9 @@ data:
   verificationCategories:
   - name: test/0_custom
     pages:
+    - icon: ':heavy_check_mark:'
+      path: test/0_custom/LARSCH.test.cpp
+      title: test/0_custom/LARSCH.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/0_custom/OfflineBichromaticNearest.test.cpp
       title: test/0_custom/OfflineBichromaticNearest.test.cpp
