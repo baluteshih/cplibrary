@@ -516,7 +516,7 @@ data:
     pages:
     - icon: ':heavy_check_mark:'
       path: Sequence/SMAWK.hpp
-      title: Sequence/SMAWK.hpp
+      title: SMAWK
     - icon: ':heavy_check_mark:'
       path: Sequence/better_position.hpp
       title: Sequence/better_position.hpp
