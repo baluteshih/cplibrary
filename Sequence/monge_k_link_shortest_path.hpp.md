@@ -357,11 +357,13 @@ std::vector<int> monge_path_exchange(
 ### Use Case 1: Minimization (`minimize = true`, default)
 
 * `w` must satisfy the **concave Monge** (quadrangle) inequality for all $0 \le a < b < c < d \le n$:
+
   $$w(a, c) + w(b, d) \le w(a, d) + w(b, c)$$
 
 ### Use Case 2: Maximization (`minimize = false`)
 
 * `w` must satisfy the **convex Monge** inequality for all $0 \le a < b < c < d \le n$:
+
   $$w(a, c) + w(b, d) \ge w(a, d) + w(b, c)$$
 
 ---
