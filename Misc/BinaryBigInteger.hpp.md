@@ -668,8 +668,8 @@ data:
   timestamp: '2026-12-01 23:17:18+08:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
+  - test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
 documentation_of: Misc/BinaryBigInteger.hpp
 layout: document

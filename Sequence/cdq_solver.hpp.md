@@ -49,8 +49,8 @@ data:
   timestamp: '2026-09-24 21:34:44+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/data_structure/rectangle_add_point_get.test.cpp
   - test/1_library_checker/data_structure/point_add_rectangle_sum.test.cpp
+  - test/1_library_checker/data_structure/rectangle_add_point_get.test.cpp
 documentation_of: Sequence/cdq_solver.hpp
 layout: document
 redirect_from:

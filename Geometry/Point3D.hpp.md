@@ -251,8 +251,8 @@ data:
   timestamp: '2026-11-08 00:49:38+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp
   - test/0_custom/convex-hull-3d-distance/convex-hull-3d-distance.test.cpp
+  - test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp
 documentation_of: Geometry/Point3D.hpp
 layout: document
 redirect_from:

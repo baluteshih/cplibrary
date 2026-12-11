@@ -47,9 +47,9 @@ data:
   timestamp: '2026-11-02 10:56:38+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
   - test/1_library_checker/data_structure/range_add_range_min_zkw2.test.cpp
   - test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
+  - test/1_library_checker/tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
 documentation_of: Algebra/Tag/add_tag.hpp
 layout: document
 redirect_from:

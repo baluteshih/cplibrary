@@ -218,6 +218,9 @@ data:
       path: Enumerate/bfs_enumerate.hpp
       title: Enumerate/bfs_enumerate.hpp
     - icon: ':warning:'
+      path: Enumerate/permutation.hpp
+      title: Enumerate/permutation.hpp
+    - icon: ':warning:'
       path: Enumerate/subset_enumerate.hpp
       title: Enumerate/subset_enumerate.hpp
   - name: Flow
