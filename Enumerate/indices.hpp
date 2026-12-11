@@ -29,3 +29,9 @@ constexpr auto indices(Args... args) {
     assert(((0 <= args && args <= INT_MAX) && ...));
     return IndicesRange<sizeof...(Args)>{{int(args)...}};
 }
+
+template<std::size_t K>
+constexpr auto indices(const std::array<int, K> &shape) {
+    assert(std::ranges::all_of(shape, [](int n) { return n >= 0; }));
+    return IndicesRange<K>{shape};
+}
