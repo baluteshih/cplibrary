@@ -221,8 +221,11 @@ data:
       path: Enumerate/distinct_subsequences.hpp
       title: Enumerate/distinct_subsequences.hpp
     - icon: ':warning:'
-      path: Enumerate/permutation.hpp
-      title: Enumerate/permutation.hpp
+      path: Enumerate/indices.hpp
+      title: Enumerate/indices.hpp
+    - icon: ':warning:'
+      path: Enumerate/permutations.hpp
+      title: Enumerate/permutations.hpp
     - icon: ':warning:'
       path: Enumerate/subsequences.hpp
       title: Enumerate/subsequences.hpp
