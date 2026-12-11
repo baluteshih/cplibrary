@@ -244,9 +244,9 @@ data:
   timestamp: '2026-11-08 14:42:51+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/2_aoj/circumscribed_circle_of_a_triangle.test.cpp
   - test/2_aoj/incircle_of_a_triangle.test.cpp
   - test/2_aoj/minimum_enclosing_circle.test.cpp
+  - test/2_aoj/circumscribed_circle_of_a_triangle.test.cpp
   - test/1_library_checker/geometry/euclidean_mst.test.cpp
 documentation_of: Geometry/centers.hpp
 layout: document

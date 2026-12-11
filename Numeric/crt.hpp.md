@@ -83,21 +83,21 @@ data:
   isVerificationFile: false
   path: Numeric/crt.hpp
   requiredBy:
-  - Misc/BinaryBigInteger.hpp
-  - Misc/BigInteger.hpp
   - Convolution/convolution.hpp
+  - Misc/BigInteger.hpp
+  - Misc/BinaryBigInteger.hpp
   timestamp: '2026-02-27 19:30:58+08:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
   - test/1_library_checker/convolution/convolution.test.cpp
   - test/1_library_checker/convolution/convolution_mod_1000000007.test.cpp
-  - test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
-  - test/1_library_checker/biginteger/division_of_big_integers.test.cpp
-  - test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
-  - test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
+  - test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
 documentation_of: Numeric/crt.hpp
 layout: document
 redirect_from:

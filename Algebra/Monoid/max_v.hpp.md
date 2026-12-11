@@ -2,6 +2,9 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: Enumerate/distinct_subsequences.hpp
+    title: Enumerate/distinct_subsequences.hpp
   - icon: ':heavy_check_mark:'
     path: Sequence/longest_increasing_subsequence.hpp
     title: Sequence/longest_increasing_subsequence.hpp
@@ -32,6 +35,7 @@ data:
   isVerificationFile: false
   path: Algebra/Monoid/max_v.hpp
   requiredBy:
+  - Enumerate/distinct_subsequences.hpp
   - Sequence/longest_increasing_subsequence.hpp
   timestamp: '2026-10-03 12:58:48+08:00'
   verificationStatus: LIBRARY_ALL_AC

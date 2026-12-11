@@ -1,0 +1,263 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: Algebra/Monoid/max_v.hpp
+    title: Algebra/Monoid/max_v.hpp
+  - icon: ':question:'
+    path: Algebra/ValidOperation.hpp
+    title: Algebra/ValidOperation.hpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/SegmentTree.hpp
+    title: Segment Tree
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"Enumerate/distinct_subsequences.hpp\"\n\n#line 2 \"Algebra/Monoid/max_v.hpp\"\
+    \n\ntemplate<typename T, T neginf = std::numeric_limits<T>::lowest()>\nstruct\
+    \ max_v {\n    T val;\n    max_v(T _val = neginf): val(_val) {}\n    max_v operator+(const\
+    \ max_v &rhs) const {\n        return max_v(std::max(val, rhs.val));\n    }\n\
+    \    friend std::ostream& operator<<(std::ostream& os, const max_v &v) {\n   \
+    \     os << v.val;\n        return os;\n    }\n    friend std::istream& operator>>(std::istream&\
+    \ is, max_v &v) {\n        is >> v.val;\n        return is;\n    }\n};\n#line\
+    \ 2 \"DataStructure/SegmentTree.hpp\"\n\n#line 2 \"Algebra/ValidOperation.hpp\"\
+    \n\ntemplate <typename A, typename B>\nconcept Addable = !std::is_void_v<A> &&\
+    \ !std::is_void_v<B> && requires(A a, B b) { a + b; };\n\ntemplate <typename A,\
+    \ typename B>\nconcept Subtractable = !std::is_void_v<A> && !std::is_void_v<B>\
+    \ && requires(A a, B b) { a - b; };\n\ntemplate <typename A, typename B>\nconcept\
+    \ Multiplicable = !std::is_void_v<A> && !std::is_void_v<B> && requires(A a, B\
+    \ b) { a * b; };\n\ntemplate <typename A, typename B>\nconcept AssignAddable =\
+    \ !std::is_void_v<A> && !std::is_void_v<B> && requires(A a, B b) { a += b; };\n\
+    \ntemplate <typename A, typename B>\nconcept AssignSubtractable = !std::is_void_v<A>\
+    \ && !std::is_void_v<B> && requires(A a, B b) { a -= b; };\n#line 4 \"DataStructure/SegmentTree.hpp\"\
+    \n\ntemplate<typename Value = int, typename Tag = void, bool pushdown = true>\n\
+    class SegmentTree {\n    static constexpr bool hasTag = !std::is_same_v<Tag, void>;\n\
+    \    static_assert(pushdown || hasTag, \"Lazy tag must exist when pushdown is\
+    \ false\");\n    static_assert(!hasTag || (AssignAddable<Value, Tag> && AssignAddable<Tag,\
+    \ Tag>));\n    int n;\n    std::vector<Value> seg;\n    struct Empty {};\n   \
+    \ [[no_unique_address]] std::conditional_t<hasTag, std::vector<Tag>, Empty> lazy;\n\
+    \    using TagParam = std::conditional_t<hasTag, Tag, Empty>;\n    Value get_val(int\
+    \ rt) {\n        if constexpr (pushdown) return seg[rt];\n        else {\n   \
+    \         Value res = seg[rt];\n            res += lazy[rt];\n            return\
+    \ res;\n        }\n    }\n    void up(int rt) {\n        seg[rt] = get_val(rt\
+    \ << 1) + get_val(rt << 1 | 1);\n    }\n    void give_tag(int rt, const TagParam\
+    \ &tag) requires (hasTag) {\n        if constexpr (pushdown) seg[rt] += tag;\n\
+    \        lazy[rt] += tag;\n    }\n    void down(int rt) requires (hasTag && pushdown)\
+    \ {\n        give_tag(rt << 1, lazy[rt]);\n        give_tag(rt << 1 | 1, lazy[rt]);\n\
+    \        lazy[rt] = Tag();\n    }\n    void initialize(int l, int r, int rt, const\
+    \ auto &gen) {\n        if (r - l == 1) \n            return seg[rt] = gen(l),\
+    \ void();\n        int mid = (l + r) >> 1;\n        initialize(l, mid, rt << 1,\
+    \ gen);\n        initialize(mid, r, rt << 1 | 1, gen);\n        up(rt);\n    }\n\
+    \    Value range_prod(int L, int R, int l, int r, int rt) {\n        if (L <=\
+    \ l && R >= r)\n            return get_val(rt);\n        if constexpr (hasTag\
+    \ && pushdown) down(rt);\n        int mid = (l + r) >> 1;\n        if constexpr\
+    \ (pushdown) {\n            if (R <= mid) return range_prod(L, R, l, mid, rt <<\
+    \ 1);\n            if (L >= mid) return range_prod(L, R, mid, r, rt << 1 | 1);\n\
+    \            return range_prod(L, R, l, mid, rt << 1) + range_prod(L, R, mid,\
+    \ r, rt << 1 | 1); \n        }\n        else {\n            Value res = R <= mid\
+    \ ? range_prod(L, R, l, mid, rt << 1) :\n                        L >= mid ? range_prod(L,\
+    \ R, mid, r, rt << 1 | 1) :\n                        range_prod(L, R, l, mid,\
+    \ rt << 1) + range_prod(L, R, mid, r, rt << 1 | 1);\n            res += lazy[rt];\n\
+    \            return res;\n        }\n    }\n    void modify(int x, int l, int\
+    \ r, int rt, const Value &v) {\n        if (r - l == 1)\n            return seg[rt]\
+    \ = v, void();\n        if constexpr (hasTag && pushdown) down(rt);\n        int\
+    \ mid = (l + r) >> 1;\n        if constexpr (pushdown) {\n            if (x <\
+    \ mid) modify(x, l, mid, rt << 1, v);\n            else modify(x, mid, r, rt <<\
+    \ 1 | 1, v);\n        }\n        else {\n            static_assert(AssignSubtractable<Value,\
+    \ Tag>);\n            Value nv = v;\n            nv -= lazy[rt];\n           \
+    \ if (x < mid) modify(x, l, mid, rt << 1, nv);\n            else modify(x, mid,\
+    \ r, rt << 1 | 1, nv);\n        }\n        up(rt);\n    }\n    void transform(int\
+    \ x, int l, int r, int rt, const auto &func) {\n        if (r - l == 1)\n    \
+    \        return func(seg[rt]), void();\n        if constexpr (hasTag && pushdown)\
+    \ down(rt);\n        int mid = (l + r) >> 1;\n        if (x < mid) transform(x,\
+    \ l, mid, rt << 1, func);\n        else transform(x, mid, r, rt << 1 | 1, func);\n\
+    \        up(rt);\n    }\n    void range_transform(int L, int R, int l, int r,\
+    \ int rt, const TagParam &tag) requires (hasTag) {\n        if (L <= l && R >=\
+    \ r)\n            return give_tag(rt, tag);\n        if constexpr (pushdown) down(rt);\n\
+    \        int mid = (l + r) >> 1;\n        if (L < mid) range_transform(L, R, l,\
+    \ mid, rt << 1, tag);\n        if (R > mid) range_transform(L, R, mid, r, rt <<\
+    \ 1 | 1, tag);\n        up(rt);\n    }\n    void range_transform_beats(int L,\
+    \ int R, int l, int r, int rt, const TagParam &tag, const auto &tag_condition,\
+    \ auto... tag_sum) requires (hasTag) {\n        if (L <= l && R >= r && tag_condition([&]{\n\
+    \            if constexpr (pushdown) return seg[rt];\n            else {\n   \
+    \             Value res = get_val(rt);\n                ((res += tag_sum), ...);\n\
+    \                return res;\n            }\n        }()))\n            return\
+    \ give_tag(rt, tag);\n        assert(r - l > 1);\n        if constexpr (pushdown)\
+    \ down(rt);\n        else ((tag_sum += lazy[rt]), ...);\n        int mid = (l\
+    \ + r) >> 1;\n        if (L < mid) range_transform_beats(L, R, l, mid, rt << 1,\
+    \ tag, tag_condition, tag_sum...);\n        if (R > mid) range_transform_beats(L,\
+    \ R, mid, r, rt << 1 | 1, tag, tag_condition, tag_sum...);\n        up(rt);\n\
+    \    }\n    int range_left_search(int L, int R, int l, int r, int rt, const auto\
+    \ &condition, auto... tag_sum) {\n        if (r - l == 1) {\n            if (!condition([&]{\n\
+    \                if constexpr (pushdown) return seg[rt];\n                else\
+    \ {\n                    Value res = get_val(rt);\n                    ((res +=\
+    \ tag_sum), ...);\n                    return res;\n                }\n      \
+    \      }()))\n                return R;\n            return l;\n        }\n  \
+    \      int mid = (l + r) >> 1;\n        if constexpr (hasTag && pushdown) down(rt);\n\
+    \        if constexpr (!pushdown) ((tag_sum += lazy[rt]), ...);\n        if (L\
+    \ <= l && R >= r) {\n            if (condition([&]{\n                if constexpr\
+    \ (pushdown) return seg[rt << 1];\n                else {\n                  \
+    \  Value res = get_val(rt << 1);\n                    ((res += tag_sum), ...);\n\
+    \                    return res;\n                }\n            }()))\n     \
+    \           return range_left_search(L, R, l, mid, rt << 1, condition, tag_sum...);\n\
+    \            return range_left_search(L, R, mid, r, rt << 1 | 1, condition, tag_sum...);\n\
+    \        }\n        int left = R;\n        if (L < mid) left = range_left_search(L,\
+    \ R, l, mid, rt << 1, condition, tag_sum...);\n        if (left == R) {\n    \
+    \        if (R > mid) return range_left_search(L, R, mid, r, rt << 1 | 1, condition,\
+    \ tag_sum...);\n            return R;\n        }\n        return left;\n    }\n\
+    \    int range_right_search(int L, int R, int l, int r, int rt, const auto &condition,\
+    \ auto... tag_sum) {\n        if (r - l == 1) {\n            if (!condition([&]{\n\
+    \                if constexpr (pushdown) return seg[rt];\n                else\
+    \ {\n                    Value res = get_val(rt);\n                    ((res +=\
+    \ tag_sum), ...);\n                    return res;\n                }\n      \
+    \      }()))\n                return L - 1;\n            return l;\n        }\n\
+    \        int mid = (l + r) >> 1;\n        if constexpr (hasTag && pushdown) down(rt);\n\
+    \        if constexpr (!pushdown) ((tag_sum += lazy[rt]), ...);\n        if (L\
+    \ <= l && R >= r) {\n            if (condition([&]{\n                if constexpr\
+    \ (pushdown) return seg[rt << 1 | 1];\n                else {\n              \
+    \      Value res = get_val(rt << 1 | 1);\n                    ((res += tag_sum),\
+    \ ...);\n                    return res;\n                }\n            }()))\n\
+    \                return range_right_search(L, R, mid, r, rt << 1 | 1, condition,\
+    \ tag_sum...);\n            return range_right_search(L, R, l, mid, rt << 1, condition,\
+    \ tag_sum...);\n        }\n        int right = L - 1;\n        if (R > mid) right\
+    \ = range_right_search(L, R, mid, r, rt << 1 | 1, condition, tag_sum...);\n  \
+    \      if (right == L - 1) {\n            if (L < mid) return range_right_search(L,\
+    \ R, l, mid, rt << 1, condition, tag_sum...);\n            return L - 1;\n   \
+    \     }\n        return right;\n    }\n    Value get(int x, int l, int r, int\
+    \ rt) {\n        [[no_unique_address]] std::conditional_t<!pushdown, Tag, Empty>\
+    \ tag;\n        while (r - l > 1) {\n            if constexpr (hasTag && pushdown)\
+    \ down(rt);\n            if constexpr (!pushdown) tag += lazy[rt];\n         \
+    \   int mid = (l + r) >> 1;\n            if (x < mid) r = mid, rt = rt << 1;\n\
+    \            else l = mid, rt = rt << 1 | 1;\n        }\n        if constexpr\
+    \ (pushdown) return seg[rt];\n        else {\n            Value res = get_val(rt);\n\
+    \            res += tag;\n            return res;\n        }\n    }\n    void\
+    \ printnode(int l, int r, int rt) {\n        std::cerr << \"[\" << l << \", \"\
+    \ << r << \"): \";\n        if constexpr (hasTag) std::cerr << \"val = \" << seg[rt]\
+    \ << \", tag = \" << lazy[rt];\n        else std::cerr << seg[rt];\n        std::cerr\
+    \ << \"\\n\";\n    }\n    void printinfo(int L, int R, int l, int r, int rt) {\n\
+    \        printnode(l, r, rt);\n        if (L <= l && R >= r)\n            return;\n\
+    \        int mid = (l + r) >> 1;\n        if (L < mid) printinfo(L, R, l, mid,\
+    \ rt << 1);\n        if (R > mid) printinfo(L, R, mid, r, rt << 1 | 1);\n    }\n\
+    \    void printall(int l, int r, int rt) {\n        printnode(l, r, rt);\n   \
+    \     if (r - l == 1) return;\n        int mid = (l + r) >> 1;\n        printall(l,\
+    \ mid, rt << 1);\n        printall(mid, r, rt << 1 | 1);\n    }\npublic:\n   \
+    \ template <typename Gen>\n    SegmentTree(int size, Gen gen) : n(size), seg(size\
+    \ << 2) { \n        if constexpr (hasTag) lazy.resize(size << 2); \n        initialize(0,\
+    \ size, 1, gen);\n    }\n    SegmentTree(const std::vector<Value> &data) : SegmentTree(data.size(),\
+    \ [&](int i) { return data[i]; }) {}\n    SegmentTree(int size, const Value &v)\
+    \ : SegmentTree(size, [&v](int) { return v; }) {}\n    SegmentTree(int size) :\
+    \ SegmentTree(size, [](int) { return Value(); }) {}\n    Value get(int x) {\n\
+    \        assert(0 <= x && x < n);\n        return get(x, 0, n, 1);\n    }\n  \
+    \  Value range_prod(int l, int r) {\n        assert(0 <= l && r <= n);\n     \
+    \   assert(l <= r);\n        if (l == r) return Value();\n        return range_prod(l,\
+    \ r, 0, n, 1);\n    }\n    void modify(int x, const Value &v) {\n        assert(0\
+    \ <= x && x < n);\n        modify(x, 0, n, 1, v);\n    }\n    void transform(int\
+    \ x, const auto &func) {\n        assert(0 <= x && x < n);\n        transform(x,\
+    \ 0, n, 1, func);\n    }\n    void range_transform(int l, int r, const TagParam\
+    \ &tag) requires (hasTag) {\n        assert(0 <= l && r <= n);\n        assert(l\
+    \ <= r);\n        if (l < r)\n            range_transform(l, r, 0, n, 1, tag);\n\
+    \    }\n    void range_transform_beats(int l, int r, const TagParam &tag, const\
+    \ auto &tag_condition) requires (hasTag) {\n        assert(0 <= l && r <= n);\n\
+    \        assert(l <= r);\n        if (l < r)\n            range_transform_beats(l,\
+    \ r, 0, n, 1, tag, tag_condition);\n    }\n    int range_left_search(const auto\
+    \ &condition, int l = -1, int r = -1) {\n        if (l == -1 && r == -1) l = 0,\
+    \ r = n;\n        assert(0 <= l && r <= n);\n        assert(l <= r);\n       \
+    \ if (l == r) return r;\n        return range_left_search(l, r, 0, n, 1, condition);\n\
+    \    }\n    int range_right_search(const auto &condition, int l = -1, int r =\
+    \ -1) {\n        if (l == -1 && r == -1) l = -1, r = n - 1;\n        ++l, ++r;\n\
+    \        assert(0 <= l && r <= n);\n        assert(l <= r);\n        if (l ==\
+    \ r) return l - 1;\n        return range_right_search(l, r, 0, n, 1, condition);\n\
+    \    }\n    void printinfo(int l, int r) {\n        assert(0 <= l && r <= n);\n\
+    \        assert(l <= r);\n        std::cerr << \"\\e[1;33mInfo [\" << l << \"\
+    , \" << r << \"):\\n\";\n        if (l < r) \n            printinfo(l, r, 0, n,\
+    \ 1);\n        std::cerr << \"\\e[0m\\n\";\n    }\n    void printall() {\n   \
+    \     std::cerr << \"\\e[1;33mInfo all:\\n\";\n        printall(0, n, 1);\n  \
+    \      std::cerr << \"\\e[0m\\n\";\n    }\n};\n#line 5 \"Enumerate/distinct_subsequences.hpp\"\
+    \n\n// Enumerate distinct subsequences in lexicographic order, including the empty\
+    \ one.\ntemplate<typename T>\nstruct DistinctSubsequenceRange {\n    std::vector<T>\
+    \ arr;\n    std::vector<int> order, nxt;\n    mutable std::optional<SegmentTree<max_v<int>>>\
+    \ seg;\n\n    DistinctSubsequenceRange(std::vector<T> data) : arr(std::move(data))\
+    \ {\n        int n = arr.size();\n        if (!n) return;\n        order.resize(n);\n\
+    \        std::iota(order.begin(), order.end(), 0);\n        std::stable_sort(order.begin(),\
+    \ order.end(), [&](int i, int j) {\n            return arr[i] < arr[j];\n    \
+    \    });\n        // Skip all occurrences of the current value when visiting a\
+    \ sibling.\n        nxt.resize(n);\n        for (int i = n - 1; i >= 0; --i)\n\
+    \            nxt[i] = i + 1 == n || arr[order[i]] < arr[order[i + 1]] ? i + 1\
+    \ : nxt[i + 1];\n        seg.emplace(n, [&](int i) { return max_v<int>(order[i]);\
+    \ });\n    }\n    struct Iterator {\n        const DistinctSubsequenceRange &range;\n\
+    \        struct State {\n            int depth, start, rank;\n        };\n   \
+    \     std::vector<State> st;\n        std::vector<T> sub;\n        bool done =\
+    \ false;\n        const std::vector<T>& operator*() const { return sub; }\n  \
+    \      Iterator& operator++() {\n            if (st.empty()) {\n             \
+    \   done = true;\n                return *this;\n            }\n            auto\
+    \ [depth, start, rank] = st.back();\n            st.pop_back();\n            while\
+    \ (int(sub.size()) > depth) sub.pop_back();\n            int pos = range.order[rank];\n\
+    \            sub.push_back(range.arr[pos]);\n            auto push = [&](int d,\
+    \ int l, int i) {\n                int n = range.arr.size();\n               \
+    \ if (l == n || i == n) return;\n                // Stable order selects the earliest\
+    \ feasible occurrence of each value.\n                int j = range.seg->range_left_search([&](auto\
+    \ v) { return v.val >= l; }, i, n);\n                if (j < n) st.push_back({d,\
+    \ l, j});\n            };\n            push(depth, start, range.nxt[rank]);\n\
+    \            push(depth + 1, pos + 1, 0);\n            return *this;\n       \
+    \ }\n        bool operator!=(std::default_sentinel_t) const { return !done; }\n\
+    \    };\n    Iterator begin() const {\n        Iterator it{*this, {}, {}};\n \
+    \       if (!arr.empty()) it.st.push_back({0, 0, 0});\n        return it;\n  \
+    \  }\n    std::default_sentinel_t end() const { return {}; }\n};\n\ntemplate<std::ranges::range\
+    \ R>\nauto distinct_subsequences(const R &arr) {\n    using T = std::ranges::range_value_t<R>;\n\
+    \    return DistinctSubsequenceRange<T>(std::vector<T>(std::begin(arr), std::end(arr)));\n\
+    }\n"
+  code: "#pragma once\n\n#include \"Algebra/Monoid/max_v.hpp\"\n#include \"DataStructure/SegmentTree.hpp\"\
+    \n\n// Enumerate distinct subsequences in lexicographic order, including the empty\
+    \ one.\ntemplate<typename T>\nstruct DistinctSubsequenceRange {\n    std::vector<T>\
+    \ arr;\n    std::vector<int> order, nxt;\n    mutable std::optional<SegmentTree<max_v<int>>>\
+    \ seg;\n\n    DistinctSubsequenceRange(std::vector<T> data) : arr(std::move(data))\
+    \ {\n        int n = arr.size();\n        if (!n) return;\n        order.resize(n);\n\
+    \        std::iota(order.begin(), order.end(), 0);\n        std::stable_sort(order.begin(),\
+    \ order.end(), [&](int i, int j) {\n            return arr[i] < arr[j];\n    \
+    \    });\n        // Skip all occurrences of the current value when visiting a\
+    \ sibling.\n        nxt.resize(n);\n        for (int i = n - 1; i >= 0; --i)\n\
+    \            nxt[i] = i + 1 == n || arr[order[i]] < arr[order[i + 1]] ? i + 1\
+    \ : nxt[i + 1];\n        seg.emplace(n, [&](int i) { return max_v<int>(order[i]);\
+    \ });\n    }\n    struct Iterator {\n        const DistinctSubsequenceRange &range;\n\
+    \        struct State {\n            int depth, start, rank;\n        };\n   \
+    \     std::vector<State> st;\n        std::vector<T> sub;\n        bool done =\
+    \ false;\n        const std::vector<T>& operator*() const { return sub; }\n  \
+    \      Iterator& operator++() {\n            if (st.empty()) {\n             \
+    \   done = true;\n                return *this;\n            }\n            auto\
+    \ [depth, start, rank] = st.back();\n            st.pop_back();\n            while\
+    \ (int(sub.size()) > depth) sub.pop_back();\n            int pos = range.order[rank];\n\
+    \            sub.push_back(range.arr[pos]);\n            auto push = [&](int d,\
+    \ int l, int i) {\n                int n = range.arr.size();\n               \
+    \ if (l == n || i == n) return;\n                // Stable order selects the earliest\
+    \ feasible occurrence of each value.\n                int j = range.seg->range_left_search([&](auto\
+    \ v) { return v.val >= l; }, i, n);\n                if (j < n) st.push_back({d,\
+    \ l, j});\n            };\n            push(depth, start, range.nxt[rank]);\n\
+    \            push(depth + 1, pos + 1, 0);\n            return *this;\n       \
+    \ }\n        bool operator!=(std::default_sentinel_t) const { return !done; }\n\
+    \    };\n    Iterator begin() const {\n        Iterator it{*this, {}, {}};\n \
+    \       if (!arr.empty()) it.st.push_back({0, 0, 0});\n        return it;\n  \
+    \  }\n    std::default_sentinel_t end() const { return {}; }\n};\n\ntemplate<std::ranges::range\
+    \ R>\nauto distinct_subsequences(const R &arr) {\n    using T = std::ranges::range_value_t<R>;\n\
+    \    return DistinctSubsequenceRange<T>(std::vector<T>(std::begin(arr), std::end(arr)));\n\
+    }\n"
+  dependsOn:
+  - Algebra/Monoid/max_v.hpp
+  - DataStructure/SegmentTree.hpp
+  - Algebra/ValidOperation.hpp
+  isVerificationFile: false
+  path: Enumerate/distinct_subsequences.hpp
+  requiredBy: []
+  timestamp: '2026-12-11 20:13:49+08:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: Enumerate/distinct_subsequences.hpp
+layout: document
+redirect_from:
+- /library/Enumerate/distinct_subsequences.hpp
+- /library/Enumerate/distinct_subsequences.hpp.html
+title: Enumerate/distinct_subsequences.hpp
+---

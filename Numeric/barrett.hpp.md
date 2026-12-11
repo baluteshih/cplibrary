@@ -91,23 +91,23 @@ data:
   isVerificationFile: false
   path: Numeric/barrett.hpp
   requiredBy:
-  - Misc/BinaryBigInteger.hpp
-  - Misc/BigInteger.hpp
-  - Numeric/Binomial.hpp
   - Numeric/DynamicModint.hpp
+  - Numeric/Binomial.hpp
+  - Misc/BigInteger.hpp
+  - Misc/BinaryBigInteger.hpp
   timestamp: '2026-05-29 21:39:52+08:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp
+  - test/1_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp
   - test/1_library_checker/number_theory/sqrt_mod.test.cpp
   - test/1_library_checker/linear_algebra/matrix_det_arbitrary_mod.test.cpp
-  - test/1_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp
-  - test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp
-  - test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
-  - test/1_library_checker/biginteger/division_of_big_integers.test.cpp
-  - test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
+  - test/1_library_checker/biginteger/division_of_big_integers.test.cpp
+  - test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
 documentation_of: Numeric/barrett.hpp
 layout: document
 redirect_from:

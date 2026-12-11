@@ -11,6 +11,9 @@ data:
     path: Graph/base.hpp
     title: Graph/base.hpp
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: Enumerate/trees.hpp
+    title: Enumerate/trees.hpp
   - icon: ':heavy_check_mark:'
     path: Tree/CentroidDS/DistanceSolver.hpp
     title: Tree/CentroidDS/DistanceSolver.hpp
@@ -29,6 +32,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: Tree/centroid_divide_and_conquer.hpp
     title: Tree/centroid_divide_and_conquer.hpp
+  - icon: ':warning:'
+    path: Tree/prufer.hpp
+    title: Tree/prufer.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/graph/directedmst.test.cpp
@@ -343,27 +349,29 @@ data:
   isVerificationFile: false
   path: Tree/Tree.hpp
   requiredBy:
-  - Tree/HeavyLightDecomposition.hpp
+  - Enumerate/trees.hpp
   - Tree/TreeTools.hpp
-  - Tree/CentroidDS/DistanceSolver.hpp
   - Tree/centroid_divide_and_conquer.hpp
   - Tree/CentroidTree.hpp
+  - Tree/prufer.hpp
+  - Tree/HeavyLightDecomposition.hpp
+  - Tree/CentroidDS/DistanceSolver.hpp
   - Tree/all_direction_composition.hpp
   timestamp: '2026-11-07 14:46:12+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/graph/directedmst.test.cpp
-  - test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
-  - test/1_library_checker/tree/rooted_tree_isomorphism_classification.test.cpp
-  - test/1_library_checker/tree/vertex_add_subtree_sum.test.cpp
-  - test/1_library_checker/tree/vertex_set_path_composite.test.cpp
-  - test/1_library_checker/tree/vertex_add_path_sum.test.cpp
-  - test/1_library_checker/tree/tree_path_composite_sum.test.cpp
-  - test/1_library_checker/tree/tree_diameter.test.cpp
-  - test/1_library_checker/tree/vertex_add_range_contour_sum_on_tree.test.cpp
-  - test/1_library_checker/tree/jump_on_tree.test.cpp
   - test/1_library_checker/tree/lca.test.cpp
+  - test/1_library_checker/tree/rooted_tree_isomorphism_classification.test.cpp
+  - test/1_library_checker/tree/jump_on_tree.test.cpp
+  - test/1_library_checker/tree/tree_path_composite_sum.test.cpp
+  - test/1_library_checker/tree/vertex_add_range_contour_sum_on_tree.test.cpp
+  - test/1_library_checker/tree/tree_diameter.test.cpp
+  - test/1_library_checker/tree/vertex_add_subtree_sum.test.cpp
+  - test/1_library_checker/tree/vertex_add_path_sum.test.cpp
   - test/1_library_checker/tree/vertex_get_range_contour_add_on_tree.test.cpp
+  - test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
+  - test/1_library_checker/tree/vertex_set_path_composite.test.cpp
 documentation_of: Tree/Tree.hpp
 layout: document
 redirect_from:

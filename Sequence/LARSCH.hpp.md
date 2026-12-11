@@ -108,8 +108,8 @@ data:
   timestamp: '2026-12-01 19:50:27+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/0_custom/LARSCH.test.cpp
   - test/0_custom/monge_k_link_shortest_path.test.cpp
+  - test/0_custom/LARSCH.test.cpp
 documentation_of: Sequence/LARSCH.hpp
 layout: document
 title: LARSCH

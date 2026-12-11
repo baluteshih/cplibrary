@@ -4,7 +4,10 @@ data:
   - icon: ':question:'
     path: Algebra/ValidOperation.hpp
     title: Algebra/ValidOperation.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: Enumerate/distinct_subsequences.hpp
+    title: Enumerate/distinct_subsequences.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/data_structure/point_add_range_sum.test.cpp
@@ -339,19 +342,20 @@ data:
   - Algebra/ValidOperation.hpp
   isVerificationFile: false
   path: DataStructure/SegmentTree.hpp
-  requiredBy: []
+  requiredBy:
+  - Enumerate/distinct_subsequences.hpp
   timestamp: '2026-11-02 10:56:38+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/data_structure/predecessor_problem.test.cpp
-  - test/1_library_checker/data_structure/range_affine_point_get.test.cpp
-  - test/1_library_checker/data_structure/point_set_range_composite.test.cpp
-  - test/1_library_checker/data_structure/range_chmin_chmax_add_range_sum.test.cpp
-  - test/1_library_checker/data_structure/range_affine_range_sum.test.cpp
-  - test/1_library_checker/data_structure/static_rmq.test.cpp
-  - test/1_library_checker/data_structure/point_add_range_sum.test.cpp
-  - test/1_library_checker/data_structure/range_add_range_min.test.cpp
   - test/1_library_checker/tree/vertex_set_path_composite.test.cpp
+  - test/1_library_checker/data_structure/range_affine_range_sum.test.cpp
+  - test/1_library_checker/data_structure/range_affine_point_get.test.cpp
+  - test/1_library_checker/data_structure/point_add_range_sum.test.cpp
+  - test/1_library_checker/data_structure/predecessor_problem.test.cpp
+  - test/1_library_checker/data_structure/range_chmin_chmax_add_range_sum.test.cpp
+  - test/1_library_checker/data_structure/static_rmq.test.cpp
+  - test/1_library_checker/data_structure/range_add_range_min.test.cpp
+  - test/1_library_checker/data_structure/point_set_range_composite.test.cpp
 documentation_of: DataStructure/SegmentTree.hpp
 layout: document
 title: Segment Tree

@@ -315,8 +315,8 @@ data:
   verifiedWith:
   - test/0_custom/OfflineBichromaticNearest.test.cpp
   - test/1_library_checker/data_structure/range_add_range_min_zkw2.test.cpp
-  - test/1_library_checker/data_structure/static_rmq_zkw.test.cpp
   - test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
+  - test/1_library_checker/data_structure/static_rmq_zkw.test.cpp
 documentation_of: DataStructure/ZkwSegmentTree.hpp
 layout: document
 title: Zkw Segment Tree

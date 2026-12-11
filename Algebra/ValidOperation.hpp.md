@@ -59,6 +59,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: DataStructure/ZkwSegmentTree.hpp
     title: Zkw Segment Tree
+  - icon: ':warning:'
+    path: Enumerate/distinct_subsequences.hpp
+    title: Enumerate/distinct_subsequences.hpp
+  - icon: ':warning:'
+    path: Enumerate/trees.hpp
+    title: Enumerate/trees.hpp
   - icon: ':heavy_check_mark:'
     path: Geometry/OfflineBichromaticNearest.hpp
     title: Geometry/OfflineBichromaticNearest.hpp
@@ -113,6 +119,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: Tree/centroid_divide_and_conquer.hpp
     title: Tree/centroid_divide_and_conquer.hpp
+  - icon: ':warning:'
+    path: Tree/prufer.hpp
+    title: Tree/prufer.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/OfflineBichromaticNearest.test.cpp
@@ -408,119 +417,122 @@ data:
   isVerificationFile: false
   path: Algebra/ValidOperation.hpp
   requiredBy:
-  - Sequence/longest_increasing_subsequence.hpp
-  - Graph/minimum_spanning_tree.hpp
+  - Enumerate/trees.hpp
+  - Enumerate/distinct_subsequences.hpp
+  - Algebra/Monoid/concept.hpp
+  - Algebra/Monoid/sized_value.hpp
+  - Algebra/Acted_Monoid/min_v-add.hpp
+  - Algebra/Field/concept.hpp
+  - DataStructure/PotentialDisjointSet.hpp
+  - DataStructure/PartitionTree.hpp
+  - DataStructure/SparseTable.hpp
+  - DataStructure/BIT.hpp
+  - DataStructure/KDTree.hpp
+  - DataStructure/DisjointSet.hpp
+  - DataStructure/SegmentTree.hpp
+  - DataStructure/PointerSegmentTree.hpp
+  - DataStructure/Treap.hpp
+  - DataStructure/Splay.hpp
+  - DataStructure/Doubling.hpp
+  - DataStructure/OrderedSet.hpp
+  - DataStructure/CatTree.hpp
+  - DataStructure/ZkwSegmentTree.hpp
+  - DataStructure/LeftistTree.hpp
   - Graph/count_spanning_tree.hpp
+  - Graph/minimum_spanning_tree.hpp
   - Graph/minimum_arborescence.hpp
   - Graph/UnifiedWeight.hpp
   - Graph/count_eulerian_circuits.hpp
-  - Geometry/OfflineBichromaticNearest.hpp
-  - Geometry/PointInAngle.hpp
+  - Sequence/longest_increasing_subsequence.hpp
   - Matrix/Matrix.hpp
   - Matrix/Vector.hpp
-  - Tree/HeavyLightDecomposition.hpp
+  - Geometry/OfflineBichromaticNearest.hpp
+  - Geometry/PointInAngle.hpp
   - Tree/TreeTools.hpp
-  - Tree/Tree.hpp
-  - Tree/CentroidDS/DistanceSolver.hpp
   - Tree/centroid_divide_and_conquer.hpp
-  - Tree/LinkCutTree.hpp
   - Tree/CentroidTree.hpp
+  - Tree/prufer.hpp
+  - Tree/HeavyLightDecomposition.hpp
+  - Tree/LinkCutTree.hpp
+  - Tree/CentroidDS/DistanceSolver.hpp
   - Tree/all_direction_composition.hpp
-  - DataStructure/Treap.hpp
-  - DataStructure/ZkwSegmentTree.hpp
-  - DataStructure/BIT.hpp
-  - DataStructure/KDTree.hpp
-  - DataStructure/LeftistTree.hpp
-  - DataStructure/PartitionTree.hpp
-  - DataStructure/PointerSegmentTree.hpp
-  - DataStructure/Splay.hpp
-  - DataStructure/CatTree.hpp
-  - DataStructure/SparseTable.hpp
-  - DataStructure/DisjointSet.hpp
-  - DataStructure/SegmentTree.hpp
-  - DataStructure/OrderedSet.hpp
-  - DataStructure/PotentialDisjointSet.hpp
-  - DataStructure/Doubling.hpp
-  - Algebra/Field/concept.hpp
-  - Algebra/Monoid/sized_value.hpp
-  - Algebra/Monoid/concept.hpp
-  - Algebra/Acted_Monoid/min_v-add.hpp
+  - Tree/Tree.hpp
   timestamp: '2026-11-02 10:56:38+08:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/9_qoj/17153.test.cpp
+  - test/8_luogu/P3835.test.cpp
+  - test/8_luogu/P5055.test.cpp
   - test/0_custom/OfflineBichromaticNearest.test.cpp
-  - test/1_library_checker/graph/counting_spanning_tree_undirected.test.cpp
-  - test/1_library_checker/graph/counting_eulerian_circuits.test.cpp
-  - test/1_library_checker/graph/incremental_scc.test.cpp
-  - test/1_library_checker/graph/minimum_spanning_tree.test.cpp
-  - test/1_library_checker/graph/connected_components_of_complement_graph.test.cpp
-  - test/1_library_checker/graph/counting_spanning_tree_directed.test.cpp
-  - test/1_library_checker/graph/directedmst.test.cpp
-  - test/1_library_checker/graph/dynamic_graph_vertex_add_component_sum.test.cpp
-  - test/1_library_checker/geometry/count_points_in_triangle.test.cpp
-  - test/1_library_checker/geometry/euclidean_mst.test.cpp
-  - test/1_library_checker/data_structure/range_reverse_range_sum.test.cpp
-  - test/1_library_checker/data_structure/persistent_queue_pool.test.cpp
-  - test/1_library_checker/data_structure/ordered_set_treap.test.cpp
-  - test/1_library_checker/data_structure/range_reverse_range_sum_splay.test.cpp
-  - test/1_library_checker/data_structure/unionfind_with_potential_non_commutative_group.test.cpp
-  - test/1_library_checker/data_structure/predecessor_problem.test.cpp
-  - test/1_library_checker/data_structure/range_add_range_min_zkw2.test.cpp
-  - test/1_library_checker/data_structure/unionfind_with_potential.test.cpp
-  - test/1_library_checker/data_structure/ordered_set_splay.test.cpp
-  - test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum_splay.test.cpp
-  - test/1_library_checker/data_structure/point_add_rectangle_sum.test.cpp
-  - test/1_library_checker/data_structure/static_rmq_zkw.test.cpp
-  - test/1_library_checker/data_structure/ordered_set.test.cpp
-  - test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
-  - test/1_library_checker/data_structure/range_affine_point_get.test.cpp
-  - test/1_library_checker/data_structure/point_set_range_composite.test.cpp
-  - test/1_library_checker/data_structure/persistent_queue_stackpool.test.cpp
-  - test/1_library_checker/data_structure/dynamic_point_set_rectangle_affine_rectangle_sum.test.cpp
-  - test/1_library_checker/data_structure/range_affine_range_sum_pointer.test.cpp
-  - test/1_library_checker/data_structure/static_rmq_cattree.test.cpp
-  - test/1_library_checker/data_structure/range_kth_smallest.test.cpp
-  - test/1_library_checker/data_structure/range_affine_range_sum_large_array.test.cpp
-  - test/1_library_checker/data_structure/unionfind.test.cpp
-  - test/1_library_checker/data_structure/range_chmin_chmax_add_range_sum.test.cpp
-  - test/1_library_checker/data_structure/static_rmq_sparsetable.test.cpp
-  - test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum.test.cpp
-  - test/1_library_checker/data_structure/point_set_range_composite_large_array.test.cpp
-  - test/1_library_checker/data_structure/range_affine_range_sum.test.cpp
-  - test/1_library_checker/data_structure/rectangle_add_point_get.test.cpp
-  - test/1_library_checker/data_structure/static_rmq.test.cpp
-  - test/1_library_checker/data_structure/point_set_range_composite_pointer.test.cpp
-  - test/1_library_checker/data_structure/point_set_range_frequency.test.cpp
-  - test/1_library_checker/data_structure/point_add_range_sum.test.cpp
-  - test/1_library_checker/data_structure/range_add_range_min.test.cpp
-  - test/1_library_checker/data_structure/persistent_range_affine_range_sum.test.cpp
-  - test/1_library_checker/data_structure/persistent_queue.test.cpp
-  - test/1_library_checker/linear_algebra/matrix_rank.test.cpp
   - test/1_library_checker/linear_algebra/matrix_det.test.cpp
+  - test/1_library_checker/linear_algebra/matrix_rank.test.cpp
   - test/1_library_checker/linear_algebra/matrix_product.test.cpp
   - test/1_library_checker/linear_algebra/matrix_det_arbitrary_mod.test.cpp
   - test/1_library_checker/linear_algebra/pow_of_matrix.test.cpp
   - test/1_library_checker/linear_algebra/inverse_matrix.test.cpp
   - test/1_library_checker/linear_algebra/system_of_linear_equations.test.cpp
-  - test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
-  - test/1_library_checker/tree/dynamic_tree_vertex_add_subtree_sum.test.cpp
-  - test/1_library_checker/tree/rooted_tree_isomorphism_classification.test.cpp
-  - test/1_library_checker/tree/vertex_add_subtree_sum.test.cpp
-  - test/1_library_checker/tree/dynamic_tree_vertex_set_path_composite.test.cpp
-  - test/1_library_checker/tree/vertex_set_path_composite.test.cpp
-  - test/1_library_checker/tree/dynamic_tree_vertex_add_path_sum.test.cpp
-  - test/1_library_checker/tree/vertex_add_path_sum.test.cpp
-  - test/1_library_checker/tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
-  - test/1_library_checker/tree/tree_path_composite_sum.test.cpp
-  - test/1_library_checker/tree/tree_diameter.test.cpp
-  - test/1_library_checker/tree/vertex_add_range_contour_sum_on_tree.test.cpp
-  - test/1_library_checker/tree/jump_on_tree.test.cpp
-  - test/1_library_checker/tree/lca.test.cpp
-  - test/1_library_checker/tree/vertex_get_range_contour_add_on_tree.test.cpp
+  - test/1_library_checker/graph/counting_eulerian_circuits.test.cpp
+  - test/1_library_checker/graph/directedmst.test.cpp
+  - test/1_library_checker/graph/counting_spanning_tree_directed.test.cpp
+  - test/1_library_checker/graph/counting_spanning_tree_undirected.test.cpp
+  - test/1_library_checker/graph/connected_components_of_complement_graph.test.cpp
+  - test/1_library_checker/graph/minimum_spanning_tree.test.cpp
+  - test/1_library_checker/graph/incremental_scc.test.cpp
+  - test/1_library_checker/graph/dynamic_graph_vertex_add_component_sum.test.cpp
   - test/1_library_checker/other/longest_increasing_subsequence.test.cpp
-  - test/9_qoj/17153.test.cpp
-  - test/8_luogu/P3835.test.cpp
-  - test/8_luogu/P5055.test.cpp
+  - test/1_library_checker/tree/lca.test.cpp
+  - test/1_library_checker/tree/rooted_tree_isomorphism_classification.test.cpp
+  - test/1_library_checker/tree/jump_on_tree.test.cpp
+  - test/1_library_checker/tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
+  - test/1_library_checker/tree/dynamic_tree_vertex_add_path_sum.test.cpp
+  - test/1_library_checker/tree/tree_path_composite_sum.test.cpp
+  - test/1_library_checker/tree/vertex_add_range_contour_sum_on_tree.test.cpp
+  - test/1_library_checker/tree/tree_diameter.test.cpp
+  - test/1_library_checker/tree/dynamic_tree_vertex_add_subtree_sum.test.cpp
+  - test/1_library_checker/tree/vertex_add_subtree_sum.test.cpp
+  - test/1_library_checker/tree/vertex_add_path_sum.test.cpp
+  - test/1_library_checker/tree/vertex_get_range_contour_add_on_tree.test.cpp
+  - test/1_library_checker/tree/dynamic_tree_vertex_set_path_composite.test.cpp
+  - test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
+  - test/1_library_checker/tree/vertex_set_path_composite.test.cpp
+  - test/1_library_checker/geometry/euclidean_mst.test.cpp
+  - test/1_library_checker/geometry/count_points_in_triangle.test.cpp
+  - test/1_library_checker/data_structure/static_rmq_sparsetable.test.cpp
+  - test/1_library_checker/data_structure/range_add_range_min_zkw2.test.cpp
+  - test/1_library_checker/data_structure/range_affine_range_sum.test.cpp
+  - test/1_library_checker/data_structure/persistent_range_affine_range_sum.test.cpp
+  - test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
+  - test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum.test.cpp
+  - test/1_library_checker/data_structure/range_affine_range_sum_pointer.test.cpp
+  - test/1_library_checker/data_structure/range_affine_point_get.test.cpp
+  - test/1_library_checker/data_structure/dynamic_point_set_rectangle_affine_rectangle_sum.test.cpp
+  - test/1_library_checker/data_structure/rectangle_add_point_get.test.cpp
+  - test/1_library_checker/data_structure/point_add_range_sum.test.cpp
+  - test/1_library_checker/data_structure/predecessor_problem.test.cpp
+  - test/1_library_checker/data_structure/static_rmq_zkw.test.cpp
+  - test/1_library_checker/data_structure/unionfind_with_potential_non_commutative_group.test.cpp
+  - test/1_library_checker/data_structure/static_rmq_cattree.test.cpp
+  - test/1_library_checker/data_structure/range_kth_smallest.test.cpp
+  - test/1_library_checker/data_structure/persistent_queue.test.cpp
+  - test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum_splay.test.cpp
+  - test/1_library_checker/data_structure/range_chmin_chmax_add_range_sum.test.cpp
+  - test/1_library_checker/data_structure/persistent_queue_pool.test.cpp
+  - test/1_library_checker/data_structure/range_reverse_range_sum_splay.test.cpp
+  - test/1_library_checker/data_structure/range_affine_range_sum_large_array.test.cpp
+  - test/1_library_checker/data_structure/static_rmq.test.cpp
+  - test/1_library_checker/data_structure/point_set_range_composite_pointer.test.cpp
+  - test/1_library_checker/data_structure/ordered_set.test.cpp
+  - test/1_library_checker/data_structure/ordered_set_treap.test.cpp
+  - test/1_library_checker/data_structure/ordered_set_splay.test.cpp
+  - test/1_library_checker/data_structure/unionfind.test.cpp
+  - test/1_library_checker/data_structure/persistent_queue_stackpool.test.cpp
+  - test/1_library_checker/data_structure/point_add_rectangle_sum.test.cpp
+  - test/1_library_checker/data_structure/range_add_range_min.test.cpp
+  - test/1_library_checker/data_structure/unionfind_with_potential.test.cpp
+  - test/1_library_checker/data_structure/point_set_range_frequency.test.cpp
+  - test/1_library_checker/data_structure/range_reverse_range_sum.test.cpp
+  - test/1_library_checker/data_structure/point_set_range_composite.test.cpp
+  - test/1_library_checker/data_structure/point_set_range_composite_large_array.test.cpp
 documentation_of: Algebra/ValidOperation.hpp
 layout: document
 redirect_from:

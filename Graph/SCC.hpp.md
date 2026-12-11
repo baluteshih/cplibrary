@@ -160,8 +160,8 @@ data:
   isVerificationFile: false
   path: Graph/SCC.hpp
   requiredBy:
-  - Misc/2sat.hpp
   - Graph/incremental_scc.hpp
+  - Misc/2sat.hpp
   timestamp: '2026-09-21 23:40:52+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

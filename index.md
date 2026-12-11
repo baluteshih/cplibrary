@@ -218,11 +218,20 @@ data:
       path: Enumerate/bfs_enumerate.hpp
       title: Enumerate/bfs_enumerate.hpp
     - icon: ':warning:'
+      path: Enumerate/distinct_subsequences.hpp
+      title: Enumerate/distinct_subsequences.hpp
+    - icon: ':warning:'
       path: Enumerate/permutation.hpp
       title: Enumerate/permutation.hpp
     - icon: ':warning:'
-      path: Enumerate/subset_enumerate.hpp
-      title: Enumerate/subset_enumerate.hpp
+      path: Enumerate/subsequences.hpp
+      title: Enumerate/subsequences.hpp
+    - icon: ':warning:'
+      path: Enumerate/subset_sums.hpp
+      title: Enumerate/subset_sums.hpp
+    - icon: ':warning:'
+      path: Enumerate/trees.hpp
+      title: Enumerate/trees.hpp
   - name: Flow
     pages:
     - icon: ':heavy_check_mark:'
@@ -610,6 +619,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: Tree/centroid_divide_and_conquer.hpp
       title: Tree/centroid_divide_and_conquer.hpp
+    - icon: ':warning:'
+      path: Tree/prufer.hpp
+      title: Tree/prufer.hpp
   - name: .
     pages:
     - icon: ':question:'
