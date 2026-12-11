@@ -17,19 +17,19 @@ struct PermutationRange {
     std::default_sentinel_t end() const { return {}; }
 };
 
-inline auto permutation(int l, int r) {
+inline auto permutations(int l, int r) {
     assert(l <= r);
     std::vector<int> p(r - l);
     std::iota(p.begin(), p.end(), l);
     return PermutationRange<int>{std::move(p)};
 }
 
-inline auto permutation(int n) {
-    return permutation(0, n);
+inline auto permutations(int n) {
+    return permutations(0, n);
 }
 
 template<std::ranges::range R>
-auto permutation(const R &arr) {
+auto permutations(const R &arr) {
     using T = std::ranges::range_value_t<R>;
     std::vector<T> p(std::begin(arr), std::end(arr));
     std::sort(p.begin(), p.end());
