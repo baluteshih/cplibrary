@@ -159,6 +159,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: DataStructure/MinMaxHeap.hpp
       title: MinMax Heap
+    - icon: ':warning:'
+      path: DataStructure/MultiArray.hpp
+      title: DataStructure/MultiArray.hpp
     - icon: ':heavy_check_mark:'
       path: DataStructure/OrderedSet.hpp
       title: Ordered Set
