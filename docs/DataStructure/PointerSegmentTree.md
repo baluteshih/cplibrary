@@ -14,7 +14,8 @@ template<
     bool pushdown = true, 
     template<typename> class Allocator = DefaultAllocator, 
     bool dynamic = false, 
-    bool persistent = false
+    bool persistent = false,
+    typename Index = int
 >
 class PointerSegmentTree;
 ```
@@ -29,6 +30,11 @@ class PointerSegmentTree;
 * `Allocator`: The allocator used for node management (e.g., `DefaultAllocator`, `PoolAllocator`, `StackPoolAllocator`).
 * `dynamic`: If `true`, nodes are allocated only when needed (dynamic Segment Tree).
 * `persistent`: If `true`, operations create new nodes to maintain previous versions (persistent Segment Tree).
+* `Index` is a signed integer type for the size, positions, interval bounds and search results. For large domains, use matching argument types in `Value::get(Index l, Index r)` if provided.
+
+```cpp
+PointerSegmentTree<int, void, true, DefaultAllocator, true, false, long long> seg(1LL << 60);
+```
 
 ---
 
@@ -36,8 +42,8 @@ class PointerSegmentTree;
 
 ```cpp
 PointerSegmentTree(const vector<Value> &data);
-PointerSegmentTree(int size); // requires !dynamic
-PointerSegmentTree(int size = 0); // requires dynamic || persistent
+PointerSegmentTree(Index size); // requires !dynamic
+PointerSegmentTree(Index size = 0); // requires dynamic || persistent
 ```
 
 * $O(N)$ for `vector` and `size` (non-dynamic) constructors.
@@ -48,19 +54,19 @@ PointerSegmentTree(int size = 0); // requires dynamic || persistent
 ## get
 
 ```cpp
-Value get(int x);
+Value get(Index x);
 ```
 
 * $O(\log N)$ time
 
-Returns the value at index `x`.
+Returns the value at index `x`. For an unallocated node, the initial value is `Value::get(x, x + 1)` if available, otherwise `Value()`. Pending tags still apply.
 
 ---
 
 ## range_prod
 
 ```cpp
-Value range_prod(int l, int r);
+Value range_prod(Index l, Index r);
 ```
 
 * `l` and `r` are $0$-indexed, representing the half-open interval `[l, r)`.
@@ -73,7 +79,7 @@ Returns the product (sum) of the range `[l, r)`. Returns `Value()` if `l == r`.
 ## modify
 
 ```cpp
-void modify(int x, const Value &v);
+void modify(Index x, const Value &v);
 ```
 
 * $O(\log N)$ time
@@ -85,7 +91,7 @@ Sets the value at index `x` to `v`.
 ## transform
 
 ```cpp
-void transform(int x, const auto &func);
+void transform(Index x, const auto &func);
 ```
 
 * `x` is $0$-indexed.
@@ -99,7 +105,7 @@ Applies `func(Value &node)` to the leaf node at index `x`.
 ## range_transform
 
 ```cpp
-void range_transform(int l, int r, const auto &tag);
+void range_transform(Index l, Index r, const auto &tag);
 ```
 
 * Requires `Tag` not to be `void`.
@@ -112,7 +118,7 @@ Applies the lazy tag `tag` to the range `[l, r)`.
 ## range_transform_beats
 
 ```cpp
-void range_transform_beats(int l, int r, const auto &tag, const auto &tag_condition);
+void range_transform_beats(Index l, Index r, const auto &tag, const auto &tag_condition);
 ```
 
 * Requires `Tag` not to be `void`.
@@ -128,7 +134,7 @@ Performs a "Segment Tree Beats" update on the range `[l, r)`.
 ## range_left_search
 
 ```cpp
-int range_left_search(const auto &condition, int l = -1, int r = -1);
+Index range_left_search(const auto &condition, Index l = -1, Index r = -1);
 ```
 
 * $O(\log N)$ time
@@ -145,7 +151,7 @@ Perform segment tree binary search within the range $[l, r)$ with left half firs
 ## range_right_search
 
 ```cpp
-int range_right_search(const auto &condition, int l = -1, int r = -1);
+Index range_right_search(const auto &condition, Index l = -1, Index r = -1);
 ```
 
 * $O(\log N)$ time
@@ -162,7 +168,7 @@ Perform segment tree binary search within the range $(l, r]$ with right half fir
 ## range_copy
 
 ```cpp
-void range_copy(int l, int r, PointerSegmentTree &other);
+void range_copy(Index l, Index r, PointerSegmentTree &other);
 ```
 
 * Requires `pushdown && persistent`.
@@ -176,7 +182,7 @@ Copies the range `[l, r)` from `other` to this tree by sharing nodes.
 
 ### printinfo
 ```cpp
-void printinfo(int l, int r);
+void printinfo(Index l, Index r);
 ```
 Prints detailed information (values and tags) for nodes covering the range `[l, r)`.
 
