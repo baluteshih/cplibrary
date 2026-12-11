@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Enumerate/subset_enumerate.hpp"
+#include "Enumerate/subset_sums.hpp"
 
 // [lft, rgt)
 template<typename T>
@@ -8,8 +8,8 @@ long long count_subset_sum(const std::vector<T> &arr, T lft, T rgt) {
     int n = arr.size();
     if (n == 0) return lft <= 0 && 0 < rgt;
     if (n == 1) return (lft <= 0 && 0 < rgt) + (lft <= arr[0] && arr[0] < rgt);
-    auto lset = subset_enumerate(std::vector<T>(arr.begin(), arr.begin() + n / 2));
-    auto rset = subset_enumerate(std::vector<T>(arr.begin() + n / 2, arr.end()));
+    auto lset = subset_sums(std::vector<T>(arr.begin(), arr.begin() + n / 2));
+    auto rset = subset_sums(std::vector<T>(arr.begin() + n / 2, arr.end()));
     std::ranges::sort(lset, std::greater<T>()), std::ranges::sort(rset);
     auto count = [&](T gap) -> long long {
         long long res = 0;
@@ -40,8 +40,8 @@ std::vector<long long> count_subset_sum_with_count(const std::vector<T> &arr, T 
         Val operator+(const Val &rhs) const { return Val(v + rhs.v, cnt + rhs.cnt); }
         auto operator<=>(const Val&) const = default;
     };
-    auto lset = subset_enumerate(std::vector<Val>(arr.begin(), arr.begin() + n / 2));
-    auto rset = subset_enumerate(std::vector<Val>(arr.begin() + n / 2, arr.end()));
+    auto lset = subset_sums(std::vector<Val>(arr.begin(), arr.begin() + n / 2));
+    auto rset = subset_sums(std::vector<Val>(arr.begin() + n / 2, arr.end()));
     std::ranges::sort(lset, std::greater<Val>()), std::ranges::sort(rset);
     auto count = [&](T gap) -> std::vector<long long> {
         std::vector<long long> res(n + 1), cur(n + 1);
