@@ -80,14 +80,15 @@ data:
     \ max(x, val); }\nvoid chmin(auto &x, auto val) { x = min(x, val); }\nauto floor_div(auto\
     \ a, auto b) { return a / b - (a % b && (a < 0) ^ (b < 0)); }\nauto ceil_div(auto\
     \ a, auto b) { return a / b + (a % b && (a < 0) ^ (b > 0)); }\nstring bitstring(auto\
-    \ x, int width = -1) {\n    string res;\n    while (x) res.push_back((x & 1) +\
-    \ '0'), x >>= 1;\n    if (res.empty()) res = \"0\";\n    if (width != -1) res.resize(width,\
-    \ '0');\n    ranges::reverse(res);\n    return res;\n}\nvector<int> count_array(const\
-    \ auto &container, int sz = -1) {\n    if (sz == -1) sz = *ranges::max_element(container)\
-    \ + 1;\n    vector<int> res(sz);\n    for (auto x : container) ++res[x];\n   \
-    \ return res;\n}\n#line 4 \"test/1_library_checker/geometry/euclidean_mst.test.cpp\"\
-    \n\n#line 2 \"Geometry/DelaunayTriangulation.hpp\"\n\n#line 2 \"Geometry/base.hpp\"\
-    \n    \ntemplate <typename T>\nusing DefaultFloat = std::conditional_t<std::is_floating_point_v<T>,\
+    \ x, int width = -1) {\n    assert(x >= 0);\n    string res;\n    while (x) res.push_back((x\
+    \ & 1) + '0'), x >>= 1;\n    if (res.empty()) res = \"0\";\n    if (width != -1)\
+    \ res.resize(width, '0');\n    ranges::reverse(res);\n    return res;\n}\nvector<int>\
+    \ count_array(const auto &container, int sz = -1) {\n    if (container.empty())\
+    \ return {};\n    if (sz == -1) sz = *ranges::max_element(container) + 1;\n  \
+    \  vector<int> res(sz);\n    for (auto x : container) ++res[x];\n    return res;\n\
+    }\n#line 4 \"test/1_library_checker/geometry/euclidean_mst.test.cpp\"\n\n#line\
+    \ 2 \"Geometry/DelaunayTriangulation.hpp\"\n\n#line 2 \"Geometry/base.hpp\"\n\
+    \    \ntemplate <typename T>\nusing DefaultFloat = std::conditional_t<std::is_floating_point_v<T>,\
     \ T, double>;\n\ntemplate <typename T>\nconstexpr T get_default_eps() {\n    if\
     \ constexpr (std::is_same_v<T, float>)\n        return T(1e-6);\n    else if constexpr\
     \ (std::is_same_v<T, double>)\n        return T(1e-9);\n    else if constexpr\
@@ -530,7 +531,7 @@ data:
   isVerificationFile: true
   path: test/1_library_checker/geometry/euclidean_mst.test.cpp
   requiredBy: []
-  timestamp: '2026-11-08 14:42:51+08:00'
+  timestamp: '2026-12-14 18:44:42+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/geometry/euclidean_mst.test.cpp
