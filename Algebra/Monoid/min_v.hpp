@@ -1,6 +1,6 @@
 #pragma once
 
-template<typename T, T inf = std::numeric_limits<T>::max()>
+template<typename T, T inf = std::numeric_limits<T>::max() / 2>
 struct min_v {
     T val;
     min_v(T _val = inf): val(_val) {}

@@ -1,6 +1,6 @@
 #pragma once
 
-template<typename T, T neginf = std::numeric_limits<T>::lowest()>
+template<typename T, T neginf = std::numeric_limits<T>::lowest() / 2>
 struct max_v {
     T val;
     max_v(T _val = neginf): val(_val) {}
