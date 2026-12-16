@@ -11,8 +11,8 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"Numeric/berlekamp_massey.hpp\"\n\ntemplate <typename T>\n\
-    std::vector<T> berlekamp_massey(const std::vector<T> &output) {\n    std::vector<T>\
+  bundledCode: "#line 2 \"Polynomial/berlekamp_massey.hpp\"\n\ntemplate <typename\
+    \ T>\nstd::vector<T> berlekamp_massey(const std::vector<T> &output) {\n    std::vector<T>\
     \ d(output.size() + 1), me, he;\n    for (int f = 0, i = 1; i <= int(output.size());\
     \ ++i) {\n        for (int j = 0; j < int(me.size()); ++j)\n            d[i] +=\
     \ output[i - j - 2] * me[j];\n        if ((d[i] -= output[i - 1]) == 0) continue;\n\
@@ -35,16 +35,16 @@ data:
     \ = i;\n        me = o;\n    }\n    return me;\n}\n"
   dependsOn: []
   isVerificationFile: false
-  path: Numeric/berlekamp_massey.hpp
+  path: Polynomial/berlekamp_massey.hpp
   requiredBy: []
-  timestamp: '2026-10-03 13:08:40+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/other/find_linear_recurrence.test.cpp
-documentation_of: Numeric/berlekamp_massey.hpp
+documentation_of: Polynomial/berlekamp_massey.hpp
 layout: document
 redirect_from:
-- /library/Numeric/berlekamp_massey.hpp
-- /library/Numeric/berlekamp_massey.hpp.html
-title: Numeric/berlekamp_massey.hpp
+- /library/Polynomial/berlekamp_massey.hpp
+- /library/Polynomial/berlekamp_massey.hpp.html
+title: Polynomial/berlekamp_massey.hpp
 ---

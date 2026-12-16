@@ -15,26 +15,26 @@ data:
     title: Polynomial/NTT.hpp
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: Numbers/bell_number.hpp
-    title: Numbers/bell_number.hpp
+    path: Combinatorics/bell_number.hpp
+    title: Combinatorics/bell_number.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/bernoulli_number.hpp
-    title: Numbers/bernoulli_number.hpp
+    path: Combinatorics/bernoulli_number.hpp
+    title: Combinatorics/bernoulli_number.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/partition_number.hpp
-    title: Numbers/partition_number.hpp
+    path: Combinatorics/partition_number.hpp
+    title: Combinatorics/partition_number.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_first_kind.hpp
-    title: Numbers/stirling_first_kind.hpp
+    path: Combinatorics/stirling_first_kind.hpp
+    title: Combinatorics/stirling_first_kind.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_first_kind_row.hpp
-    title: Numbers/stirling_first_kind_row.hpp
+    path: Combinatorics/stirling_first_kind_row.hpp
+    title: Combinatorics/stirling_first_kind_row.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_second_kind.hpp
-    title: Numbers/stirling_second_kind.hpp
+    path: Combinatorics/stirling_second_kind.hpp
+    title: Combinatorics/stirling_second_kind.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_second_kind_row.hpp
-    title: Numbers/stirling_second_kind_row.hpp
+    path: Combinatorics/stirling_second_kind_row.hpp
+    title: Combinatorics/stirling_second_kind_row.hpp
   - icon: ':heavy_check_mark:'
     path: Polynomial/Bostan_Mori.hpp
     title: Polynomial/Bostan_Mori.hpp
@@ -427,19 +427,19 @@ data:
   isVerificationFile: false
   path: Polynomial/Polynomial.hpp
   requiredBy:
+  - Combinatorics/stirling_second_kind.hpp
+  - Combinatorics/stirling_second_kind_row.hpp
+  - Combinatorics/stirling_first_kind.hpp
+  - Combinatorics/stirling_first_kind_row.hpp
+  - Combinatorics/bernoulli_number.hpp
+  - Combinatorics/partition_number.hpp
+  - Combinatorics/bell_number.hpp
   - Polynomial/lagrange_interpolate_iota.hpp
   - Polynomial/Bostan_Mori.hpp
   - Polynomial/linear_recursion.hpp
   - Polynomial/shift.hpp
   - Polynomial/interpolate.hpp
   - Polynomial/Sqrt.hpp
-  - Numbers/stirling_second_kind.hpp
-  - Numbers/stirling_second_kind_row.hpp
-  - Numbers/stirling_first_kind.hpp
-  - Numbers/stirling_first_kind_row.hpp
-  - Numbers/bernoulli_number.hpp
-  - Numbers/partition_number.hpp
-  - Numbers/bell_number.hpp
   timestamp: '2026-11-07 14:46:12+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

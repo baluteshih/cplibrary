@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
@@ -19,17 +19,20 @@ data:
   - icon: ':heavy_check_mark:'
     path: Polynomial/Polynomial.hpp
     title: Polynomial/Polynomial.hpp
+  - icon: ':heavy_check_mark:'
+    path: Polynomial/shift.hpp
+    title: Polynomial/shift.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/number_theory/bernoulli_number.test.cpp
-    title: test/1_library_checker/number_theory/bernoulli_number.test.cpp
+    path: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind.test.cpp
+    title: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"Numbers/bernoulli_number.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
+  bundledCode: "#line 2 \"Combinatorics/stirling_first_kind.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
     \n\n#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/Modint.hpp\"\n\n// Reference:\
     \ Atcoder Library https://github.com/atcoder/ac-library\n#line 2 \"Numeric/internal_math.hpp\"\
     \n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
@@ -256,15 +259,16 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Numeric/Combination.hpp\"\
-    \n\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
-    \ internal::modint_base>\nclass Combination {\n    inline static int N = 1;\n\
-    public:\n    inline static std::vector<T> fac = {T(1)};\n    inline static std::vector<T>\
-    \ ifac = {T(1)};\n    Combination(int n) { ensure_upper_bound(n); }\n    Combination(int\
-    \ n, T v) { \n        N = 1;\n        std::vector<T>(n, v.raw(1)).swap(fac);\n\
-    \        std::vector<T>(n, v.raw(1)).swap(ifac);\n        ensure_upper_bound(n);\n\
-    \    }\n    T C(int n, int m) {\n        if (n < m || m < 0) return 0;\n     \
-    \   return fac[n] * ifac[m] * ifac[n - m];\n    }\n    T invC(int n, int m) {\n\
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Polynomial/shift.hpp\"\
+    \n\n#line 2 \"Combinatorics/Combination.hpp\"\n\n#line 4 \"Combinatorics/Combination.hpp\"\
+    \n\ntemplate<class T>\nrequires std::derived_from<T, internal::modint_base>\n\
+    class Combination {\n    inline static int N = 1;\npublic:\n    inline static\
+    \ std::vector<T> fac = {T(1)};\n    inline static std::vector<T> ifac = {T(1)};\n\
+    \    Combination(int n) { ensure_upper_bound(n); }\n    Combination(int n, T v)\
+    \ { \n        N = 1;\n        std::vector<T>(n, v.raw(1)).swap(fac);\n       \
+    \ std::vector<T>(n, v.raw(1)).swap(ifac);\n        ensure_upper_bound(n);\n  \
+    \  }\n    T C(int n, int m) {\n        if (n < m || m < 0) return 0;\n       \
+    \ return fac[n] * ifac[m] * ifac[n - m];\n    }\n    T invC(int n, int m) {\n\
     \        assert(n >= m && m >= 0);\n        return ifac[n] * fac[m] * fac[n -\
     \ m];\n    }\n    T P(int n, int m) {\n        if (n < m) return 0;\n        return\
     \ fac[n] * ifac[n - m];\n    }\n    T H(int n, int m) {\n        return C(n +\
@@ -282,35 +286,44 @@ data:
     \    return power(base.inv(), n);\n}\ntemplate<class T>\nstd::vector<T> linear_inverse(int\
     \ n) {\n    std::vector<T> res(n + 1, 1);\n    int MOD = T().mod();\n    for (int\
     \ i = 2; i <= n; ++i) {\n        res[i] = res[MOD % i] * (MOD - MOD / i); \n \
-    \   }\n    return res;\n}\n}\n#line 5 \"Numbers/bernoulli_number.hpp\"\n\ntemplate\
-    \ <typename T>\nstd::vector<T> bernoulli_number(int n) {\n    Poly<T> f(n + 1);\n\
-    \    Combination<T> comb(n + 2);\n    for (int i = 0; i <= n; ++i) f[i] = comb.ifac[i\
-    \ + 1];\n    auto res = f.Inv();\n    for (int i = 0; i <= n; ++i) res[i] *= comb.fac[i];\n\
-    \    return std::vector<T>(res.begin(), res.end());\n}\n"
-  code: "#pragma once\n\n#include \"Polynomial/Polynomial.hpp\"\n#include \"Numeric/Combination.hpp\"\
-    \n\ntemplate <typename T>\nstd::vector<T> bernoulli_number(int n) {\n    Poly<T>\
-    \ f(n + 1);\n    Combination<T> comb(n + 2);\n    for (int i = 0; i <= n; ++i)\
-    \ f[i] = comb.ifac[i + 1];\n    auto res = f.Inv();\n    for (int i = 0; i <=\
-    \ n; ++i) res[i] *= comb.fac[i];\n    return std::vector<T>(res.begin(), res.end());\n\
-    }\n"
+    \   }\n    return res;\n}\n}\n#line 5 \"Polynomial/shift.hpp\"\n\ntemplate<class\
+    \ T>\nPoly<T>& Poly<T>::shift(T c) { // f(x + c), 5e5/149ms\n    if (c == 0) return\
+    \ *this;\n    Poly A(*this), B(CombFunc::power(c, n()));\n    Combination<T> comb(n());\n\
+    \    A.imul(comb.fac).irev();\n    B.imul(comb.ifac);\n    auto res = (A * B).isz(n()).irev();\n\
+    \    for (int i = 0; i < n(); ++i)\n        (*this)[i] = res[i] * comb.ifac[i];\n\
+    \    return *this;\n}\n#line 5 \"Combinatorics/stirling_first_kind.hpp\"\n\ntemplate\
+    \ <typename T>\nstd::vector<T> stirling_first_kind(int n) {\n    if (n <= 0) return\
+    \ {T(1)};\n    int lg = std::bit_width(static_cast<unsigned int>(n));\n    Poly<T>\
+    \ f({0, 1});\n    for (int i = lg - 2; i >= 0; --i) {\n        int _n = n >> i;\n\
+    \        f *= Poly<T>(f).shift(T(_n >> 1));\n        if (_n & 1) f = (f << 1)\
+    \ + (f * T(_n - 1)).isz(f.size() + 1);\n    }\n    for (int i = (n & 1) ^ 1; i\
+    \ <= n; i += 2) f[i] *= T(-1);\n    return f;\n}\n"
+  code: "#pragma once\n\n#include \"Polynomial/Polynomial.hpp\"\n#include \"Polynomial/shift.hpp\"\
+    \n\ntemplate <typename T>\nstd::vector<T> stirling_first_kind(int n) {\n    if\
+    \ (n <= 0) return {T(1)};\n    int lg = std::bit_width(static_cast<unsigned int>(n));\n\
+    \    Poly<T> f({0, 1});\n    for (int i = lg - 2; i >= 0; --i) {\n        int\
+    \ _n = n >> i;\n        f *= Poly<T>(f).shift(T(_n >> 1));\n        if (_n & 1)\
+    \ f = (f << 1) + (f * T(_n - 1)).isz(f.size() + 1);\n    }\n    for (int i = (n\
+    \ & 1) ^ 1; i <= n; i += 2) f[i] *= T(-1);\n    return f;\n}\n"
   dependsOn:
   - Polynomial/Polynomial.hpp
   - Polynomial/NTT.hpp
   - Numeric/Modint.hpp
   - Numeric/internal_math.hpp
   - Numeric/internal_primitive_root.hpp
-  - Numeric/Combination.hpp
+  - Polynomial/shift.hpp
+  - Combinatorics/Combination.hpp
   isVerificationFile: false
-  path: Numbers/bernoulli_number.hpp
+  path: Combinatorics/stirling_first_kind.hpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/number_theory/bernoulli_number.test.cpp
-documentation_of: Numbers/bernoulli_number.hpp
+  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind.test.cpp
+documentation_of: Combinatorics/stirling_first_kind.hpp
 layout: document
 redirect_from:
-- /library/Numbers/bernoulli_number.hpp
-- /library/Numbers/bernoulli_number.hpp.html
-title: Numbers/bernoulli_number.hpp
+- /library/Combinatorics/stirling_first_kind.hpp
+- /library/Combinatorics/stirling_first_kind.hpp.html
+title: Combinatorics/stirling_first_kind.hpp
 ---

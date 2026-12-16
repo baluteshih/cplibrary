@@ -2,11 +2,11 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_first_kind_row.hpp
-    title: Numbers/stirling_first_kind_row.hpp
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
   - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
+    path: Combinatorics/stirling_first_kind_row.hpp
+    title: Combinatorics/stirling_first_kind_row.hpp
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
@@ -142,8 +142,8 @@ data:
     \    unsigned int _v;\n    static constexpr unsigned int umod() { return m; }\n\
     \    static constexpr bool prime = internal::is_prime<m>;\n};\n\nusing modint998244353\
     \ = static_modint<998244353>;\nusing modint1000000007 = static_modint<1000000007>;\n\
-    #line 2 \"Numbers/stirling_first_kind_row.hpp\"\n\n#line 2 \"Numeric/Combination.hpp\"\
-    \n\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
+    #line 2 \"Combinatorics/stirling_first_kind_row.hpp\"\n\n#line 2 \"Combinatorics/Combination.hpp\"\
+    \n\n#line 4 \"Combinatorics/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
     \ internal::modint_base>\nclass Combination {\n    inline static int N = 1;\n\
     public:\n    inline static std::vector<T> fac = {T(1)};\n    inline static std::vector<T>\
     \ ifac = {T(1)};\n    Combination(int n) { ensure_upper_bound(n); }\n    Combination(int\
@@ -292,7 +292,7 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 5 \"Numbers/stirling_first_kind_row.hpp\"\
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 5 \"Combinatorics/stirling_first_kind_row.hpp\"\
     \n\ntemplate <typename T>\nstd::vector<T> stirling_first_kind_row(int k, int n)\
     \ {\n    if (n < k) return {};\n    Combination<T> comb(n + 1);\n    auto inv\
     \ = CombFunc::linear_inverse<T>(n + 1);\n    Poly<T> res(n + 1);\n    for (int\
@@ -305,24 +305,24 @@ data:
     n\"[i == n];\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_fixed_k\"\
     \n#include \"assumption.hpp\"\n\n#include \"Numeric/Modint.hpp\"\n#include \"\
-    Numbers/stirling_first_kind_row.hpp\"\n\nusing mint = modint998244353;\n\nint\
-    \ main() {\n    std::ios::sync_with_stdio(0), std::cin.tie(0);\n    int n, k;\n\
-    \    std::cin >> n >> k;\n    auto res = stirling_first_kind_row<mint>(k, n);\n\
-    \    for (int i = k; i <= n; ++i)\n        std::cout << res[i] << \" \\n\"[i ==\
-    \ n];\n}\n"
+    Combinatorics/stirling_first_kind_row.hpp\"\n\nusing mint = modint998244353;\n\
+    \nint main() {\n    std::ios::sync_with_stdio(0), std::cin.tie(0);\n    int n,\
+    \ k;\n    std::cin >> n >> k;\n    auto res = stirling_first_kind_row<mint>(k,\
+    \ n);\n    for (int i = k; i <= n; ++i)\n        std::cout << res[i] << \" \\\
+    n\"[i == n];\n}\n"
   dependsOn:
   - assumption.hpp
   - Numeric/Modint.hpp
   - Numeric/internal_math.hpp
-  - Numbers/stirling_first_kind_row.hpp
-  - Numeric/Combination.hpp
+  - Combinatorics/stirling_first_kind_row.hpp
+  - Combinatorics/Combination.hpp
   - Polynomial/Polynomial.hpp
   - Polynomial/NTT.hpp
   - Numeric/internal_primitive_root.hpp
   isVerificationFile: true
   path: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp

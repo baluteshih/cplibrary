@@ -2,11 +2,11 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numbers/bell_number.hpp
-    title: Numbers/bell_number.hpp
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
   - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
+    path: Combinatorics/bell_number.hpp
+    title: Combinatorics/bell_number.hpp
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
@@ -141,8 +141,8 @@ data:
     \    unsigned int _v;\n    static constexpr unsigned int umod() { return m; }\n\
     \    static constexpr bool prime = internal::is_prime<m>;\n};\n\nusing modint998244353\
     \ = static_modint<998244353>;\nusing modint1000000007 = static_modint<1000000007>;\n\
-    #line 2 \"Numbers/bell_number.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\n\
-    \n#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/internal_primitive_root.hpp\"\
+    #line 2 \"Combinatorics/bell_number.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
+    \n\n#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/internal_primitive_root.hpp\"\
     \n\n#line 4 \"Numeric/internal_primitive_root.hpp\"\n\n// reference: Atcoder Library\
     \ https://github.com/atcoder/ac-library\n\nnamespace internal { \n// Compile time\
     \ primitive root\n// @param m must be prime\n// @return primitive root (and minimum\
@@ -265,8 +265,8 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Numeric/Combination.hpp\"\
-    \n\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Combinatorics/Combination.hpp\"\
+    \n\n#line 4 \"Combinatorics/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
     \ internal::modint_base>\nclass Combination {\n    inline static int N = 1;\n\
     public:\n    inline static std::vector<T> fac = {T(1)};\n    inline static std::vector<T>\
     \ ifac = {T(1)};\n    Combination(int n) { ensure_upper_bound(n); }\n    Combination(int\
@@ -291,7 +291,7 @@ data:
     \    return power(base.inv(), n);\n}\ntemplate<class T>\nstd::vector<T> linear_inverse(int\
     \ n) {\n    std::vector<T> res(n + 1, 1);\n    int MOD = T().mod();\n    for (int\
     \ i = 2; i <= n; ++i) {\n        res[i] = res[MOD % i] * (MOD - MOD / i); \n \
-    \   }\n    return res;\n}\n}\n#line 5 \"Numbers/bell_number.hpp\"\n\ntemplate\
+    \   }\n    return res;\n}\n}\n#line 5 \"Combinatorics/bell_number.hpp\"\n\ntemplate\
     \ <typename T>\nstd::vector<T> bell_number(int n) {\n    Poly<T> f(n + 1);\n \
     \   Combination<T> comb(n + 1);\n    for (int i = 1; i <= n; ++i) f[i] = comb.ifac[i];\n\
     \    auto res = f.Exp();\n    for (int i = 0; i <= n; ++i) res[i] *= comb.fac[i];\n\
@@ -301,7 +301,7 @@ data:
     \    for (int i = 0; i <= n; ++i)\n        std::cout << res[i] << \" \\n\"[i ==\
     \ n];\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/bell_number\"\n#include\
-    \ \"assumption.hpp\"\n\n#include \"Numeric/Modint.hpp\"\n#include \"Numbers/bell_number.hpp\"\
+    \ \"assumption.hpp\"\n\n#include \"Numeric/Modint.hpp\"\n#include \"Combinatorics/bell_number.hpp\"\
     \n\nusing mint = modint998244353;\n\nint main() {\n    std::ios::sync_with_stdio(0),\
     \ std::cin.tie(0);\n    int n;\n    std::cin >> n;\n    auto res = bell_number<mint>(n);\n\
     \    for (int i = 0; i <= n; ++i)\n        std::cout << res[i] << \" \\n\"[i ==\
@@ -310,15 +310,15 @@ data:
   - assumption.hpp
   - Numeric/Modint.hpp
   - Numeric/internal_math.hpp
-  - Numbers/bell_number.hpp
+  - Combinatorics/bell_number.hpp
   - Polynomial/Polynomial.hpp
   - Polynomial/NTT.hpp
   - Numeric/internal_primitive_root.hpp
-  - Numeric/Combination.hpp
+  - Combinatorics/Combination.hpp
   isVerificationFile: true
   path: test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp

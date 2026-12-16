@@ -3,8 +3,8 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Binomial.hpp
-    title: Numeric/Binomial.hpp
+    path: Combinatorics/Binomial.hpp
+    title: Combinatorics/Binomial.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp
@@ -29,7 +29,7 @@ data:
   isVerificationFile: false
   path: Numeric/mod_inv.hpp
   requiredBy:
-  - Numeric/Binomial.hpp
+  - Combinatorics/Binomial.hpp
   timestamp: '2026-06-19 20:51:50+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

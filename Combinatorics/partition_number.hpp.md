@@ -26,7 +26,7 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"Numbers/partition_number.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
+  bundledCode: "#line 2 \"Combinatorics/partition_number.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
     \n\n#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/Modint.hpp\"\n\n// Reference:\
     \ Atcoder Library https://github.com/atcoder/ac-library\n#line 2 \"Numeric/internal_math.hpp\"\
     \n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
@@ -253,7 +253,7 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 4 \"Numbers/partition_number.hpp\"\
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 4 \"Combinatorics/partition_number.hpp\"\
     \n\ntemplate <typename T>\nstd::vector<T> partition_number(int n) {\n    int m\
     \ = std::sqrt(n) + 10;\n    Poly<T> f(n + 1);\n    for (int x = -m; x < m; ++x)\
     \ {\n        long long d = (long long)x * (3 * x - 1) / 2;\n        if (d > n)\
@@ -272,16 +272,16 @@ data:
   - Numeric/internal_math.hpp
   - Numeric/internal_primitive_root.hpp
   isVerificationFile: false
-  path: Numbers/partition_number.hpp
+  path: Combinatorics/partition_number.hpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/enumerative_combinatorics/partition_function.test.cpp
-documentation_of: Numbers/partition_number.hpp
+documentation_of: Combinatorics/partition_number.hpp
 layout: document
 redirect_from:
-- /library/Numbers/partition_number.hpp
-- /library/Numbers/partition_number.hpp.html
-title: Numbers/partition_number.hpp
+- /library/Combinatorics/partition_number.hpp
+- /library/Combinatorics/partition_number.hpp.html
+title: Combinatorics/partition_number.hpp
 ---

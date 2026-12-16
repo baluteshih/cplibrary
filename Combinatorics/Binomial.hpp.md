@@ -33,7 +33,7 @@ data:
   attributes:
     links:
     - https://maspypy.github.io/library/mod/binomial.hpp
-  bundledCode: "#line 2 \"Numeric/Binomial.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\
+  bundledCode: "#line 2 \"Combinatorics/Binomial.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\
     \n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
     \ _MSC_VER\n#include <intrin.h>\n#endif\n\nnamespace internal {\nconstexpr long\
     \ long safe_mod(long long x, long long m) {\n    x %= m;\n    if (x < 0) x +=\
@@ -156,7 +156,7 @@ data:
     \ %= mod;\n    if (val < 0) val += mod;\n    T a = val, b = mod, u = 1, v = 0,\
     \ t;\n    while (b > 0) {\n        t = a / b;\n        std::swap(a -= t * b, b),\
     \ std::swap(u -= t * v, v);\n    }\n    if (u < 0) u += mod;\n    return u;\n\
-    }\n#line 8 \"Numeric/Binomial.hpp\"\n\n// source: https://maspypy.github.io/library/mod/binomial.hpp\n\
+    }\n#line 8 \"Combinatorics/Binomial.hpp\"\n\n// source: https://maspypy.github.io/library/mod/binomial.hpp\n\
     struct BinomialPrimePower {\n    int p, e, pp, root, ord;\n    std::vector<int>\
     \ exp, log_fact, power;\n    barrett bt_p, bt_pp;\n    BinomialPrimePower(int\
     \ _p, int _e) : p(_p), e(_e), power(e + 1, 1), bt_p(1), bt_pp(1) {\n        for\
@@ -267,16 +267,16 @@ data:
   - Numeric/mod_pow.hpp
   - Numeric/mod_inv.hpp
   isVerificationFile: false
-  path: Numeric/Binomial.hpp
+  path: Combinatorics/Binomial.hpp
   requiredBy: []
-  timestamp: '2026-06-19 20:51:50+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp
-documentation_of: Numeric/Binomial.hpp
+documentation_of: Combinatorics/Binomial.hpp
 layout: document
 redirect_from:
-- /library/Numeric/Binomial.hpp
-- /library/Numeric/Binomial.hpp.html
-title: Numeric/Binomial.hpp
+- /library/Combinatorics/Binomial.hpp
+- /library/Combinatorics/Binomial.hpp.html
+title: Combinatorics/Binomial.hpp
 ---

@@ -6,23 +6,23 @@ data:
     title: Numeric/internal_math.hpp
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: Numbers/bell_number.hpp
-    title: Numbers/bell_number.hpp
+    path: Combinatorics/bell_number.hpp
+    title: Combinatorics/bell_number.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/bernoulli_number.hpp
-    title: Numbers/bernoulli_number.hpp
+    path: Combinatorics/bernoulli_number.hpp
+    title: Combinatorics/bernoulli_number.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_first_kind.hpp
-    title: Numbers/stirling_first_kind.hpp
+    path: Combinatorics/stirling_first_kind.hpp
+    title: Combinatorics/stirling_first_kind.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_first_kind_row.hpp
-    title: Numbers/stirling_first_kind_row.hpp
+    path: Combinatorics/stirling_first_kind_row.hpp
+    title: Combinatorics/stirling_first_kind_row.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_second_kind.hpp
-    title: Numbers/stirling_second_kind.hpp
+    path: Combinatorics/stirling_second_kind.hpp
+    title: Combinatorics/stirling_second_kind.hpp
   - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_second_kind_row.hpp
-    title: Numbers/stirling_second_kind_row.hpp
+    path: Combinatorics/stirling_second_kind_row.hpp
+    title: Combinatorics/stirling_second_kind_row.hpp
   - icon: ':heavy_check_mark:'
     path: Polynomial/lagrange_interpolate_iota.hpp
     title: Polynomial/lagrange_interpolate_iota.hpp
@@ -62,7 +62,7 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"Numeric/Combination.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\
+  bundledCode: "#line 2 \"Combinatorics/Combination.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\
     \n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
     \ _MSC_VER\n#include <intrin.h>\n#endif\n\nnamespace internal {\nconstexpr long\
     \ long safe_mod(long long x, long long m) {\n    x %= m;\n    if (x < 0) x +=\
@@ -118,7 +118,7 @@ data:
     \    struct modint_base {};\n    struct static_modint_base : modint_base {};\n\
     \    template <class T> using is_modint = std::is_base_of<modint_base, T>;\n \
     \   template <class T> using is_modint_t = std::enable_if_t<is_modint<T>::value>;\n\
-    }  // namespace internal\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class\
+    }  // namespace internal\n#line 4 \"Combinatorics/Combination.hpp\"\n\ntemplate<class\
     \ T>\nrequires std::derived_from<T, internal::modint_base>\nclass Combination\
     \ {\n    inline static int N = 1;\npublic:\n    inline static std::vector<T> fac\
     \ = {T(1)};\n    inline static std::vector<T> ifac = {T(1)};\n    Combination(int\
@@ -173,17 +173,17 @@ data:
   dependsOn:
   - Numeric/internal_math.hpp
   isVerificationFile: false
-  path: Numeric/Combination.hpp
+  path: Combinatorics/Combination.hpp
   requiredBy:
+  - Combinatorics/stirling_second_kind.hpp
+  - Combinatorics/stirling_second_kind_row.hpp
+  - Combinatorics/stirling_first_kind.hpp
+  - Combinatorics/stirling_first_kind_row.hpp
+  - Combinatorics/bernoulli_number.hpp
+  - Combinatorics/bell_number.hpp
   - Polynomial/lagrange_interpolate_iota.hpp
   - Polynomial/shift.hpp
-  - Numbers/stirling_second_kind.hpp
-  - Numbers/stirling_second_kind_row.hpp
-  - Numbers/stirling_first_kind.hpp
-  - Numbers/stirling_first_kind_row.hpp
-  - Numbers/bernoulli_number.hpp
-  - Numbers/bell_number.hpp
-  timestamp: '2026-06-29 01:18:59+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp
@@ -195,10 +195,10 @@ data:
   - test/1_library_checker/number_theory/bernoulli_number.test.cpp
   - test/1_library_checker/polynomial/shift_of_sampling_points_of_polynomial.test.cpp
   - test/1_library_checker/polynomial/polynomial_taylor_shift.test.cpp
-documentation_of: Numeric/Combination.hpp
+documentation_of: Combinatorics/Combination.hpp
 layout: document
 redirect_from:
-- /library/Numeric/Combination.hpp
-- /library/Numeric/Combination.hpp.html
-title: Numeric/Combination.hpp
+- /library/Combinatorics/Combination.hpp
+- /library/Combinatorics/Combination.hpp.html
+title: Combinatorics/Combination.hpp
 ---

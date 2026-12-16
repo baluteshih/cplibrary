@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numbers/partition_number.hpp
-    title: Numbers/partition_number.hpp
+    path: Combinatorics/partition_number.hpp
+    title: Combinatorics/partition_number.hpp
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
@@ -139,7 +139,7 @@ data:
     \    unsigned int _v;\n    static constexpr unsigned int umod() { return m; }\n\
     \    static constexpr bool prime = internal::is_prime<m>;\n};\n\nusing modint998244353\
     \ = static_modint<998244353>;\nusing modint1000000007 = static_modint<1000000007>;\n\
-    #line 2 \"Numbers/partition_number.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
+    #line 2 \"Combinatorics/partition_number.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
     \n\n#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/internal_primitive_root.hpp\"\
     \n\n#line 4 \"Numeric/internal_primitive_root.hpp\"\n\n// reference: Atcoder Library\
     \ https://github.com/atcoder/ac-library\n\nnamespace internal { \n// Compile time\
@@ -263,7 +263,7 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 4 \"Numbers/partition_number.hpp\"\
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 4 \"Combinatorics/partition_number.hpp\"\
     \n\ntemplate <typename T>\nstd::vector<T> partition_number(int n) {\n    int m\
     \ = std::sqrt(n) + 10;\n    Poly<T> f(n + 1);\n    for (int x = -m; x < m; ++x)\
     \ {\n        long long d = (long long)x * (3 * x - 1) / 2;\n        if (d > n)\
@@ -274,7 +274,7 @@ data:
     \    for (int i = 0; i <= n; ++i)\n        std::cout << res[i] << \" \\n\"[i ==\
     \ n];\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/partition_function\"\n\
-    #include \"assumption.hpp\"\n\n#include \"Numeric/Modint.hpp\"\n#include \"Numbers/partition_number.hpp\"\
+    #include \"assumption.hpp\"\n\n#include \"Numeric/Modint.hpp\"\n#include \"Combinatorics/partition_number.hpp\"\
     \n\nusing mint = modint998244353;\n\nint main() {\n    std::ios::sync_with_stdio(0),\
     \ std::cin.tie(0);\n    int n;\n    std::cin >> n;\n    auto res = partition_number<mint>(n);\n\
     \    for (int i = 0; i <= n; ++i)\n        std::cout << res[i] << \" \\n\"[i ==\
@@ -283,14 +283,14 @@ data:
   - assumption.hpp
   - Numeric/Modint.hpp
   - Numeric/internal_math.hpp
-  - Numbers/partition_number.hpp
+  - Combinatorics/partition_number.hpp
   - Polynomial/Polynomial.hpp
   - Polynomial/NTT.hpp
   - Numeric/internal_primitive_root.hpp
   isVerificationFile: true
   path: test/1_library_checker/enumerative_combinatorics/partition_function.test.cpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/enumerative_combinatorics/partition_function.test.cpp

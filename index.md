@@ -48,13 +48,13 @@ data:
     - icon: ':warning:'
       path: Algebra/Monoid/and_v.hpp
       title: Algebra/Monoid/and_v.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: Algebra/Monoid/concept.hpp
       title: Algebra/Monoid/concept.hpp
     - icon: ':heavy_check_mark:'
       path: Algebra/Monoid/linear_transform.hpp
       title: Algebra/Monoid/linear_transform.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Algebra/Monoid/max_v.hpp
       title: Algebra/Monoid/max_v.hpp
     - icon: ':heavy_check_mark:'
@@ -86,6 +86,35 @@ data:
     - icon: ':heavy_check_mark:'
       path: Algebra/Tag/linear_transform_tag.hpp
       title: Algebra/Tag/linear_transform_tag.hpp
+  - name: Combinatorics
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/Binomial.hpp
+      title: Combinatorics/Binomial.hpp
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/Combination.hpp
+      title: Combinatorics/Combination.hpp
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/bell_number.hpp
+      title: Combinatorics/bell_number.hpp
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/bernoulli_number.hpp
+      title: Combinatorics/bernoulli_number.hpp
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/partition_number.hpp
+      title: Combinatorics/partition_number.hpp
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/stirling_first_kind.hpp
+      title: Combinatorics/stirling_first_kind.hpp
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/stirling_first_kind_row.hpp
+      title: Combinatorics/stirling_first_kind_row.hpp
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/stirling_second_kind.hpp
+      title: Combinatorics/stirling_second_kind.hpp
+    - icon: ':heavy_check_mark:'
+      path: Combinatorics/stirling_second_kind_row.hpp
+      title: Combinatorics/stirling_second_kind_row.hpp
   - name: Convolution
     pages:
     - icon: ':heavy_check_mark:'
@@ -126,7 +155,7 @@ data:
       title: Convolution/xor_convolution.hpp
   - name: DataStructure
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: DataStructure/BIT.hpp
       title: Binary Indexed Tree (BIT)
     - icon: ':heavy_check_mark:'
@@ -135,7 +164,7 @@ data:
     - icon: ':question:'
       path: DataStructure/DefaultAllocator.hpp
       title: Default Allocator
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: DataStructure/Discretization.hpp
       title: Discretization
     - icon: ':heavy_check_mark:'
@@ -416,37 +445,8 @@ data:
     - icon: ':heavy_check_mark:'
       path: Misc/trygub_number.hpp
       title: Misc/trygub_number.hpp
-  - name: Numbers
-    pages:
-    - icon: ':heavy_check_mark:'
-      path: Numbers/bell_number.hpp
-      title: Numbers/bell_number.hpp
-    - icon: ':heavy_check_mark:'
-      path: Numbers/bernoulli_number.hpp
-      title: Numbers/bernoulli_number.hpp
-    - icon: ':heavy_check_mark:'
-      path: Numbers/partition_number.hpp
-      title: Numbers/partition_number.hpp
-    - icon: ':heavy_check_mark:'
-      path: Numbers/stirling_first_kind.hpp
-      title: Numbers/stirling_first_kind.hpp
-    - icon: ':heavy_check_mark:'
-      path: Numbers/stirling_first_kind_row.hpp
-      title: Numbers/stirling_first_kind_row.hpp
-    - icon: ':heavy_check_mark:'
-      path: Numbers/stirling_second_kind.hpp
-      title: Numbers/stirling_second_kind.hpp
-    - icon: ':heavy_check_mark:'
-      path: Numbers/stirling_second_kind_row.hpp
-      title: Numbers/stirling_second_kind_row.hpp
   - name: Numeric
     pages:
-    - icon: ':heavy_check_mark:'
-      path: Numeric/Binomial.hpp
-      title: Numeric/Binomial.hpp
-    - icon: ':heavy_check_mark:'
-      path: Numeric/Combination.hpp
-      title: Numeric/Combination.hpp
     - icon: ':heavy_check_mark:'
       path: Numeric/DynamicModint.hpp
       title: Numeric/DynamicModint.hpp
@@ -459,9 +459,6 @@ data:
     - icon: ':question:'
       path: Numeric/barrett.hpp
       title: Numeric/barrett.hpp
-    - icon: ':heavy_check_mark:'
-      path: Numeric/berlekamp_massey.hpp
-      title: Numeric/berlekamp_massey.hpp
     - icon: ':question:'
       path: Numeric/crt.hpp
       title: Numeric/crt.hpp
@@ -522,6 +519,9 @@ data:
       path: Polynomial/Sqrt.hpp
       title: Polynomial/Sqrt.hpp
     - icon: ':heavy_check_mark:'
+      path: Polynomial/berlekamp_massey.hpp
+      title: Polynomial/berlekamp_massey.hpp
+    - icon: ':heavy_check_mark:'
       path: Polynomial/interpolate.hpp
       title: Polynomial/interpolate.hpp
     - icon: ':heavy_check_mark:'
@@ -556,7 +556,7 @@ data:
     - icon: ':warning:'
       path: Sequence/count_subset_sum.hpp
       title: Sequence/count_subset_sum.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: Sequence/longest_increasing_subsequence.hpp
       title: Sequence/longest_increasing_subsequence.hpp
     - icon: ':warning:'
@@ -1098,7 +1098,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/other/kth_term_of_linearly_recurrent_sequence.test.cpp
       title: test/1_library_checker/other/kth_term_of_linearly_recurrent_sequence.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: test/1_library_checker/other/longest_increasing_subsequence.test.cpp
       title: test/1_library_checker/other/longest_increasing_subsequence.test.cpp
     - icon: ':heavy_check_mark:'

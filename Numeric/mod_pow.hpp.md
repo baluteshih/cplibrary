@@ -3,8 +3,8 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Binomial.hpp
-    title: Numeric/Binomial.hpp
+    path: Combinatorics/Binomial.hpp
+    title: Combinatorics/Binomial.hpp
   - icon: ':heavy_check_mark:'
     path: Numeric/primitive_root.hpp
     title: Numeric/primitive_root.hpp
@@ -38,7 +38,7 @@ data:
   path: Numeric/mod_pow.hpp
   requiredBy:
   - Numeric/primitive_root.hpp
-  - Numeric/Binomial.hpp
+  - Combinatorics/Binomial.hpp
   timestamp: '2026-05-04 10:37:09+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

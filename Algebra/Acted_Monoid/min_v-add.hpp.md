@@ -24,7 +24,7 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"Algebra/Acted_Monoid/min_v-add.hpp\"\n\n#line 2 \"Algebra/Monoid/min_v.hpp\"\
-    \n\ntemplate<typename T, T inf = std::numeric_limits<T>::max()>\nstruct min_v\
+    \n\ntemplate<typename T, T inf = std::numeric_limits<T>::max() / 2>\nstruct min_v\
     \ {\n    T val;\n    min_v(T _val = inf): val(_val) {}\n    min_v operator+(const\
     \ min_v &rhs) const {\n        return min_v(std::min(val, rhs.val));\n    }\n\
     \    friend std::ostream& operator<<(std::ostream& os, const min_v &v) {\n   \
@@ -62,7 +62,7 @@ data:
   isVerificationFile: false
   path: Algebra/Acted_Monoid/min_v-add.hpp
   requiredBy: []
-  timestamp: '2026-11-02 10:56:38+08:00'
+  timestamp: '2026-12-17 00:32:39+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/data_structure/range_add_range_min_zkw2.test.cpp

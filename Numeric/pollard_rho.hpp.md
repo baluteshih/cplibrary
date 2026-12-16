@@ -6,8 +6,8 @@ data:
     title: Numeric/miller_rabin.hpp
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Binomial.hpp
-    title: Numeric/Binomial.hpp
+    path: Combinatorics/Binomial.hpp
+    title: Combinatorics/Binomial.hpp
   - icon: ':heavy_check_mark:'
     path: Numeric/primitive_root.hpp
     title: Numeric/primitive_root.hpp
@@ -77,7 +77,7 @@ data:
   path: Numeric/pollard_rho.hpp
   requiredBy:
   - Numeric/primitive_root.hpp
-  - Numeric/Binomial.hpp
+  - Combinatorics/Binomial.hpp
   timestamp: '2026-02-28 23:10:21+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

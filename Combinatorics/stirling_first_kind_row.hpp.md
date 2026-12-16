@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
@@ -22,23 +22,24 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k.test.cpp
-    title: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k.test.cpp
+    path: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
+    title: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"Numbers/stirling_second_kind_row.hpp\"\n\n#line 2 \"Numeric/Combination.hpp\"\
-    \n\n#line 2 \"Numeric/internal_math.hpp\"\n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\
-    \n#ifdef _MSC_VER\n#include <intrin.h>\n#endif\n\nnamespace internal {\nconstexpr\
-    \ long long safe_mod(long long x, long long m) {\n    x %= m;\n    if (x < 0)\
-    \ x += m;\n    return x;\n}\nconstexpr long long pow_mod_constexpr(long long x,\
-    \ long long n, int m) {\n    if (m == 1) return 0;\n    unsigned int _m = (unsigned\
-    \ int)(m);\n    unsigned long long r = 1;\n    unsigned long long y = safe_mod(x,\
-    \ m);\n    while (n) {\n        if (n & 1) r = (r * y) % _m;\n        y = (y *\
-    \ y) % _m;\n        n >>= 1;\n    }\n    return r;\n}\nconstexpr bool is_prime_constexpr(int\
-    \ n) {\n    if (n <= 1) return false;\n    if (n == 2 || n == 7 || n == 61) return\
+  bundledCode: "#line 2 \"Combinatorics/stirling_first_kind_row.hpp\"\n\n#line 2 \"\
+    Combinatorics/Combination.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\n// Reference:\
+    \ Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef _MSC_VER\n#include\
+    \ <intrin.h>\n#endif\n\nnamespace internal {\nconstexpr long long safe_mod(long\
+    \ long x, long long m) {\n    x %= m;\n    if (x < 0) x += m;\n    return x;\n\
+    }\nconstexpr long long pow_mod_constexpr(long long x, long long n, int m) {\n\
+    \    if (m == 1) return 0;\n    unsigned int _m = (unsigned int)(m);\n    unsigned\
+    \ long long r = 1;\n    unsigned long long y = safe_mod(x, m);\n    while (n)\
+    \ {\n        if (n & 1) r = (r * y) % _m;\n        y = (y * y) % _m;\n       \
+    \ n >>= 1;\n    }\n    return r;\n}\nconstexpr bool is_prime_constexpr(int n)\
+    \ {\n    if (n <= 1) return false;\n    if (n == 2 || n == 7 || n == 61) return\
     \ true;\n    if (n % 2 == 0) return false;\n    long long d = n - 1;\n    while\
     \ (d % 2 == 0) d /= 2;\n    constexpr long long bases[3] = {2, 7, 61};\n    for\
     \ (long long a : bases) {\n        long long t = d;\n        long long y = pow_mod_constexpr(a,\
@@ -85,7 +86,7 @@ data:
     \    struct modint_base {};\n    struct static_modint_base : modint_base {};\n\
     \    template <class T> using is_modint = std::is_base_of<modint_base, T>;\n \
     \   template <class T> using is_modint_t = std::enable_if_t<is_modint<T>::value>;\n\
-    }  // namespace internal\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class\
+    }  // namespace internal\n#line 4 \"Combinatorics/Combination.hpp\"\n\ntemplate<class\
     \ T>\nrequires std::derived_from<T, internal::modint_base>\nclass Combination\
     \ {\n    inline static int N = 1;\npublic:\n    inline static std::vector<T> fac\
     \ = {T(1)};\n    inline static std::vector<T> ifac = {T(1)};\n    Combination(int\
@@ -281,36 +282,38 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 5 \"Numbers/stirling_second_kind_row.hpp\"\
-    \n\ntemplate <typename T>\nstd::vector<T> stirling_second_kind_row(int k, int\
-    \ n) {\n    if (n < k) return {};\n    Combination<T> comb(n + 1);\n    Poly<T>\
-    \ res(n + 1);\n    for (int i = 1; i <= n; ++i) res[i] = comb.ifac[i];\n    res\
-    \ = res.Pow(k) * comb.ifac[k];\n    for (int i = k; i <= n; ++i) res[i] *= comb.fac[i];\n\
-    \    return res;\n}\n"
-  code: "#pragma once\n\n#include \"Numeric/Combination.hpp\"\n#include \"Polynomial/Polynomial.hpp\"\
-    \n\ntemplate <typename T>\nstd::vector<T> stirling_second_kind_row(int k, int\
-    \ n) {\n    if (n < k) return {};\n    Combination<T> comb(n + 1);\n    Poly<T>\
-    \ res(n + 1);\n    for (int i = 1; i <= n; ++i) res[i] = comb.ifac[i];\n    res\
-    \ = res.Pow(k) * comb.ifac[k];\n    for (int i = k; i <= n; ++i) res[i] *= comb.fac[i];\n\
-    \    return res;\n}\n"
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 5 \"Combinatorics/stirling_first_kind_row.hpp\"\
+    \n\ntemplate <typename T>\nstd::vector<T> stirling_first_kind_row(int k, int n)\
+    \ {\n    if (n < k) return {};\n    Combination<T> comb(n + 1);\n    auto inv\
+    \ = CombFunc::linear_inverse<T>(n + 1);\n    Poly<T> res(n + 1);\n    for (int\
+    \ i = 1; i <= n; ++i) res[i] = inv[i];\n    res = res.Pow(k) * comb.ifac[k];\n\
+    \    for (int i = k; i <= n; ++i) {\n        res[i] *= comb.fac[i];\n        if\
+    \ ((i ^ k) & 1) res[i] *= T(-1);\n    }\n    return res;\n}\n"
+  code: "#pragma once\n\n#include \"Combinatorics/Combination.hpp\"\n#include \"Polynomial/Polynomial.hpp\"\
+    \n\ntemplate <typename T>\nstd::vector<T> stirling_first_kind_row(int k, int n)\
+    \ {\n    if (n < k) return {};\n    Combination<T> comb(n + 1);\n    auto inv\
+    \ = CombFunc::linear_inverse<T>(n + 1);\n    Poly<T> res(n + 1);\n    for (int\
+    \ i = 1; i <= n; ++i) res[i] = inv[i];\n    res = res.Pow(k) * comb.ifac[k];\n\
+    \    for (int i = k; i <= n; ++i) {\n        res[i] *= comb.fac[i];\n        if\
+    \ ((i ^ k) & 1) res[i] *= T(-1);\n    }\n    return res;\n}\n"
   dependsOn:
-  - Numeric/Combination.hpp
+  - Combinatorics/Combination.hpp
   - Numeric/internal_math.hpp
   - Polynomial/Polynomial.hpp
   - Polynomial/NTT.hpp
   - Numeric/Modint.hpp
   - Numeric/internal_primitive_root.hpp
   isVerificationFile: false
-  path: Numbers/stirling_second_kind_row.hpp
+  path: Combinatorics/stirling_first_kind_row.hpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k.test.cpp
-documentation_of: Numbers/stirling_second_kind_row.hpp
+  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
+documentation_of: Combinatorics/stirling_first_kind_row.hpp
 layout: document
 redirect_from:
-- /library/Numbers/stirling_second_kind_row.hpp
-- /library/Numbers/stirling_second_kind_row.hpp.html
-title: Numbers/stirling_second_kind_row.hpp
+- /library/Combinatorics/stirling_first_kind_row.hpp
+- /library/Combinatorics/stirling_first_kind_row.hpp.html
+title: Combinatorics/stirling_first_kind_row.hpp
 ---

@@ -24,24 +24,25 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"Algebra/Monoid/min_v.hpp\"\n\ntemplate<typename T, T inf\
-    \ = std::numeric_limits<T>::max()>\nstruct min_v {\n    T val;\n    min_v(T _val\
-    \ = inf): val(_val) {}\n    min_v operator+(const min_v &rhs) const {\n      \
-    \  return min_v(std::min(val, rhs.val));\n    }\n    friend std::ostream& operator<<(std::ostream&\
-    \ os, const min_v &v) {\n        os << v.val;\n        return os;\n    }\n   \
-    \ friend std::istream& operator>>(std::istream& is, min_v &v) {\n        is >>\
-    \ v.val;\n        return is;\n    }\n};\n"
-  code: "#pragma once\n\ntemplate<typename T, T inf = std::numeric_limits<T>::max()>\n\
-    struct min_v {\n    T val;\n    min_v(T _val = inf): val(_val) {}\n    min_v operator+(const\
-    \ min_v &rhs) const {\n        return min_v(std::min(val, rhs.val));\n    }\n\
-    \    friend std::ostream& operator<<(std::ostream& os, const min_v &v) {\n   \
-    \     os << v.val;\n        return os;\n    }\n    friend std::istream& operator>>(std::istream&\
-    \ is, min_v &v) {\n        is >> v.val;\n        return is;\n    }\n};\n"
+    \ = std::numeric_limits<T>::max() / 2>\nstruct min_v {\n    T val;\n    min_v(T\
+    \ _val = inf): val(_val) {}\n    min_v operator+(const min_v &rhs) const {\n \
+    \       return min_v(std::min(val, rhs.val));\n    }\n    friend std::ostream&\
+    \ operator<<(std::ostream& os, const min_v &v) {\n        os << v.val;\n     \
+    \   return os;\n    }\n    friend std::istream& operator>>(std::istream& is, min_v\
+    \ &v) {\n        is >> v.val;\n        return is;\n    }\n};\n"
+  code: "#pragma once\n\ntemplate<typename T, T inf = std::numeric_limits<T>::max()\
+    \ / 2>\nstruct min_v {\n    T val;\n    min_v(T _val = inf): val(_val) {}\n  \
+    \  min_v operator+(const min_v &rhs) const {\n        return min_v(std::min(val,\
+    \ rhs.val));\n    }\n    friend std::ostream& operator<<(std::ostream& os, const\
+    \ min_v &v) {\n        os << v.val;\n        return os;\n    }\n    friend std::istream&\
+    \ operator>>(std::istream& is, min_v &v) {\n        is >> v.val;\n        return\
+    \ is;\n    }\n};\n"
   dependsOn: []
   isVerificationFile: false
   path: Algebra/Monoid/min_v.hpp
   requiredBy:
   - Algebra/Acted_Monoid/min_v-add.hpp
-  timestamp: '2026-07-21 00:35:38+08:00'
+  timestamp: '2026-12-17 00:32:39+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/data_structure/range_add_range_min_zkw2.test.cpp

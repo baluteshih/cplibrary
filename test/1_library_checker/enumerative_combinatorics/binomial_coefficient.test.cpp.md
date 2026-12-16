@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Binomial.hpp
-    title: Numeric/Binomial.hpp
+    path: Combinatorics/Binomial.hpp
+    title: Combinatorics/Binomial.hpp
   - icon: ':question:'
     path: Numeric/barrett.hpp
     title: Numeric/barrett.hpp
@@ -42,8 +42,8 @@ data:
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/binomial_coefficient\"\n#line\
     \ 2 \"assumption.hpp\"\n\n#include <cassert>\n#include <bits/stdc++.h>\n#line\
     \ 3 \"test/1_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp\"\
-    \n\n#line 2 \"Numeric/Binomial.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\n\
-    // Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
+    \n\n#line 2 \"Combinatorics/Binomial.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\
+    \n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
     \ _MSC_VER\n#include <intrin.h>\n#endif\n\nnamespace internal {\nconstexpr long\
     \ long safe_mod(long long x, long long m) {\n    x %= m;\n    if (x < 0) x +=\
     \ m;\n    return x;\n}\nconstexpr long long pow_mod_constexpr(long long x, long\
@@ -165,7 +165,7 @@ data:
     \ %= mod;\n    if (val < 0) val += mod;\n    T a = val, b = mod, u = 1, v = 0,\
     \ t;\n    while (b > 0) {\n        t = a / b;\n        std::swap(a -= t * b, b),\
     \ std::swap(u -= t * v, v);\n    }\n    if (u < 0) u += mod;\n    return u;\n\
-    }\n#line 8 \"Numeric/Binomial.hpp\"\n\n// source: https://maspypy.github.io/library/mod/binomial.hpp\n\
+    }\n#line 8 \"Combinatorics/Binomial.hpp\"\n\n// source: https://maspypy.github.io/library/mod/binomial.hpp\n\
     struct BinomialPrimePower {\n    int p, e, pp, root, ord;\n    std::vector<int>\
     \ exp, log_fact, power;\n    barrett bt_p, bt_pp;\n    BinomialPrimePower(int\
     \ _p, int _e) : p(_p), e(_e), power(e + 1, 1), bt_p(1), bt_pp(1) {\n        for\
@@ -220,14 +220,14 @@ data:
     \        long long n, k;\n        std::cin >> n >> k;\n        std::cout << binom.C(n,\
     \ k) << \"\\n\";\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/binomial_coefficient\"\n\
-    #include \"assumption.hpp\"\n\n#include \"Numeric/Binomial.hpp\"\n\nint main()\
-    \ {\n    std::ios::sync_with_stdio(0), std::cin.tie(0);\n    int t, m;\n    std::cin\
-    \ >> t >> m;\n    Binomial binom(m);\n    while (t--) {\n        long long n,\
-    \ k;\n        std::cin >> n >> k;\n        std::cout << binom.C(n, k) << \"\\\
-    n\";\n    }\n}\n"
+    #include \"assumption.hpp\"\n\n#include \"Combinatorics/Binomial.hpp\"\n\nint\
+    \ main() {\n    std::ios::sync_with_stdio(0), std::cin.tie(0);\n    int t, m;\n\
+    \    std::cin >> t >> m;\n    Binomial binom(m);\n    while (t--) {\n        long\
+    \ long n, k;\n        std::cin >> n >> k;\n        std::cout << binom.C(n, k)\
+    \ << \"\\n\";\n    }\n}\n"
   dependsOn:
   - assumption.hpp
-  - Numeric/Binomial.hpp
+  - Combinatorics/Binomial.hpp
   - Numeric/internal_math.hpp
   - Numeric/barrett.hpp
   - Numeric/primitive_root.hpp
@@ -238,7 +238,7 @@ data:
   isVerificationFile: true
   path: test/1_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp
   requiredBy: []
-  timestamp: '2026-06-19 20:51:50+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp

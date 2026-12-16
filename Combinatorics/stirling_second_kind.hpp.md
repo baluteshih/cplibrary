@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
@@ -22,19 +22,21 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
-    title: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
+    path: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
+    title: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"Numbers/stirling_first_kind_row.hpp\"\n\n#line 2 \"Numeric/Combination.hpp\"\
-    \n\n#line 2 \"Numeric/internal_math.hpp\"\n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\
-    \n#ifdef _MSC_VER\n#include <intrin.h>\n#endif\n\nnamespace internal {\nconstexpr\
-    \ long long safe_mod(long long x, long long m) {\n    x %= m;\n    if (x < 0)\
-    \ x += m;\n    return x;\n}\nconstexpr long long pow_mod_constexpr(long long x,\
-    \ long long n, int m) {\n    if (m == 1) return 0;\n    unsigned int _m = (unsigned\
+  bundledCode: "#line 2 \"Combinatorics/stirling_second_kind.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
+    \n\n#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/Modint.hpp\"\n\n// Reference:\
+    \ Atcoder Library https://github.com/atcoder/ac-library\n#line 2 \"Numeric/internal_math.hpp\"\
+    \n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
+    \ _MSC_VER\n#include <intrin.h>\n#endif\n\nnamespace internal {\nconstexpr long\
+    \ long safe_mod(long long x, long long m) {\n    x %= m;\n    if (x < 0) x +=\
+    \ m;\n    return x;\n}\nconstexpr long long pow_mod_constexpr(long long x, long\
+    \ long n, int m) {\n    if (m == 1) return 0;\n    unsigned int _m = (unsigned\
     \ int)(m);\n    unsigned long long r = 1;\n    unsigned long long y = safe_mod(x,\
     \ m);\n    while (n) {\n        if (n & 1) r = (r * y) % _m;\n        y = (y *\
     \ y) % _m;\n        n >>= 1;\n    }\n    return r;\n}\nconstexpr bool is_prime_constexpr(int\
@@ -85,47 +87,20 @@ data:
     \    struct modint_base {};\n    struct static_modint_base : modint_base {};\n\
     \    template <class T> using is_modint = std::is_base_of<modint_base, T>;\n \
     \   template <class T> using is_modint_t = std::enable_if_t<is_modint<T>::value>;\n\
-    }  // namespace internal\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class\
-    \ T>\nrequires std::derived_from<T, internal::modint_base>\nclass Combination\
-    \ {\n    inline static int N = 1;\npublic:\n    inline static std::vector<T> fac\
-    \ = {T(1)};\n    inline static std::vector<T> ifac = {T(1)};\n    Combination(int\
-    \ n) { ensure_upper_bound(n); }\n    Combination(int n, T v) { \n        N = 1;\n\
-    \        std::vector<T>(n, v.raw(1)).swap(fac);\n        std::vector<T>(n, v.raw(1)).swap(ifac);\n\
-    \        ensure_upper_bound(n);\n    }\n    T C(int n, int m) {\n        if (n\
-    \ < m || m < 0) return 0;\n        return fac[n] * ifac[m] * ifac[n - m];\n  \
-    \  }\n    T invC(int n, int m) {\n        assert(n >= m && m >= 0);\n        return\
-    \ ifac[n] * fac[m] * fac[n - m];\n    }\n    T P(int n, int m) {\n        if (n\
-    \ < m) return 0;\n        return fac[n] * ifac[n - m];\n    }\n    T H(int n,\
-    \ int m) {\n        return C(n + m - 1, m);\n    }\n    // a - b <= k and all\
-    \ non-empty proper prefix have a - b < k\n    T extend_catalan(int a, int b, int\
-    \ k) {\n        if (a - b == k) return C(a + b - 1, a - 1) - C(a + b - 1, b +\
-    \ k);\n        return C(a + b, a) - C(a + b, b + k); \n    }\n    void ensure_upper_bound(int\
-    \ n) {\n        if (N >= n) return;\n        fac.resize(n), ifac.resize(n);\n\
-    \        for (int i = N; i < n; ++i)\n            fac[i] = fac[i - 1] * i;\n \
-    \       ifac.back() = fac.back().inv();\n        for (int i = n - 2; i >= N; --i)\n\
-    \            ifac[i] = ifac[i + 1] * (i + 1);\n        N = n;\n    }\n};\nnamespace\
-    \ CombFunc {\ntemplate<class T>\nstd::vector<T> power(T base, int n) {\n    std::vector<T>\
-    \ res(n + 1, 1);\n    for (int i = 1; i <= n; ++i)\n        res[i] = res[i - 1]\
-    \ * base;\n    return res;\n}\ntemplate<class T>\nstd::vector<T> ipower(T base,\
-    \ int n) {\n    return power(base.inv(), n);\n}\ntemplate<class T>\nstd::vector<T>\
-    \ linear_inverse(int n) {\n    std::vector<T> res(n + 1, 1);\n    int MOD = T().mod();\n\
-    \    for (int i = 2; i <= n; ++i) {\n        res[i] = res[MOD % i] * (MOD - MOD\
-    \ / i); \n    }\n    return res;\n}\n}\n#line 2 \"Polynomial/Polynomial.hpp\"\n\
-    \n#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/Modint.hpp\"\n\n// Reference:\
-    \ Atcoder Library https://github.com/atcoder/ac-library\n#line 5 \"Numeric/Modint.hpp\"\
-    \n\ntemplate <int m, std::enable_if_t<(1 <= m)>* = nullptr>\nstruct static_modint\
-    \ : internal::static_modint_base {\n    using mint = static_modint;\n\n  public:\n\
-    \    static constexpr int mod() { return m; }\n    static mint raw(int v) {\n\
-    \        mint x;\n        x._v = v;\n        return x;\n    }\n\n    static_modint()\
-    \ : _v(0) {}\n    template <class T, internal::is_signed_int_t<T>* = nullptr>\n\
-    \    static_modint(T v) {\n        long long x = (long long)(v % (long long)(umod()));\n\
-    \        if (x < 0) x += umod();\n        _v = (unsigned int)(x);\n    }\n   \
-    \ template <class T, internal::is_unsigned_int_t<T>* = nullptr>\n    static_modint(T\
-    \ v) {\n        _v = (unsigned int)(v % umod());\n    }\n\n    unsigned int val()\
-    \ const { return _v; }\n\n    mint& operator++() {\n        _v++;\n        if\
-    \ (_v == umod()) _v = 0;\n        return *this;\n    }\n    mint& operator--()\
-    \ {\n        if (_v == 0) _v = umod();\n        _v--;\n        return *this;\n\
-    \    }\n    mint operator++(int) {\n        mint result = *this;\n        ++*this;\n\
+    }  // namespace internal\n#line 5 \"Numeric/Modint.hpp\"\n\ntemplate <int m, std::enable_if_t<(1\
+    \ <= m)>* = nullptr>\nstruct static_modint : internal::static_modint_base {\n\
+    \    using mint = static_modint;\n\n  public:\n    static constexpr int mod()\
+    \ { return m; }\n    static mint raw(int v) {\n        mint x;\n        x._v =\
+    \ v;\n        return x;\n    }\n\n    static_modint() : _v(0) {}\n    template\
+    \ <class T, internal::is_signed_int_t<T>* = nullptr>\n    static_modint(T v) {\n\
+    \        long long x = (long long)(v % (long long)(umod()));\n        if (x <\
+    \ 0) x += umod();\n        _v = (unsigned int)(x);\n    }\n    template <class\
+    \ T, internal::is_unsigned_int_t<T>* = nullptr>\n    static_modint(T v) {\n  \
+    \      _v = (unsigned int)(v % umod());\n    }\n\n    unsigned int val() const\
+    \ { return _v; }\n\n    mint& operator++() {\n        _v++;\n        if (_v ==\
+    \ umod()) _v = 0;\n        return *this;\n    }\n    mint& operator--() {\n  \
+    \      if (_v == 0) _v = umod();\n        _v--;\n        return *this;\n    }\n\
+    \    mint operator++(int) {\n        mint result = *this;\n        ++*this;\n\
     \        return result;\n    }\n    mint operator--(int) {\n        mint result\
     \ = *this;\n        --*this;\n        return result;\n    }\n\n    mint& operator+=(const\
     \ mint& rhs) {\n        _v += rhs._v;\n        if (_v >= umod()) _v -= umod();\n\
@@ -281,38 +256,62 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 5 \"Numbers/stirling_first_kind_row.hpp\"\
-    \n\ntemplate <typename T>\nstd::vector<T> stirling_first_kind_row(int k, int n)\
-    \ {\n    if (n < k) return {};\n    Combination<T> comb(n + 1);\n    auto inv\
-    \ = CombFunc::linear_inverse<T>(n + 1);\n    Poly<T> res(n + 1);\n    for (int\
-    \ i = 1; i <= n; ++i) res[i] = inv[i];\n    res = res.Pow(k) * comb.ifac[k];\n\
-    \    for (int i = k; i <= n; ++i) {\n        res[i] *= comb.fac[i];\n        if\
-    \ ((i ^ k) & 1) res[i] *= T(-1);\n    }\n    return res;\n}\n"
-  code: "#pragma once\n\n#include \"Numeric/Combination.hpp\"\n#include \"Polynomial/Polynomial.hpp\"\
-    \n\ntemplate <typename T>\nstd::vector<T> stirling_first_kind_row(int k, int n)\
-    \ {\n    if (n < k) return {};\n    Combination<T> comb(n + 1);\n    auto inv\
-    \ = CombFunc::linear_inverse<T>(n + 1);\n    Poly<T> res(n + 1);\n    for (int\
-    \ i = 1; i <= n; ++i) res[i] = inv[i];\n    res = res.Pow(k) * comb.ifac[k];\n\
-    \    for (int i = k; i <= n; ++i) {\n        res[i] *= comb.fac[i];\n        if\
-    \ ((i ^ k) & 1) res[i] *= T(-1);\n    }\n    return res;\n}\n"
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Combinatorics/Combination.hpp\"\
+    \n\n#line 4 \"Combinatorics/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
+    \ internal::modint_base>\nclass Combination {\n    inline static int N = 1;\n\
+    public:\n    inline static std::vector<T> fac = {T(1)};\n    inline static std::vector<T>\
+    \ ifac = {T(1)};\n    Combination(int n) { ensure_upper_bound(n); }\n    Combination(int\
+    \ n, T v) { \n        N = 1;\n        std::vector<T>(n, v.raw(1)).swap(fac);\n\
+    \        std::vector<T>(n, v.raw(1)).swap(ifac);\n        ensure_upper_bound(n);\n\
+    \    }\n    T C(int n, int m) {\n        if (n < m || m < 0) return 0;\n     \
+    \   return fac[n] * ifac[m] * ifac[n - m];\n    }\n    T invC(int n, int m) {\n\
+    \        assert(n >= m && m >= 0);\n        return ifac[n] * fac[m] * fac[n -\
+    \ m];\n    }\n    T P(int n, int m) {\n        if (n < m) return 0;\n        return\
+    \ fac[n] * ifac[n - m];\n    }\n    T H(int n, int m) {\n        return C(n +\
+    \ m - 1, m);\n    }\n    // a - b <= k and all non-empty proper prefix have a\
+    \ - b < k\n    T extend_catalan(int a, int b, int k) {\n        if (a - b == k)\
+    \ return C(a + b - 1, a - 1) - C(a + b - 1, b + k);\n        return C(a + b, a)\
+    \ - C(a + b, b + k); \n    }\n    void ensure_upper_bound(int n) {\n        if\
+    \ (N >= n) return;\n        fac.resize(n), ifac.resize(n);\n        for (int i\
+    \ = N; i < n; ++i)\n            fac[i] = fac[i - 1] * i;\n        ifac.back()\
+    \ = fac.back().inv();\n        for (int i = n - 2; i >= N; --i)\n            ifac[i]\
+    \ = ifac[i + 1] * (i + 1);\n        N = n;\n    }\n};\nnamespace CombFunc {\n\
+    template<class T>\nstd::vector<T> power(T base, int n) {\n    std::vector<T> res(n\
+    \ + 1, 1);\n    for (int i = 1; i <= n; ++i)\n        res[i] = res[i - 1] * base;\n\
+    \    return res;\n}\ntemplate<class T>\nstd::vector<T> ipower(T base, int n) {\n\
+    \    return power(base.inv(), n);\n}\ntemplate<class T>\nstd::vector<T> linear_inverse(int\
+    \ n) {\n    std::vector<T> res(n + 1, 1);\n    int MOD = T().mod();\n    for (int\
+    \ i = 2; i <= n; ++i) {\n        res[i] = res[MOD % i] * (MOD - MOD / i); \n \
+    \   }\n    return res;\n}\n}\n#line 5 \"Combinatorics/stirling_second_kind.hpp\"\
+    \n\ntemplate <typename T>\nstd::vector<T> stirling_second_kind(int n) {\n    Poly<T>\
+    \ f(n + 1), g(n + 1);\n    Combination<T> comb(n + 1);\n    for (int i = 0; i\
+    \ <= n; ++i) {\n        f[i] = T(i).pow(n) * comb.ifac[i];\n        g[i] = (i\
+    \ & 1) ? -comb.ifac[i] : comb.ifac[i];\n    }\n    return (f * g).isz(n + 1);\n\
+    }\n"
+  code: "#pragma once\n\n#include \"Polynomial/Polynomial.hpp\"\n#include \"Combinatorics/Combination.hpp\"\
+    \n\ntemplate <typename T>\nstd::vector<T> stirling_second_kind(int n) {\n    Poly<T>\
+    \ f(n + 1), g(n + 1);\n    Combination<T> comb(n + 1);\n    for (int i = 0; i\
+    \ <= n; ++i) {\n        f[i] = T(i).pow(n) * comb.ifac[i];\n        g[i] = (i\
+    \ & 1) ? -comb.ifac[i] : comb.ifac[i];\n    }\n    return (f * g).isz(n + 1);\n\
+    }\n"
   dependsOn:
-  - Numeric/Combination.hpp
-  - Numeric/internal_math.hpp
   - Polynomial/Polynomial.hpp
   - Polynomial/NTT.hpp
   - Numeric/Modint.hpp
+  - Numeric/internal_math.hpp
   - Numeric/internal_primitive_root.hpp
+  - Combinatorics/Combination.hpp
   isVerificationFile: false
-  path: Numbers/stirling_first_kind_row.hpp
+  path: Combinatorics/stirling_second_kind.hpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
-documentation_of: Numbers/stirling_first_kind_row.hpp
+  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
+documentation_of: Combinatorics/stirling_second_kind.hpp
 layout: document
 redirect_from:
-- /library/Numbers/stirling_first_kind_row.hpp
-- /library/Numbers/stirling_first_kind_row.hpp.html
-title: Numbers/stirling_first_kind_row.hpp
+- /library/Combinatorics/stirling_second_kind.hpp
+- /library/Combinatorics/stirling_second_kind.hpp.html
+title: Combinatorics/stirling_second_kind.hpp
 ---

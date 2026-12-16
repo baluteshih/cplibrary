@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
   - icon: ':heavy_check_mark:'
     path: Numeric/DynamicModint.hpp
     title: Numeric/DynamicModint.hpp
@@ -30,7 +30,7 @@ data:
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod\"\
     \n#line 2 \"assumption.hpp\"\n\n#include <cassert>\n#include <bits/stdc++.h>\n\
     #line 3 \"test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp\"\
-    \n\n#line 2 \"Numeric/Combination.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\
+    \n\n#line 2 \"Combinatorics/Combination.hpp\"\n\n#line 2 \"Numeric/internal_math.hpp\"\
     \n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
     \ _MSC_VER\n#include <intrin.h>\n#endif\n\nnamespace internal {\nconstexpr long\
     \ long safe_mod(long long x, long long m) {\n    x %= m;\n    if (x < 0) x +=\
@@ -86,7 +86,7 @@ data:
     \    struct modint_base {};\n    struct static_modint_base : modint_base {};\n\
     \    template <class T> using is_modint = std::is_base_of<modint_base, T>;\n \
     \   template <class T> using is_modint_t = std::enable_if_t<is_modint<T>::value>;\n\
-    }  // namespace internal\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class\
+    }  // namespace internal\n#line 4 \"Combinatorics/Combination.hpp\"\n\ntemplate<class\
     \ T>\nrequires std::derived_from<T, internal::modint_base>\nclass Combination\
     \ {\n    inline static int N = 1;\npublic:\n    inline static std::vector<T> fac\
     \ = {T(1)};\n    inline static std::vector<T> ifac = {T(1)};\n    Combination(int\
@@ -183,22 +183,22 @@ data:
     \    std::cin >> n >> k;\n        std::cout << comb.C(n, k) << \"\\n\";\n    }\n\
     }\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod\"\
-    \n#include \"assumption.hpp\"\n\n#include \"Numeric/Combination.hpp\"\n#include\
-    \ \"Numeric/DynamicModint.hpp\"\n\nint main() {\n    std::ios::sync_with_stdio(0),\
+    \n#include \"assumption.hpp\"\n\n#include \"Combinatorics/Combination.hpp\"\n\
+    #include \"Numeric/DynamicModint.hpp\"\n\nint main() {\n    std::ios::sync_with_stdio(0),\
     \ std::cin.tie(0);\n    int t, m;\n    std::cin >> t >> m;\n    modint v;\n  \
     \  v.set_mod(m);\n    Combination<modint> comb(std::min(10000000, m), v);\n  \
     \  while (t--) {\n        int n, k;\n        std::cin >> n >> k;\n        std::cout\
     \ << comb.C(n, k) << \"\\n\";\n    }\n}\n"
   dependsOn:
   - assumption.hpp
-  - Numeric/Combination.hpp
+  - Combinatorics/Combination.hpp
   - Numeric/internal_math.hpp
   - Numeric/DynamicModint.hpp
   - Numeric/barrett.hpp
   isVerificationFile: true
   path: test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp
   requiredBy: []
-  timestamp: '2026-06-29 01:18:59+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp

@@ -4,12 +4,12 @@ data:
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numeric/berlekamp_massey.hpp
-    title: Numeric/berlekamp_massey.hpp
   - icon: ':question:'
     path: Numeric/internal_math.hpp
     title: Numeric/internal_math.hpp
+  - icon: ':heavy_check_mark:'
+    path: Polynomial/berlekamp_massey.hpp
+    title: Polynomial/berlekamp_massey.hpp
   - icon: ':question:'
     path: assumption.hpp
     title: assumption.hpp
@@ -27,7 +27,7 @@ data:
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/find_linear_recurrence\"\n\
     #line 2 \"assumption.hpp\"\n\n#include <cassert>\n#include <bits/stdc++.h>\n#line\
     \ 3 \"test/1_library_checker/other/find_linear_recurrence.test.cpp\"\n\n#line\
-    \ 2 \"Numeric/berlekamp_massey.hpp\"\n\ntemplate <typename T>\nstd::vector<T>\
+    \ 2 \"Polynomial/berlekamp_massey.hpp\"\n\ntemplate <typename T>\nstd::vector<T>\
     \ berlekamp_massey(const std::vector<T> &output) {\n    std::vector<T> d(output.size()\
     \ + 1), me, he;\n    for (int f = 0, i = 1; i <= int(output.size()); ++i) {\n\
     \        for (int j = 0; j < int(me.size()); ++j)\n            d[i] += output[i\
@@ -148,22 +148,22 @@ data:
     \ << ans.size() << \"\\n\";\n    for (int i = 0; i < int(ans.size()); ++i)\n \
     \       std::cout << ans[i] << \" \\n\"[i + 1 == int(ans.size())];\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/find_linear_recurrence\"\
-    \n#include \"assumption.hpp\"\n\n#include \"Numeric/berlekamp_massey.hpp\"\n#include\
-    \ \"Numeric/Modint.hpp\"\n\nusing mint = modint998244353;\n\nint main() {\n  \
-    \  std::ios::sync_with_stdio(0), std::cin.tie(0);\n    int n;\n    std::cin >>\
-    \ n;\n    std::vector<mint> arr(n);\n    for (mint &i : arr) std::cin >> i;\n\
+    \n#include \"assumption.hpp\"\n\n#include \"Polynomial/berlekamp_massey.hpp\"\n\
+    #include \"Numeric/Modint.hpp\"\n\nusing mint = modint998244353;\n\nint main()\
+    \ {\n    std::ios::sync_with_stdio(0), std::cin.tie(0);\n    int n;\n    std::cin\
+    \ >> n;\n    std::vector<mint> arr(n);\n    for (mint &i : arr) std::cin >> i;\n\
     \    auto ans = berlekamp_massey(arr);\n    std::cout << ans.size() << \"\\n\"\
     ;\n    for (int i = 0; i < int(ans.size()); ++i)\n        std::cout << ans[i]\
     \ << \" \\n\"[i + 1 == int(ans.size())];\n}\n"
   dependsOn:
   - assumption.hpp
-  - Numeric/berlekamp_massey.hpp
+  - Polynomial/berlekamp_massey.hpp
   - Numeric/Modint.hpp
   - Numeric/internal_math.hpp
   isVerificationFile: true
   path: test/1_library_checker/other/find_linear_recurrence.test.cpp
   requiredBy: []
-  timestamp: '2026-10-03 13:08:40+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/other/find_linear_recurrence.test.cpp

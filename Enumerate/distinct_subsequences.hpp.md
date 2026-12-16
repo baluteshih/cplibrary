@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Algebra/Monoid/max_v.hpp
     title: Algebra/Monoid/max_v.hpp
   - icon: ':question:'
@@ -18,7 +18,7 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"Enumerate/distinct_subsequences.hpp\"\n\n#line 2 \"Algebra/Monoid/max_v.hpp\"\
-    \n\ntemplate<typename T, T neginf = std::numeric_limits<T>::lowest()>\nstruct\
+    \n\ntemplate<typename T, T neginf = std::numeric_limits<T>::lowest() / 2>\nstruct\
     \ max_v {\n    T val;\n    max_v(T _val = neginf): val(_val) {}\n    max_v operator+(const\
     \ max_v &rhs) const {\n        return max_v(std::max(val, rhs.val));\n    }\n\
     \    friend std::ostream& operator<<(std::ostream& os, const max_v &v) {\n   \
@@ -251,7 +251,7 @@ data:
   isVerificationFile: false
   path: Enumerate/distinct_subsequences.hpp
   requiredBy: []
-  timestamp: '2026-12-11 20:13:49+08:00'
+  timestamp: '2026-12-17 00:32:39+08:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Enumerate/distinct_subsequences.hpp

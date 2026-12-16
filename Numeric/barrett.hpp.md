@@ -3,14 +3,14 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: Combinatorics/Binomial.hpp
+    title: Combinatorics/Binomial.hpp
+  - icon: ':heavy_check_mark:'
     path: Misc/BigInteger.hpp
     title: BigInteger
   - icon: ':x:'
     path: Misc/BinaryBigInteger.hpp
     title: BinaryBigInteger
-  - icon: ':heavy_check_mark:'
-    path: Numeric/Binomial.hpp
-    title: Numeric/Binomial.hpp
   - icon: ':heavy_check_mark:'
     path: Numeric/DynamicModint.hpp
     title: Numeric/DynamicModint.hpp
@@ -92,7 +92,7 @@ data:
   path: Numeric/barrett.hpp
   requiredBy:
   - Numeric/DynamicModint.hpp
-  - Numeric/Binomial.hpp
+  - Combinatorics/Binomial.hpp
   - Misc/BigInteger.hpp
   - Misc/BinaryBigInteger.hpp
   timestamp: '2026-05-29 21:39:52+08:00'

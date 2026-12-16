@@ -3,6 +3,33 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: Combinatorics/Binomial.hpp
+    title: Combinatorics/Binomial.hpp
+  - icon: ':heavy_check_mark:'
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
+  - icon: ':heavy_check_mark:'
+    path: Combinatorics/bell_number.hpp
+    title: Combinatorics/bell_number.hpp
+  - icon: ':heavy_check_mark:'
+    path: Combinatorics/bernoulli_number.hpp
+    title: Combinatorics/bernoulli_number.hpp
+  - icon: ':heavy_check_mark:'
+    path: Combinatorics/partition_number.hpp
+    title: Combinatorics/partition_number.hpp
+  - icon: ':heavy_check_mark:'
+    path: Combinatorics/stirling_first_kind.hpp
+    title: Combinatorics/stirling_first_kind.hpp
+  - icon: ':heavy_check_mark:'
+    path: Combinatorics/stirling_first_kind_row.hpp
+    title: Combinatorics/stirling_first_kind_row.hpp
+  - icon: ':heavy_check_mark:'
+    path: Combinatorics/stirling_second_kind.hpp
+    title: Combinatorics/stirling_second_kind.hpp
+  - icon: ':heavy_check_mark:'
+    path: Combinatorics/stirling_second_kind_row.hpp
+    title: Combinatorics/stirling_second_kind_row.hpp
+  - icon: ':heavy_check_mark:'
     path: Convolution/OnlineConvolution.hpp
     title: Convolution/OnlineConvolution.hpp
   - icon: ':heavy_check_mark:'
@@ -26,33 +53,6 @@ data:
   - icon: ':x:'
     path: Misc/BinaryBigInteger.hpp
     title: BinaryBigInteger
-  - icon: ':heavy_check_mark:'
-    path: Numbers/bell_number.hpp
-    title: Numbers/bell_number.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numbers/bernoulli_number.hpp
-    title: Numbers/bernoulli_number.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numbers/partition_number.hpp
-    title: Numbers/partition_number.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_first_kind.hpp
-    title: Numbers/stirling_first_kind.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_first_kind_row.hpp
-    title: Numbers/stirling_first_kind_row.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_second_kind.hpp
-    title: Numbers/stirling_second_kind.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numbers/stirling_second_kind_row.hpp
-    title: Numbers/stirling_second_kind_row.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numeric/Binomial.hpp
-    title: Numeric/Binomial.hpp
-  - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
   - icon: ':heavy_check_mark:'
     path: Numeric/DynamicModint.hpp
     title: Numeric/DynamicModint.hpp
@@ -428,10 +428,17 @@ data:
   requiredBy:
   - Numeric/quadratic_residue.hpp
   - Numeric/DynamicModint.hpp
-  - Numeric/Combination.hpp
-  - Numeric/Binomial.hpp
   - Numeric/internal_primitive_root.hpp
   - Numeric/Modint.hpp
+  - Combinatorics/stirling_second_kind.hpp
+  - Combinatorics/Combination.hpp
+  - Combinatorics/Binomial.hpp
+  - Combinatorics/stirling_second_kind_row.hpp
+  - Combinatorics/stirling_first_kind.hpp
+  - Combinatorics/stirling_first_kind_row.hpp
+  - Combinatorics/bernoulli_number.hpp
+  - Combinatorics/partition_number.hpp
+  - Combinatorics/bell_number.hpp
   - Polynomial/lagrange_interpolate_iota.hpp
   - Polynomial/Polynomial.hpp
   - Polynomial/Bostan_Mori.hpp
@@ -440,13 +447,6 @@ data:
   - Polynomial/interpolate.hpp
   - Polynomial/Sqrt.hpp
   - Polynomial/NTT.hpp
-  - Numbers/stirling_second_kind.hpp
-  - Numbers/stirling_second_kind_row.hpp
-  - Numbers/stirling_first_kind.hpp
-  - Numbers/stirling_first_kind_row.hpp
-  - Numbers/bernoulli_number.hpp
-  - Numbers/partition_number.hpp
-  - Numbers/bell_number.hpp
   - Graph/count_spanning_tree.hpp
   - Graph/count_eulerian_circuits.hpp
   - Matrix/Matrix.hpp

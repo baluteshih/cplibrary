@@ -179,7 +179,7 @@ data:
     \ 1);\n        std::cerr << \"\\e[0m\\n\";\n    }\n    void printall() {\n   \
     \     std::cerr << \"\\e[1;33mInfo all:\\n\";\n        printall(0, n, 1);\n  \
     \      std::cerr << \"\\e[0m\\n\";\n    }\n};\n#line 2 \"Algebra/Monoid/min_v.hpp\"\
-    \n\ntemplate<typename T, T inf = std::numeric_limits<T>::max()>\nstruct min_v\
+    \n\ntemplate<typename T, T inf = std::numeric_limits<T>::max() / 2>\nstruct min_v\
     \ {\n    T val;\n    min_v(T _val = inf): val(_val) {}\n    min_v operator+(const\
     \ min_v &rhs) const {\n        return min_v(std::min(val, rhs.val));\n    }\n\
     \    friend std::ostream& operator<<(std::ostream& os, const min_v &v) {\n   \
@@ -206,7 +206,7 @@ data:
   isVerificationFile: true
   path: test/1_library_checker/data_structure/static_rmq.test.cpp
   requiredBy: []
-  timestamp: '2026-11-02 10:56:38+08:00'
+  timestamp: '2026-12-17 00:32:39+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/data_structure/static_rmq.test.cpp

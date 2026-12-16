@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
@@ -266,8 +266,8 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Numeric/Combination.hpp\"\
-    \n\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Combinatorics/Combination.hpp\"\
+    \n\n#line 4 \"Combinatorics/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
     \ internal::modint_base>\nclass Combination {\n    inline static int N = 1;\n\
     public:\n    inline static std::vector<T> fac = {T(1)};\n    inline static std::vector<T>\
     \ ifac = {T(1)};\n    Combination(int n) { ensure_upper_bound(n); }\n    Combination(int\
@@ -317,11 +317,11 @@ data:
   - Numeric/Modint.hpp
   - Numeric/internal_math.hpp
   - Numeric/internal_primitive_root.hpp
-  - Numeric/Combination.hpp
+  - Combinatorics/Combination.hpp
   isVerificationFile: true
   path: test/1_library_checker/polynomial/polynomial_taylor_shift.test.cpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/polynomial/polynomial_taylor_shift.test.cpp

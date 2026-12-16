@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Combination.hpp
-    title: Numeric/Combination.hpp
+    path: Combinatorics/Combination.hpp
+    title: Combinatorics/Combination.hpp
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
@@ -22,14 +22,14 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
-    title: test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
+    path: test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp
+    title: test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"Numbers/stirling_second_kind.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
+  bundledCode: "#line 2 \"Combinatorics/bell_number.hpp\"\n\n#line 2 \"Polynomial/Polynomial.hpp\"\
     \n\n#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/Modint.hpp\"\n\n// Reference:\
     \ Atcoder Library https://github.com/atcoder/ac-library\n#line 2 \"Numeric/internal_math.hpp\"\
     \n// Reference: Atcoder Library https://github.com/atcoder/ac-library\n\n#ifdef\
@@ -256,8 +256,8 @@ data:
     \ Q = (Y * X.Inv()).isz(m).irev();\n        X = rhs * Q, Y = *this;\n        return\
     \ {Q, (Y - X).isz(std::max(1, rhs.n() - 1))};\n    }\n    // should be include\
     \ additionally\n    Poly Sqrt() const;\n    bool has_sqrt() const;\n    Poly&\
-    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Numeric/Combination.hpp\"\
-    \n\n#line 4 \"Numeric/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
+    \ shift(T c);\n};\nusing Poly_t = Poly<modint998244353>;\n#line 2 \"Combinatorics/Combination.hpp\"\
+    \n\n#line 4 \"Combinatorics/Combination.hpp\"\n\ntemplate<class T>\nrequires std::derived_from<T,\
     \ internal::modint_base>\nclass Combination {\n    inline static int N = 1;\n\
     public:\n    inline static std::vector<T> fac = {T(1)};\n    inline static std::vector<T>\
     \ ifac = {T(1)};\n    Combination(int n) { ensure_upper_bound(n); }\n    Combination(int\
@@ -282,36 +282,34 @@ data:
     \    return power(base.inv(), n);\n}\ntemplate<class T>\nstd::vector<T> linear_inverse(int\
     \ n) {\n    std::vector<T> res(n + 1, 1);\n    int MOD = T().mod();\n    for (int\
     \ i = 2; i <= n; ++i) {\n        res[i] = res[MOD % i] * (MOD - MOD / i); \n \
-    \   }\n    return res;\n}\n}\n#line 5 \"Numbers/stirling_second_kind.hpp\"\n\n\
-    template <typename T>\nstd::vector<T> stirling_second_kind(int n) {\n    Poly<T>\
-    \ f(n + 1), g(n + 1);\n    Combination<T> comb(n + 1);\n    for (int i = 0; i\
-    \ <= n; ++i) {\n        f[i] = T(i).pow(n) * comb.ifac[i];\n        g[i] = (i\
-    \ & 1) ? -comb.ifac[i] : comb.ifac[i];\n    }\n    return (f * g).isz(n + 1);\n\
-    }\n"
-  code: "#pragma once\n\n#include \"Polynomial/Polynomial.hpp\"\n#include \"Numeric/Combination.hpp\"\
-    \n\ntemplate <typename T>\nstd::vector<T> stirling_second_kind(int n) {\n    Poly<T>\
-    \ f(n + 1), g(n + 1);\n    Combination<T> comb(n + 1);\n    for (int i = 0; i\
-    \ <= n; ++i) {\n        f[i] = T(i).pow(n) * comb.ifac[i];\n        g[i] = (i\
-    \ & 1) ? -comb.ifac[i] : comb.ifac[i];\n    }\n    return (f * g).isz(n + 1);\n\
-    }\n"
+    \   }\n    return res;\n}\n}\n#line 5 \"Combinatorics/bell_number.hpp\"\n\ntemplate\
+    \ <typename T>\nstd::vector<T> bell_number(int n) {\n    Poly<T> f(n + 1);\n \
+    \   Combination<T> comb(n + 1);\n    for (int i = 1; i <= n; ++i) f[i] = comb.ifac[i];\n\
+    \    auto res = f.Exp();\n    for (int i = 0; i <= n; ++i) res[i] *= comb.fac[i];\n\
+    \    return std::vector<T>(res.begin(), res.end());\n}\n"
+  code: "#pragma once\n\n#include \"Polynomial/Polynomial.hpp\"\n#include \"Combinatorics/Combination.hpp\"\
+    \n\ntemplate <typename T>\nstd::vector<T> bell_number(int n) {\n    Poly<T> f(n\
+    \ + 1);\n    Combination<T> comb(n + 1);\n    for (int i = 1; i <= n; ++i) f[i]\
+    \ = comb.ifac[i];\n    auto res = f.Exp();\n    for (int i = 0; i <= n; ++i) res[i]\
+    \ *= comb.fac[i];\n    return std::vector<T>(res.begin(), res.end());\n}\n"
   dependsOn:
   - Polynomial/Polynomial.hpp
   - Polynomial/NTT.hpp
   - Numeric/Modint.hpp
   - Numeric/internal_math.hpp
   - Numeric/internal_primitive_root.hpp
-  - Numeric/Combination.hpp
+  - Combinatorics/Combination.hpp
   isVerificationFile: false
-  path: Numbers/stirling_second_kind.hpp
+  path: Combinatorics/bell_number.hpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
+  timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
-documentation_of: Numbers/stirling_second_kind.hpp
+  - test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp
+documentation_of: Combinatorics/bell_number.hpp
 layout: document
 redirect_from:
-- /library/Numbers/stirling_second_kind.hpp
-- /library/Numbers/stirling_second_kind.hpp.html
-title: Numbers/stirling_second_kind.hpp
+- /library/Combinatorics/bell_number.hpp
+- /library/Combinatorics/bell_number.hpp.html
+title: Combinatorics/bell_number.hpp
 ---

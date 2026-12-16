@@ -3,8 +3,8 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: Numeric/Binomial.hpp
-    title: Numeric/Binomial.hpp
+    path: Combinatorics/Binomial.hpp
+    title: Combinatorics/Binomial.hpp
   - icon: ':heavy_check_mark:'
     path: Numeric/pollard_rho.hpp
     title: Numeric/pollard_rho.hpp
@@ -64,8 +64,8 @@ data:
   path: Numeric/miller_rabin.hpp
   requiredBy:
   - Numeric/primitive_root.hpp
-  - Numeric/Binomial.hpp
   - Numeric/pollard_rho.hpp
+  - Combinatorics/Binomial.hpp
   timestamp: '2026-02-28 23:10:21+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

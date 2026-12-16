@@ -1,29 +1,29 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Algebra/Monoid/concept.hpp
     title: Algebra/Monoid/concept.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Algebra/Monoid/max_v.hpp
     title: Algebra/Monoid/max_v.hpp
   - icon: ':question:'
     path: Algebra/ValidOperation.hpp
     title: Algebra/ValidOperation.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: DataStructure/BIT.hpp
     title: Binary Indexed Tree (BIT)
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: DataStructure/Discretization.hpp
     title: Discretization
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/1_library_checker/other/longest_increasing_subsequence.test.cpp
     title: test/1_library_checker/other/longest_increasing_subsequence.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Sequence/longest_increasing_subsequence.hpp\"\n\n#line 2\
@@ -71,8 +71,8 @@ data:
     \ n >> 1; i >= 1; i >>= 1) {\n            if (bit[res + i] < k)\n            \
     \    k -= bit[res += i];\n        }\n        return res;\n    }\n    T total()\
     \ {\n        return total_;\n    }\n};\n#line 2 \"Algebra/Monoid/max_v.hpp\"\n\
-    \ntemplate<typename T, T neginf = std::numeric_limits<T>::lowest()>\nstruct max_v\
-    \ {\n    T val;\n    max_v(T _val = neginf): val(_val) {}\n    max_v operator+(const\
+    \ntemplate<typename T, T neginf = std::numeric_limits<T>::lowest() / 2>\nstruct\
+    \ max_v {\n    T val;\n    max_v(T _val = neginf): val(_val) {}\n    max_v operator+(const\
     \ max_v &rhs) const {\n        return max_v(std::max(val, rhs.val));\n    }\n\
     \    friend std::ostream& operator<<(std::ostream& os, const max_v &v) {\n   \
     \     os << v.val;\n        return os;\n    }\n    friend std::istream& operator>>(std::istream&\
@@ -109,8 +109,8 @@ data:
   isVerificationFile: false
   path: Sequence/longest_increasing_subsequence.hpp
   requiredBy: []
-  timestamp: '2026-11-07 14:46:12+08:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-17 00:32:39+08:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/1_library_checker/other/longest_increasing_subsequence.test.cpp
 documentation_of: Sequence/longest_increasing_subsequence.hpp
