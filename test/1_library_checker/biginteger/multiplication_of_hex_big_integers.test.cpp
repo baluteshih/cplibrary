@@ -1,4 +1,4 @@
-#define PROBLEM "https://judge.yosupo.jp/problem/addition_of_big_integers"
+#define PROBLEM "https://judge.yosupo.jp/problem/multiplication_of_hex_big_integers"
 #include "assumption.hpp"
 
 #include "Misc/BinaryBigInteger.hpp"

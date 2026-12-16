@@ -1,9 +1,14 @@
 #pragma once
 
-template<typename T, T inf = std::numeric_limits<T>::max() / 2>
+#include "Algebra/infinity.hpp"
+
+template<typename T, auto inf = positive_infinity<T>>
 struct min_v {
     T val;
-    min_v(T _val = inf): val(_val) {}
+    min_v(T _val = [] {
+        if constexpr (std::is_invocable_v<decltype(inf)>) return inf();
+        else return T(inf);
+    }()): val(_val) {}
     min_v operator+(const min_v &rhs) const {
         return min_v(std::min(val, rhs.val));
     }
