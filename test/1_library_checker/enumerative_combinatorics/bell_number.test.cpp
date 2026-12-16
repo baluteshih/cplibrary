@@ -2,7 +2,7 @@
 #include "assumption.hpp"
 
 #include "Numeric/Modint.hpp"
-#include "Numbers/bell_number.hpp"
+#include "Combinatorics/bell_number.hpp"
 
 using mint = modint998244353;
 

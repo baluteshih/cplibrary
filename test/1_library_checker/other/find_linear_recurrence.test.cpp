@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/find_linear_recurrence"
 #include "assumption.hpp"
 
-#include "Numeric/berlekamp_massey.hpp"
+#include "Polynomial/berlekamp_massey.hpp"
 #include "Numeric/Modint.hpp"
 
 using mint = modint998244353;

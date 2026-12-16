@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/binomial_coefficient"
 #include "assumption.hpp"
 
-#include "Numeric/Binomial.hpp"
+#include "Combinatorics/Binomial.hpp"
 
 int main() {
     std::ios::sync_with_stdio(0), std::cin.tie(0);

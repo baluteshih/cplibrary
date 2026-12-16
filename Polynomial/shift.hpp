@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Polynomial/Polynomial.hpp"
-#include "Numeric/Combination.hpp"
+#include "Combinatorics/Combination.hpp"
 
 template<class T>
 Poly<T>& Poly<T>::shift(T c) { // f(x + c), 5e5/149ms

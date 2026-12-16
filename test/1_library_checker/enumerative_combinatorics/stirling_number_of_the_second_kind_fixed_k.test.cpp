@@ -2,7 +2,7 @@
 #include "assumption.hpp"
 
 #include "Numeric/Modint.hpp"
-#include "Numbers/stirling_second_kind_row.hpp"
+#include "Combinatorics/stirling_second_kind_row.hpp"
 
 using mint = modint998244353;
 

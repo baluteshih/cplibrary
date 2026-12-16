@@ -2,7 +2,7 @@
 #include "assumption.hpp"
 
 #include "Numeric/Modint.hpp"
-#include "Numbers/bernoulli_number.hpp"
+#include "Combinatorics/bernoulli_number.hpp"
 
 using mint = modint998244353;
 

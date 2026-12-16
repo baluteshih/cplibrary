@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Polynomial/Polynomial.hpp"
-#include "Numeric/Combination.hpp"
+#include "Combinatorics/Combination.hpp"
 
 template <typename T>
 std::vector<T> bell_number(int n) {

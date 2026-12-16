@@ -2,7 +2,7 @@
 #include "assumption.hpp"
 
 #include "Numeric/Modint.hpp"
-#include "Numbers/partition_number.hpp"
+#include "Combinatorics/partition_number.hpp"
 
 using mint = modint998244353;
 

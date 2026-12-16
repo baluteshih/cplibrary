@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Polynomial/Polynomial.hpp"
-#include "Numeric/Combination.hpp"
+#include "Combinatorics/Combination.hpp"
 
 // given f(0),...,f(n-1), return f(c + i) for all 0 <= i < m, 5e5/408ms
 // source: https://maspypy.github.io/library/poly/lagrange_interpolate_iota.hpp

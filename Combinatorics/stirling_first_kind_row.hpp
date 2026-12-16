@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Numeric/Combination.hpp"
+#include "Combinatorics/Combination.hpp"
 #include "Polynomial/Polynomial.hpp"
 
 template <typename T>

@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod"
 #include "assumption.hpp"
 
-#include "Numeric/Combination.hpp"
+#include "Combinatorics/Combination.hpp"
 #include "Numeric/DynamicModint.hpp"
 
 int main() {
