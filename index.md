@@ -40,6 +40,9 @@ data:
     - icon: ':question:'
       path: Algebra/ValidOperation.hpp
       title: Algebra/ValidOperation.hpp
+    - icon: ':heavy_check_mark:'
+      path: Algebra/infinity.hpp
+      title: Algebra/infinity.hpp
     - icon: ':question:'
       path: Algebra/size_value.hpp
       title: Algebra/size_value.hpp
@@ -48,13 +51,13 @@ data:
     - icon: ':warning:'
       path: Algebra/Monoid/and_v.hpp
       title: Algebra/Monoid/and_v.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Algebra/Monoid/concept.hpp
       title: Algebra/Monoid/concept.hpp
     - icon: ':heavy_check_mark:'
       path: Algebra/Monoid/linear_transform.hpp
       title: Algebra/Monoid/linear_transform.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Algebra/Monoid/max_v.hpp
       title: Algebra/Monoid/max_v.hpp
     - icon: ':heavy_check_mark:'
@@ -155,7 +158,7 @@ data:
       title: Convolution/xor_convolution.hpp
   - name: DataStructure
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/BIT.hpp
       title: Binary Indexed Tree (BIT)
     - icon: ':heavy_check_mark:'
@@ -164,7 +167,7 @@ data:
     - icon: ':question:'
       path: DataStructure/DefaultAllocator.hpp
       title: Default Allocator
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/Discretization.hpp
       title: Discretization
     - icon: ':heavy_check_mark:'
@@ -427,7 +430,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Misc/BigInteger.hpp
       title: BigInteger
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Misc/BinaryBigInteger.hpp
       title: BinaryBigInteger
     - icon: ':heavy_check_mark:'
@@ -456,10 +459,10 @@ data:
     - icon: ':question:'
       path: Numeric/Modint.hpp
       title: Numeric/Modint.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Numeric/barrett.hpp
       title: Numeric/barrett.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Numeric/crt.hpp
       title: Numeric/crt.hpp
     - icon: ':heavy_check_mark:'
@@ -477,7 +480,7 @@ data:
     - icon: ':question:'
       path: Numeric/internal_math.hpp
       title: Numeric/internal_math.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Numeric/internal_primitive_root.hpp
       title: Numeric/internal_primitive_root.hpp
     - icon: ':heavy_check_mark:'
@@ -509,7 +512,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Polynomial/Bostan_Mori.hpp
       title: Polynomial/Bostan_Mori.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Polynomial/NTT.hpp
       title: Polynomial/NTT.hpp
     - icon: ':heavy_check_mark:'
@@ -556,7 +559,7 @@ data:
     - icon: ':warning:'
       path: Sequence/count_subset_sum.hpp
       title: Sequence/count_subset_sum.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Sequence/longest_increasing_subsequence.hpp
       title: Sequence/longest_increasing_subsequence.hpp
     - icon: ':warning:'
@@ -746,19 +749,19 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
       title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
       title: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
       title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
       title: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
       title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
       title: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - name: test/1_library_checker/convolution
@@ -1098,7 +1101,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/other/kth_term_of_linearly_recurrent_sequence.test.cpp
       title: test/1_library_checker/other/kth_term_of_linearly_recurrent_sequence.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/1_library_checker/other/longest_increasing_subsequence.test.cpp
       title: test/1_library_checker/other/longest_increasing_subsequence.test.cpp
     - icon: ':heavy_check_mark:'

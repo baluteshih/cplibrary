@@ -7,7 +7,7 @@ data:
   - icon: ':question:'
     path: Numeric/internal_math.hpp
     title: Numeric/internal_math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Numeric/internal_primitive_root.hpp
     title: Numeric/internal_primitive_root.hpp
   _extendedRequiredBy:
@@ -41,7 +41,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Misc/BigInteger.hpp
     title: BigInteger
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Misc/BinaryBigInteger.hpp
     title: BinaryBigInteger
   - icon: ':heavy_check_mark:'
@@ -69,19 +69,19 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
@@ -153,9 +153,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
     title: test/1_library_checker/tree/frequency_table_of_tree_distance.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Polynomial/NTT.hpp\"\n\n#line 2 \"Numeric/Modint.hpp\"\n\
@@ -369,7 +369,7 @@ data:
   - Misc/BigInteger.hpp
   - Misc/BinaryBigInteger.hpp
   timestamp: '2026-11-07 14:46:12+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k.test.cpp
   - test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp

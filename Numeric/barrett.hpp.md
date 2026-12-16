@@ -8,7 +8,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Misc/BigInteger.hpp
     title: BigInteger
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Misc/BinaryBigInteger.hpp
     title: BinaryBigInteger
   - icon: ':heavy_check_mark:'
@@ -18,19 +18,19 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
@@ -45,9 +45,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/number_theory/sqrt_mod.test.cpp
     title: test/1_library_checker/number_theory/sqrt_mod.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/atcoder/ac-library
@@ -96,7 +96,7 @@ data:
   - Misc/BigInteger.hpp
   - Misc/BinaryBigInteger.hpp
   timestamp: '2026-05-29 21:39:52+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp
   - test/1_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp

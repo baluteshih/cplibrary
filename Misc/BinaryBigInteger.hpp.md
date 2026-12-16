@@ -4,35 +4,35 @@ data:
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Numeric/barrett.hpp
     title: Numeric/barrett.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Numeric/crt.hpp
     title: Numeric/crt.hpp
   - icon: ':question:'
     path: Numeric/internal_math.hpp
     title: Numeric/internal_math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Numeric/internal_primitive_root.hpp
     title: Numeric/internal_primitive_root.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Polynomial/NTT.hpp
     title: Polynomial/NTT.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"Misc/BinaryBigInteger.hpp\"\n\n#line 2 \"Numeric/Modint.hpp\"\
@@ -666,7 +666,7 @@ data:
   path: Misc/BinaryBigInteger.hpp
   requiredBy: []
   timestamp: '2026-12-01 23:17:18+08:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp

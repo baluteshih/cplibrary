@@ -69,19 +69,19 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/division_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/multiplication_of_big_integers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
     title: test/1_library_checker/biginteger/multiplication_of_hex_big_integers.test.cpp
   - icon: ':heavy_check_mark:'
@@ -405,7 +405,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/other/kth_term_of_linearly_recurrent_sequence.test.cpp
     title: test/1_library_checker/other/kth_term_of_linearly_recurrent_sequence.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/other/longest_increasing_subsequence.test.cpp
     title: test/1_library_checker/other/longest_increasing_subsequence.test.cpp
   - icon: ':heavy_check_mark:'

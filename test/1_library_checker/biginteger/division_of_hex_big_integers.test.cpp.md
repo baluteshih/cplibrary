@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Misc/BinaryBigInteger.hpp
     title: BinaryBigInteger
   - icon: ':question:'
     path: Numeric/Modint.hpp
     title: Numeric/Modint.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Numeric/barrett.hpp
     title: Numeric/barrett.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Numeric/crt.hpp
     title: Numeric/crt.hpp
   - icon: ':question:'
     path: Numeric/internal_math.hpp
     title: Numeric/internal_math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Numeric/internal_primitive_root.hpp
     title: Numeric/internal_primitive_root.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Polynomial/NTT.hpp
     title: Polynomial/NTT.hpp
   - icon: ':question:'
@@ -27,16 +27,16 @@ data:
     title: assumption.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.yosupo.jp/problem/division_of_big_integers
+    PROBLEM: https://judge.yosupo.jp/problem/division_of_hex_big_integers
     links:
-    - https://judge.yosupo.jp/problem/division_of_big_integers
+    - https://judge.yosupo.jp/problem/division_of_hex_big_integers
   bundledCode: "#line 1 \"test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp\"\
-    \n#define PROBLEM \"https://judge.yosupo.jp/problem/division_of_big_integers\"\
+    \n#define PROBLEM \"https://judge.yosupo.jp/problem/division_of_hex_big_integers\"\
     \n#line 2 \"assumption.hpp\"\n\n#include <cassert>\n#include <bits/stdc++.h>\n\
     #line 3 \"test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp\"\
     \n\n#line 2 \"Misc/BinaryBigInteger.hpp\"\n\n#line 2 \"Numeric/Modint.hpp\"\n\n\
@@ -446,7 +446,7 @@ data:
     \ [q, r] = a.divmod(b);\n    std::cout << q << \" \" << r << \"\\n\";\n}\n\nint\
     \ main() {\n    std::ios::sync_with_stdio(0), std::cin.tie(0);\n    int t;\n \
     \   std::cin >> t;\n    while (t--) {\n        solve();\n    }\n}\n"
-  code: "#define PROBLEM \"https://judge.yosupo.jp/problem/division_of_big_integers\"\
+  code: "#define PROBLEM \"https://judge.yosupo.jp/problem/division_of_hex_big_integers\"\
     \n#include \"assumption.hpp\"\n\n#include \"Misc/BinaryBigInteger.hpp\"\n\nvoid\
     \ solve() {\n    BinaryBigInteger a, b;\n    std::cin >> a >> b;\n    auto [q,\
     \ r] = a.divmod(b);\n    std::cout << q << \" \" << r << \"\\n\";\n}\n\nint main()\
@@ -464,8 +464,8 @@ data:
   isVerificationFile: true
   path: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
   requiredBy: []
-  timestamp: '2026-12-01 23:17:18+08:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-17 01:10:42+08:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/biginteger/division_of_hex_big_integers.test.cpp
 layout: document
