@@ -1,5 +1,12 @@
 #pragma once
 
+#include <array>
+#include <cstdint>
+#include <istream>
+#include <ostream>
+#include <type_traits>
+#include <utility>
+
 struct i256 {
     using u64 = std::uint64_t;
     using u128 = unsigned __int128;
@@ -132,4 +139,85 @@ struct i256 {
     friend constexpr i256 operator+(i256 x, const i256& y) { return x += y; }
     friend constexpr i256 operator-(i256 x, const i256& y) { return x -= y; }
     friend constexpr i256 operator*(i256 x, const i256& y) { return x *= y; }
+
+    // As with unary minus, the unrepresentable magnitude 2^255 wraps to -2^255.
+    friend constexpr i256 abs(const i256& x) { return x.negative() ? -x : x; }
+
+    friend constexpr i256 gcd(i256 x, i256 y) {
+        x = abs(x);
+        y = abs(y);
+        if (x == 0) return y;
+        if (y == 0) return x;
+
+        // Logical shifts also handle the magnitude of -2^255.
+        auto strip_twos = [](i256& v) {
+            int count = 0;
+            while ((v.a[0] & 1) == 0) {
+                for (int i = 0; i < 3; ++i)
+                    v.a[i] = (v.a[i] >> 1) | (v.a[i + 1] << 63);
+                v.a[3] >>= 1;
+                ++count;
+            }
+            return count;
+        };
+        int sx = strip_twos(x), sy = strip_twos(y);
+        while (x != y) {
+            if (y < x) std::swap(x, y);
+            y -= x;
+            strip_twos(y);
+        }
+        for (int i = 0; i < sx && i < sy; ++i) x += x;
+        return x;
+    }
+
+    friend std::istream& operator>>(std::istream& is, i256& x) {
+        std::istream::sentry sentry(is);
+        if (!sentry) return is;
+        int c = is.peek();
+        bool neg = c == '-';
+        if (neg || c == '+') {
+            is.get();
+            c = is.peek();
+        }
+        if (c < '0' || c > '9') {
+            is.setstate(std::ios::failbit);
+            return is;
+        }
+        i256 value;
+        bool overflow = false;
+        do {
+            u64 carry = c - '0';
+            for (auto& limb : value.a) {
+                u128 cur = u128(limb) * 10 + carry;
+                limb = static_cast<u64>(cur);
+                carry = static_cast<u64>(cur >> 64);
+            }
+            overflow |= carry != 0;
+            is.get();
+            c = is.peek();
+        } while ('0' <= c && c <= '9');
+        // Only -2^255 may have the high bit set in its unsigned magnitude.
+        if (overflow || (value.negative() && !(neg && value == -value)))
+            is.setstate(std::ios::failbit);
+        else
+            x = neg ? -value : value;
+        return is;
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const i256& x) {
+        i256 value = abs(x);
+        char buf[80] = {}; // 78 decimal digits, sign, terminator.
+        char* p = buf + sizeof(buf) - 1;
+        do {
+            u64 rem = 0;
+            for (int i = 3; i >= 0; --i) {
+                u128 cur = (u128(rem) << 64) | value.a[i];
+                value.a[i] = static_cast<u64>(cur / 10);
+                rem = static_cast<u64>(cur % 10);
+            }
+            *--p = char('0' + rem);
+        } while (value != i256());
+        if (x.negative()) *--p = '-';
+        return os << p;
+    }
 };

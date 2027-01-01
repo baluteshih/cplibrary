@@ -3,6 +3,10 @@
 using i128 = __int128;
 using u128 = unsigned __int128;
 
+constexpr u128 uabs128(i128 x) {
+    return x < 0 ? -u128(x) : u128(x);
+}
+
 namespace std {
     std::istream &operator>>(std::istream& is, __int128 &x) {
         std::string s;
@@ -25,6 +29,6 @@ namespace std {
         return a;
     }
     inline i128 gcd(i128 a, i128 b) {
-        return gcd((u128)abs(a), (u128)abs(b));
+        return gcd(uabs128(a), uabs128(b));
     }
 }
