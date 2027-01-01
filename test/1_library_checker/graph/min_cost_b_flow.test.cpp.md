@@ -237,7 +237,8 @@ data:
     \ s, int t, C inf) {\n        super::add_edge(t, s, std::numeric_limits<T>::max()\
     \ / 2, -inf);\n        bool res = solve(inf);\n        this->pop_edge(), this->pop_edge();\n\
     \        return res;\n    }\n};\n#line 2 \"Misc/i128.hpp\"\n\nusing i128 = __int128;\n\
-    using u128 = unsigned __int128;\n\nnamespace std {\n    std::istream &operator>>(std::istream&\
+    using u128 = unsigned __int128;\n\nconstexpr u128 uabs128(i128 x) {\n    return\
+    \ x < 0 ? -u128(x) : u128(x);\n}\n\nnamespace std {\n    std::istream &operator>>(std::istream&\
     \ is, __int128 &x) {\n        std::string s;\n        is >> s;\n        int sgn\
     \ = 1;\n        if (s[0] == '-') sgn = -1, s.erase(s.begin());\n        x = 0;\n\
     \        for (char c : s)\n            x = x * 10 + int(c - '0'); \n        x\
@@ -246,18 +247,18 @@ data:
     \    if (x < 10) return os << int(x % 10);\n        return os << x / 10 << int(x\
     \ % 10);\n    }\n    inline u128 gcd(u128 a, u128 b) {\n        while (b) a %=\
     \ b, std::swap(a, b);\n        return a;\n    }\n    inline i128 gcd(i128 a, i128\
-    \ b) {\n        return gcd((u128)abs(a), (u128)abs(b));\n    }\n}\n#line 6 \"\
-    test/1_library_checker/graph/min_cost_b_flow.test.cpp\"\n\nint main() {\n    std::ios::sync_with_stdio(0),\
-    \ std::cin.tie(0);\n    int n, m;\n    std::cin >> n >> m;\n    bounded_cost_circulation<long\
-    \ long, __int128> flow(n);\n    for (int i = 0; i < n; ++i) {\n        long long\
-    \ demand;\n        std::cin >> demand;\n        flow.add_demand(i, demand);\n\
-    \    }\n    for (int i = 0; i < m; ++i) {\n        long long s, t, l, u, c;\n\
-    \        std::cin >> s >> t >> l >> u >> c;\n        flow.add_edge(s, t, l, u,\
-    \ c);\n    }\n\n    if (!flow.solve(1e12)) {\n        std::cout << \"infeasible\\\
-    n\";\n        return 0;\n    }\n    \n    auto cap = flow.get_cap();\n    auto\
-    \ pot = flow.get_potential();\n    std::cout << flow.get_cost() << \"\\n\";\n\
-    \    for (int i = 0; i < n; ++i)\n        std::cout << pot[i] << '\\n';\n    for\
-    \ (int i = 0; i < m; ++i)\n        std::cout << cap[i] << \"\\n\";\n}\n"
+    \ b) {\n        return gcd(uabs128(a), uabs128(b));\n    }\n}\n#line 6 \"test/1_library_checker/graph/min_cost_b_flow.test.cpp\"\
+    \n\nint main() {\n    std::ios::sync_with_stdio(0), std::cin.tie(0);\n    int\
+    \ n, m;\n    std::cin >> n >> m;\n    bounded_cost_circulation<long long, __int128>\
+    \ flow(n);\n    for (int i = 0; i < n; ++i) {\n        long long demand;\n   \
+    \     std::cin >> demand;\n        flow.add_demand(i, demand);\n    }\n    for\
+    \ (int i = 0; i < m; ++i) {\n        long long s, t, l, u, c;\n        std::cin\
+    \ >> s >> t >> l >> u >> c;\n        flow.add_edge(s, t, l, u, c);\n    }\n\n\
+    \    if (!flow.solve(1e12)) {\n        std::cout << \"infeasible\\n\";\n     \
+    \   return 0;\n    }\n    \n    auto cap = flow.get_cap();\n    auto pot = flow.get_potential();\n\
+    \    std::cout << flow.get_cost() << \"\\n\";\n    for (int i = 0; i < n; ++i)\n\
+    \        std::cout << pot[i] << '\\n';\n    for (int i = 0; i < m; ++i)\n    \
+    \    std::cout << cap[i] << \"\\n\";\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/min_cost_b_flow\"\n#include\
     \ \"assumption.hpp\"\n\n#include \"Flow/bounded_cost_circulation.hpp\"\n#include\
     \ \"Misc/i128.hpp\"\n\nint main() {\n    std::ios::sync_with_stdio(0), std::cin.tie(0);\n\
@@ -281,7 +282,7 @@ data:
   isVerificationFile: true
   path: test/1_library_checker/graph/min_cost_b_flow.test.cpp
   requiredBy: []
-  timestamp: '2026-11-08 00:49:38+08:00'
+  timestamp: '2027-01-01 21:59:40+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/graph/min_cost_b_flow.test.cpp

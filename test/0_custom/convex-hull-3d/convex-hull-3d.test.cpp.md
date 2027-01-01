@@ -233,6 +233,7 @@ data:
     };\n// n^2 delaunay: facets with negative z normal of\n// convexhull of (x, y,\
     \ x^2 + y^2), use a pseudo-point\n// (0, 0, inf) to avoid degenerate case\n#line\
     \ 2 \"Misc/i128.hpp\"\n\nusing i128 = __int128;\nusing u128 = unsigned __int128;\n\
+    \nconstexpr u128 uabs128(i128 x) {\n    return x < 0 ? -u128(x) : u128(x);\n}\n\
     \nnamespace std {\n    std::istream &operator>>(std::istream& is, __int128 &x)\
     \ {\n        std::string s;\n        is >> s;\n        int sgn = 1;\n        if\
     \ (s[0] == '-') sgn = -1, s.erase(s.begin());\n        x = 0;\n        for (char\
@@ -242,7 +243,7 @@ data:
     \ os << int(x % 10);\n        return os << x / 10 << int(x % 10);\n    }\n   \
     \ inline u128 gcd(u128 a, u128 b) {\n        while (b) a %= b, std::swap(a, b);\n\
     \        return a;\n    }\n    inline i128 gcd(i128 a, i128 b) {\n        return\
-    \ gcd((u128)abs(a), (u128)abs(b));\n    }\n}\n#line 6 \"test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp\"\
+    \ gcd(uabs128(a), uabs128(b));\n    }\n}\n#line 6 \"test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp\"\
     \n\nusing Point = Pt3<long long, 0, __int128>;\n\nint main() {\n    std::ios::sync_with_stdio(0),\
     \ std::cin.tie(0);\n    int n;\n    std::cin >> n;\n    std::vector<Point> arr(n);\n\
     \    for (auto &p : arr)\n        std::cin >> p;\n    convexHull3D convex(arr);\n\
@@ -270,7 +271,7 @@ data:
   isVerificationFile: true
   path: test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp
   requiredBy: []
-  timestamp: '2026-11-08 19:59:56+08:00'
+  timestamp: '2027-01-01 21:59:40+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp

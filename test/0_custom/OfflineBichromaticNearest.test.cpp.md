@@ -403,7 +403,8 @@ data:
     \ ans[i] = l[i];\n            else if (c > 0) ans[i] = r[i];\n            else\
     \ if constexpr (maintain_count)\n                ans[i] = {l[i].id, l[i].dist2,\
     \ l[i].count + r[i].count};\n            else\n                ans[i] = l[i];\n\
-    \        }\n        return ans;\n    }\n};\n#line 2 \"Misc/i256.hpp\"\n\nstruct\
+    \        }\n        return ans;\n    }\n};\n#line 2 \"Misc/i256.hpp\"\n\n#line\
+    \ 7 \"Misc/i256.hpp\"\n#include <type_traits>\n#line 9 \"Misc/i256.hpp\"\n\nstruct\
     \ i256 {\n    using u64 = std::uint64_t;\n    using u128 = unsigned __int128;\n\
     \    using s128 = __int128_t;\n\n    std::array<u64, 4> a{};\n\n    constexpr\
     \ i256() = default;\n\n    template <class T>\n    requires (std::is_integral_v<T>\
@@ -458,7 +459,42 @@ data:
     \ }\n        a = r;\n        return *this;\n    }\n\n    friend constexpr i256\
     \ operator+(i256 x, const i256& y) { return x += y; }\n    friend constexpr i256\
     \ operator-(i256 x, const i256& y) { return x -= y; }\n    friend constexpr i256\
-    \ operator*(i256 x, const i256& y) { return x *= y; }\n};\n#line 6 \"test/0_custom/OfflineBichromaticNearest.test.cpp\"\
+    \ operator*(i256 x, const i256& y) { return x *= y; }\n\n    // As with unary\
+    \ minus, the unrepresentable magnitude 2^255 wraps to -2^255.\n    friend constexpr\
+    \ i256 abs(const i256& x) { return x.negative() ? -x : x; }\n\n    friend constexpr\
+    \ i256 gcd(i256 x, i256 y) {\n        x = abs(x);\n        y = abs(y);\n     \
+    \   if (x == 0) return y;\n        if (y == 0) return x;\n\n        // Logical\
+    \ shifts also handle the magnitude of -2^255.\n        auto strip_twos = [](i256&\
+    \ v) {\n            int count = 0;\n            while ((v.a[0] & 1) == 0) {\n\
+    \                for (int i = 0; i < 3; ++i)\n                    v.a[i] = (v.a[i]\
+    \ >> 1) | (v.a[i + 1] << 63);\n                v.a[3] >>= 1;\n               \
+    \ ++count;\n            }\n            return count;\n        };\n        int\
+    \ sx = strip_twos(x), sy = strip_twos(y);\n        while (x != y) {\n        \
+    \    if (y < x) std::swap(x, y);\n            y -= x;\n            strip_twos(y);\n\
+    \        }\n        for (int i = 0; i < sx && i < sy; ++i) x += x;\n        return\
+    \ x;\n    }\n\n    friend std::istream& operator>>(std::istream& is, i256& x)\
+    \ {\n        std::istream::sentry sentry(is);\n        if (!sentry) return is;\n\
+    \        int c = is.peek();\n        bool neg = c == '-';\n        if (neg ||\
+    \ c == '+') {\n            is.get();\n            c = is.peek();\n        }\n\
+    \        if (c < '0' || c > '9') {\n            is.setstate(std::ios::failbit);\n\
+    \            return is;\n        }\n        i256 value;\n        bool overflow\
+    \ = false;\n        do {\n            u64 carry = c - '0';\n            for (auto&\
+    \ limb : value.a) {\n                u128 cur = u128(limb) * 10 + carry;\n   \
+    \             limb = static_cast<u64>(cur);\n                carry = static_cast<u64>(cur\
+    \ >> 64);\n            }\n            overflow |= carry != 0;\n            is.get();\n\
+    \            c = is.peek();\n        } while ('0' <= c && c <= '9');\n       \
+    \ // Only -2^255 may have the high bit set in its unsigned magnitude.\n      \
+    \  if (overflow || (value.negative() && !(neg && value == -value)))\n        \
+    \    is.setstate(std::ios::failbit);\n        else\n            x = neg ? -value\
+    \ : value;\n        return is;\n    }\n\n    friend std::ostream& operator<<(std::ostream&\
+    \ os, const i256& x) {\n        i256 value = abs(x);\n        char buf[80] = {};\
+    \ // 78 decimal digits, sign, terminator.\n        char* p = buf + sizeof(buf)\
+    \ - 1;\n        do {\n            u64 rem = 0;\n            for (int i = 3; i\
+    \ >= 0; --i) {\n                u128 cur = (u128(rem) << 64) | value.a[i];\n \
+    \               value.a[i] = static_cast<u64>(cur / 10);\n                rem\
+    \ = static_cast<u64>(cur % 10);\n            }\n            *--p = char('0' +\
+    \ rem);\n        } while (value != i256());\n        if (x.negative()) *--p =\
+    \ '-';\n        return os << p;\n    }\n};\n#line 6 \"test/0_custom/OfflineBichromaticNearest.test.cpp\"\
     \n\nusing Point = Pt<long long>;\n\nPoint gen_point(int MAXC) {\n    static std::mt19937\
     \ rng(880301);\n    Point res;\n    res.x = int(rng() % (2 * MAXC + 1)) - MAXC;\
     \ \n    res.y = int(rng() % (2 * MAXC + 1)) - MAXC; \n    return res;\n}\n\nvoid\
@@ -513,7 +549,7 @@ data:
   isVerificationFile: true
   path: test/0_custom/OfflineBichromaticNearest.test.cpp
   requiredBy: []
-  timestamp: '2026-11-08 00:49:38+08:00'
+  timestamp: '2027-01-01 21:59:40+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/0_custom/OfflineBichromaticNearest.test.cpp
