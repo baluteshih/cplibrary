@@ -5,6 +5,8 @@ from pathlib import Path
 
 import yaml
 
+from math_pipes import front_matter, protect_math_pipes
+
 
 def test_groups(root):
     test_root = root / 'test'
@@ -40,9 +42,34 @@ def search_aliases(root):
     return aliases
 
 
+def math_markdown(root):
+    # oj-verify all publishes immediately after generating the pages. Pass only
+    # the affected Markdown bodies to Jekyll alongside the other site data.
+    root = root.resolve()
+    result = {}
+    for path in (root / 'docs').rglob('*.md'):
+        if path.is_relative_to(root / 'docs/problems'):
+            continue
+        source = path.read_text(encoding='utf-8')
+        header = front_matter.match(source)
+        if not header:
+            continue
+        protected = protect_math_pipes(source)
+        if protected == source:
+            continue
+        target = (yaml.safe_load(header[1]) or {}).get('documentation_of')
+        if not target:
+            continue
+        target_path = root / target[2:] if target.startswith('//') else path.parent / target
+        key = target_path.resolve().relative_to(root).as_posix()
+        result[key] = protected[header.end():]
+    return result
+
+
 def prepare_docs(root):
     # Read and validate user configuration before writing generated data.
-    data = {'test_groups': test_groups(root), 'search_aliases': search_aliases(root)}
+    data = {'test_groups': test_groups(root), 'search_aliases': search_aliases(root),
+            'math_markdown': math_markdown(root)}
     directory = root / '.verify-helper/docs/static/_data'
     directory.mkdir(parents=True, exist_ok=True)
     for name, values in data.items():
@@ -51,7 +78,8 @@ def prepare_docs(root):
         if not destination.exists() or destination.read_text(encoding='utf-8') != content:
             destination.write_text(content, encoding='utf-8')
     print(f'Documentation metadata: {len(data["test_groups"])} grouped test directories, '
-          f'{len(data["search_aliases"])} files with search aliases.')
+          f'{len(data["search_aliases"])} files with search aliases, '
+          f'{len(data["math_markdown"])} pages with inline math pipes.')
 
 
 if __name__ == '__main__':

@@ -6,7 +6,7 @@ The homepage uses `.verify-helper/docs/index.md`. UI copy is English; Chinese al
 
 ## Preview
 
-Requirements: Python with online-judge-verify-helper, markdown-it-py and setuptools<81; Ruby with Jekyll 4, kramdown-parser-gfm, and Rouge. The current Python environment is `/tmp/cplibrary-docs-venv`; Jekyll uses the existing local installation.
+Preview requires Python with online-judge-verify-helper, PyYAML and setuptools<81, plus Ruby with Jekyll 4, kramdown-parser-gfm and Rouge. The commands below assume a virtual environment at `/tmp/cplibrary-docs-venv`.
 
 From the repository root:
 
@@ -33,7 +33,7 @@ The helper scans sources before applying documentation exclusions. Draft tmt pac
 - Fuse.js 7.1.0 is bundled with its license. Search uses names, paths, documented function signatures, summaries, and aliases. It does not parse every C++ API or send queries to a search service.
 - Aliases are maintained in `aliases.yml`, without editing JavaScript. See the example below.
 - Verification statuses come from the helper. Local and remote records may differ; preview does not rerun tests.
-- The local preview protects literal pipes in inline TeX such as `$|x|$` before Jekyll runs, including inside table cells.
+- Write inline TeX such as `$|x|$` directly in documentation, including table cells. Preview and publication both use `prepare_docs.py` to save the affected Markdown bodies in the generated `static/_data/math_markdown.json`. The document layout passes those bodies through `markdownify` with TeX pipes encoded as HTML entities. This keeps kramdown from splitting the math into columns while preserving the pipes for MathJax.
 - MathJax retains the helper's CDN dependency. CSS, search, and fonts do not depend on a CDN.
 - Every page credits [online-judge-tools/verification-helper](https://github.com/online-judge-tools/verification-helper).
 

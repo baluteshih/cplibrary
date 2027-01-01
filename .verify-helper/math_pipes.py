@@ -3,17 +3,22 @@ import re
 import sys
 from pathlib import Path
 
-from markdown_it import MarkdownIt
-
-
-# Use block source ranges so fenced/indented code and raw HTML blocks remain
-# byte-for-byte intact. CommonMark (without the table extension) sees whole rows.
-blocks = MarkdownIt("commonmark")
-front_matter = re.compile(r"\A---\r?\n.*?^---[ \t]*\r?\n", re.M | re.S)
+front_matter = re.compile(r"\A---\r?\n(.*?)^---[ \t]*\r?\n", re.M | re.S)
+# Keep this step usable by the existing publisher without extra packages.
+# Skip code and raw HTML, and never pair dollars across paragraphs.
+literal = re.compile(
+    r"^(?:[ \t]*>)*[ \t]*(?P<fence>`{3,}|~{3,})[^\n]*\n"
+    r".*?(?:^(?:[ \t]*>)*[ \t]*(?P=fence)[`~]*[ \t]*\r?$|\Z)|"
+    r"^(?:[ \t]*> ?)*(?: {4}|\t)[^\n]*|"
+    r"<!--.*?-->|<(?P<tag>pre|script|style|textarea|code)\b[^>]*>.*?</(?P=tag)\s*>|"
+    r"^ {0,3}<(?P<block>[a-z][\w-]*)\b[^>]*>.*?</(?P=block)\s*>[ \t]*\r?$|"
+    r"\n[ \t]*\r?\n",
+    re.M | re.S | re.I,
+)
 inline = re.compile(
     r"\\[^\n]|"                                  # escaped Markdown character
     r"(?<!`)(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)|"
-    r"<code\b[^>]*>.*?</code\s*>|\$\$.*?\$\$|"                              # native kramdown display math
+    r"\$\$.*?\$\$|"                              # native kramdown display math
     r"(?P<math>\$(?!\$)(?:\\.|[^$\\])*?\$(?!\$))",
     re.S,
 )
@@ -25,20 +30,20 @@ def protect_math_pipes(source):
     body = source[start:]
     if '|' not in body or '$' not in body:
         return source
-    lines = body.splitlines(keepends=True)
 
     def protect(match):
         text = match.group()
         # The browser decodes the entity to the original TeX before MathJax.
         return text.replace('|', '&#124;') if match['math'] else text
 
-    for token in reversed(blocks.parse(body)):
-        if token.type == 'inline' and token.map:
-            first, last = token.map
-            text = ''.join(lines[first:last])
-            if '|' in text and '$' in text:
-                lines[first:last] = [inline.sub(protect, text)]
-    return source[:start] + ''.join(lines)
+    pieces = [source[:start]]
+    pos = 0
+    for block in literal.finditer(body):
+        pieces.append(inline.sub(protect, body[pos:block.start()]))
+        pieces.append(block.group())
+        pos = block.end()
+    pieces.append(inline.sub(protect, body[pos:]))
+    return ''.join(pieces)
 
 
 def prepare_math(paths):
