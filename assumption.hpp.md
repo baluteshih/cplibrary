@@ -7,6 +7,9 @@ data:
     title: default_code.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: test/0_custom/Automaton.test.cpp
+    title: test/0_custom/Automaton.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/0_custom/GeneralSlopeTrick.test.cpp
     title: test/0_custom/GeneralSlopeTrick.test.cpp
   - icon: ':heavy_check_mark:'
@@ -24,6 +27,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/ReportAndRun.test.cpp
     title: test/0_custom/ReportAndRun.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/XorTrie.test.cpp
+    title: test/0_custom/XorTrie.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/0_custom/bounded_flow/bounded_flow.test.cpp
     title: test/0_custom/bounded_flow/bounded_flow.test.cpp
@@ -222,6 +228,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/data_structure/rectangle_add_point_get.test.cpp
     title: test/1_library_checker/data_structure/rectangle_add_point_get.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/1_library_checker/data_structure/set_xor_min.test.cpp
+    title: test/1_library_checker/data_structure/set_xor_min.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/data_structure/static_range_frequency.test.cpp
     title: test/1_library_checker/data_structure/static_range_frequency.test.cpp
@@ -670,11 +679,13 @@ data:
   - test/2_aoj/intersection.test.cpp
   - test/7_loj/2302.test.cpp
   - test/0_custom/half-plane-intersection/half-plane-intersection.test.cpp
+  - test/0_custom/Automaton.test.cpp
   - test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp
   - test/0_custom/max_bounded_flow/max_bounded_flow.test.cpp
   - test/0_custom/polygon-outline/polygon-outline.test.cpp
   - test/0_custom/GeneralSlopeTrick.test.cpp
   - test/0_custom/outerTangentBetweenConvex.test.cpp
+  - test/0_custom/XorTrie.test.cpp
   - test/0_custom/ReportAndRun.test.cpp
   - test/0_custom/convex-minkowski/convex-minkowski.test.cpp
   - test/0_custom/monge_k_link_shortest_path.test.cpp
@@ -821,6 +832,7 @@ data:
   - test/1_library_checker/data_structure/static_rmq_cattree.test.cpp
   - test/1_library_checker/data_structure/unionfind.test.cpp
   - test/1_library_checker/data_structure/range_reverse_range_sum.test.cpp
+  - test/1_library_checker/data_structure/set_xor_min.test.cpp
   - test/1_library_checker/data_structure/static_rmq_sparsetable.test.cpp
   - test/1_library_checker/data_structure/point_add_range_sum.test.cpp
   - test/1_library_checker/data_structure/point_set_range_composite_large_array.test.cpp

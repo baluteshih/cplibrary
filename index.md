@@ -594,12 +594,18 @@ data:
       title: Sequence/same_position.hpp
   - name: String
     pages:
+    - icon: ':heavy_check_mark:'
+      path: String/Automaton.hpp
+      title: Automaton
     - icon: ':warning:'
       path: String/RollbackRepetition.hpp
       title: String/RollbackRepetition.hpp
     - icon: ':heavy_check_mark:'
       path: String/RollingHash.hpp
       title: String/RollingHash.hpp
+    - icon: ':heavy_check_mark:'
+      path: String/XorTrie.hpp
+      title: XOR Trie
     - icon: ':warning:'
       path: String/kmp.hpp
       title: String/kmp.hpp
@@ -669,6 +675,9 @@ data:
   - name: test/0_custom
     pages:
     - icon: ':heavy_check_mark:'
+      path: test/0_custom/Automaton.test.cpp
+      title: test/0_custom/Automaton.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/0_custom/GeneralSlopeTrick.test.cpp
       title: test/0_custom/GeneralSlopeTrick.test.cpp
     - icon: ':heavy_check_mark:'
@@ -686,6 +695,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/0_custom/ReportAndRun.test.cpp
       title: test/0_custom/ReportAndRun.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/0_custom/XorTrie.test.cpp
+      title: test/0_custom/XorTrie.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/0_custom/monge_k_link_shortest_path.test.cpp
       title: test/0_custom/monge_k_link_shortest_path.test.cpp
@@ -918,6 +930,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/data_structure/rectangle_add_point_get.test.cpp
       title: test/1_library_checker/data_structure/rectangle_add_point_get.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/1_library_checker/data_structure/set_xor_min.test.cpp
+      title: test/1_library_checker/data_structure/set_xor_min.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/data_structure/static_range_frequency.test.cpp
       title: test/1_library_checker/data_structure/static_range_frequency.test.cpp
