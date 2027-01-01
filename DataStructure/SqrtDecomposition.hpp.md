@@ -11,13 +11,12 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"DataStructure/SqrtDecomposition.hpp\"\n\n#include <algorithm>\n\
-    #include <cassert>\n#include <cmath>\n#include <utility>\n#include <vector>\n\n\
-    class SqrtDecomposition {\n    std::vector<int> cut, id;\npublic:\n    explicit\
-    \ SqrtDecomposition(std::vector<int> cuts) : cut(std::move(cuts)) {\n        assert(!cut.empty()\
-    \ && cut.front() == 0 && cut.back() >= 0);\n        id.reserve(std::size_t(cut.back())\
-    \ + 1);\n        for (int b = 0; b < block_count(); ++b) {\n            assert(cut[b]\
-    \ < cut[b + 1]);\n            id.resize(cut[b + 1], b);\n        }\n        id.push_back(block_count());\
+  bundledCode: "#line 2 \"DataStructure/SqrtDecomposition.hpp\"\n\nclass SqrtDecomposition\
+    \ {\n    std::vector<int> cut, id;\npublic:\n    explicit SqrtDecomposition(std::vector<int>\
+    \ cuts) : cut(std::move(cuts)) {\n        assert(!cut.empty() && cut.front() ==\
+    \ 0 && cut.back() >= 0);\n        id.reserve(std::size_t(cut.back()) + 1);\n \
+    \       for (int b = 0; b < block_count(); ++b) {\n            assert(cut[b] <\
+    \ cut[b + 1]);\n            id.resize(cut[b + 1], b);\n        }\n        id.push_back(block_count());\
     \ // id[n] is the one-past-the-end block.\n    }\n    static SqrtDecomposition\
     \ uniform(int n, int len) {\n        assert(n >= 0 && len > 0);\n        std::vector<int>\
     \ cuts{0};\n        while (cuts.back() < n)\n            cuts.push_back(cuts.back()\
@@ -44,9 +43,8 @@ data:
     \            partial(a, l, std::min(r, cut[a + 1]));\n            if (a == b)\
     \ return;\n            ++a;\n        }\n        for (; a < b; ++a) full(a);\n\
     \        if (r != cut[b]) partial(b, cut[b], r);\n    }\n};\n"
-  code: "#pragma once\n\n#include <algorithm>\n#include <cassert>\n#include <cmath>\n\
-    #include <utility>\n#include <vector>\n\nclass SqrtDecomposition {\n    std::vector<int>\
-    \ cut, id;\npublic:\n    explicit SqrtDecomposition(std::vector<int> cuts) : cut(std::move(cuts))\
+  code: "#pragma once\n\nclass SqrtDecomposition {\n    std::vector<int> cut, id;\n\
+    public:\n    explicit SqrtDecomposition(std::vector<int> cuts) : cut(std::move(cuts))\
     \ {\n        assert(!cut.empty() && cut.front() == 0 && cut.back() >= 0);\n  \
     \      id.reserve(std::size_t(cut.back()) + 1);\n        for (int b = 0; b < block_count();\
     \ ++b) {\n            assert(cut[b] < cut[b + 1]);\n            id.resize(cut[b\
@@ -81,7 +79,7 @@ data:
   isVerificationFile: false
   path: DataStructure/SqrtDecomposition.hpp
   requiredBy: []
-  timestamp: '2027-01-01 21:46:25+08:00'
+  timestamp: '2027-01-01 22:01:58+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp
@@ -166,9 +164,6 @@ The traversal takes $O(k+1)$ time excluding callback costs and $O(1)$ extra spac
 For each position `i` in block `b`, the current value is `a[i] + lazy[b]`. Each `sorted[b]` stores the raw values of `a` in sorted order. Adding to a whole block changes only its lazy tag. A partial update changes the raw values and rebuilds the sorted copy, leaving the tag in place.
 
 ```cpp
-#include <algorithm>
-#include <iostream>
-#include <vector>
 #include "DataStructure/SqrtDecomposition.hpp"
 
 int main() {

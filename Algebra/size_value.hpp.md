@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: DataStructure/Convex/GeneralSlopeTrick.hpp
+    title: General Slope Trick
+  - icon: ':heavy_check_mark:'
     path: DataStructure/LeftistTree.hpp
     title: Leftist Tree
   - icon: ':heavy_check_mark:'
@@ -18,6 +21,9 @@ data:
     path: Tree/LinkCutTree.hpp
     title: Tree/LinkCutTree.hpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/GeneralSlopeTrick.test.cpp
+    title: test/0_custom/GeneralSlopeTrick.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum.test.cpp
     title: test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum.test.cpp
@@ -92,12 +98,14 @@ data:
   - DataStructure/Treap.hpp
   - DataStructure/Splay.hpp
   - DataStructure/LeftistTree.hpp
+  - DataStructure/Convex/GeneralSlopeTrick.hpp
   - Graph/minimum_arborescence.hpp
   timestamp: '2026-06-18 22:20:51+08:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/8_luogu/P3835.test.cpp
   - test/8_luogu/P5055.test.cpp
+  - test/0_custom/GeneralSlopeTrick.test.cpp
   - test/1_library_checker/tree/dynamic_tree_subtree_add_subtree_sum.test.cpp
   - test/1_library_checker/tree/dynamic_tree_vertex_add_subtree_sum.test.cpp
   - test/1_library_checker/tree/dynamic_tree_vertex_set_path_composite.test.cpp

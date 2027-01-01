@@ -7,6 +7,9 @@ data:
     title: default_code.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: test/0_custom/GeneralSlopeTrick.test.cpp
+    title: test/0_custom/GeneralSlopeTrick.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/0_custom/LARSCH.test.cpp
     title: test/0_custom/LARSCH.test.cpp
   - icon: ':heavy_check_mark:'
@@ -18,6 +21,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/OfflineBichromaticNearest.test.cpp
     title: test/0_custom/OfflineBichromaticNearest.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/ReportAndRun.test.cpp
+    title: test/0_custom/ReportAndRun.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/0_custom/bounded_flow/bounded_flow.test.cpp
     title: test/0_custom/bounded_flow/bounded_flow.test.cpp
@@ -667,7 +673,9 @@ data:
   - test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp
   - test/0_custom/max_bounded_flow/max_bounded_flow.test.cpp
   - test/0_custom/polygon-outline/polygon-outline.test.cpp
+  - test/0_custom/GeneralSlopeTrick.test.cpp
   - test/0_custom/outerTangentBetweenConvex.test.cpp
+  - test/0_custom/ReportAndRun.test.cpp
   - test/0_custom/convex-minkowski/convex-minkowski.test.cpp
   - test/0_custom/monge_k_link_shortest_path.test.cpp
   - test/0_custom/polygon-containment/polygon-containment.test.cpp

@@ -24,6 +24,9 @@ data:
     path: DataStructure/CatTree.hpp
     title: Cat Tree
   - icon: ':heavy_check_mark:'
+    path: DataStructure/Convex/GeneralSlopeTrick.hpp
+    title: General Slope Trick
+  - icon: ':heavy_check_mark:'
     path: DataStructure/DisjointSet.hpp
     title: Disjoint Set Union (DSU)
   - icon: ':heavy_check_mark:'
@@ -126,6 +129,9 @@ data:
     path: Tree/prufer.hpp
     title: Tree/prufer.hpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/GeneralSlopeTrick.test.cpp
+    title: test/0_custom/GeneralSlopeTrick.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/0_custom/OfflineBichromaticNearest.test.cpp
     title: test/0_custom/OfflineBichromaticNearest.test.cpp
@@ -448,6 +454,7 @@ data:
   - DataStructure/KDTree.hpp
   - DataStructure/CatTree.hpp
   - DataStructure/LeftistTree.hpp
+  - DataStructure/Convex/GeneralSlopeTrick.hpp
   - DataStructure/PointerSegmentTree.hpp
   - Algebra/Field/concept.hpp
   - Algebra/Monoid/sized_value.hpp
@@ -469,6 +476,7 @@ data:
   verifiedWith:
   - test/8_luogu/P3835.test.cpp
   - test/8_luogu/P5055.test.cpp
+  - test/0_custom/GeneralSlopeTrick.test.cpp
   - test/0_custom/OfflineBichromaticNearest.test.cpp
   - test/1_library_checker/other/longest_increasing_subsequence.test.cpp
   - test/1_library_checker/geometry/count_points_in_triangle.test.cpp

@@ -36,12 +36,12 @@ data:
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/range_add_range_min\"\n#line\
     \ 2 \"assumption.hpp\"\n\n#include <cassert>\n#include <bits/stdc++.h>\n#line\
     \ 3 \"test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp\"\
-    \n\n#line 2 \"DataStructure/SqrtDecomposition.hpp\"\n\n#line 8 \"DataStructure/SqrtDecomposition.hpp\"\
-    \n\nclass SqrtDecomposition {\n    std::vector<int> cut, id;\npublic:\n    explicit\
-    \ SqrtDecomposition(std::vector<int> cuts) : cut(std::move(cuts)) {\n        assert(!cut.empty()\
-    \ && cut.front() == 0 && cut.back() >= 0);\n        id.reserve(std::size_t(cut.back())\
-    \ + 1);\n        for (int b = 0; b < block_count(); ++b) {\n            assert(cut[b]\
-    \ < cut[b + 1]);\n            id.resize(cut[b + 1], b);\n        }\n        id.push_back(block_count());\
+    \n\n#line 2 \"DataStructure/SqrtDecomposition.hpp\"\n\nclass SqrtDecomposition\
+    \ {\n    std::vector<int> cut, id;\npublic:\n    explicit SqrtDecomposition(std::vector<int>\
+    \ cuts) : cut(std::move(cuts)) {\n        assert(!cut.empty() && cut.front() ==\
+    \ 0 && cut.back() >= 0);\n        id.reserve(std::size_t(cut.back()) + 1);\n \
+    \       for (int b = 0; b < block_count(); ++b) {\n            assert(cut[b] <\
+    \ cut[b + 1]);\n            id.resize(cut[b + 1], b);\n        }\n        id.push_back(block_count());\
     \ // id[n] is the one-past-the-end block.\n    }\n    static SqrtDecomposition\
     \ uniform(int n, int len) {\n        assert(n >= 0 && len > 0);\n        std::vector<int>\
     \ cuts{0};\n        while (cuts.back() < n)\n            cuts.push_back(cuts.back()\
@@ -164,7 +164,7 @@ data:
   isVerificationFile: true
   path: test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp
   requiredBy: []
-  timestamp: '2027-01-01 21:46:25+08:00'
+  timestamp: '2027-01-01 22:01:58+08:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp

@@ -42,6 +42,9 @@ data:
     path: Graph/Matching.hpp
     title: Graph/Matching.hpp
   - icon: ':heavy_check_mark:'
+    path: Graph/ReportAndRun.hpp
+    title: Report-and-Run
+  - icon: ':heavy_check_mark:'
     path: Graph/SCC.hpp
     title: Graph/SCC.hpp
   - icon: ':warning:'
@@ -108,6 +111,9 @@ data:
     path: Tree/prufer.hpp
     title: Tree/prufer.hpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/ReportAndRun.test.cpp
+    title: test/0_custom/ReportAndRun.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/0_custom/bounded_flow/bounded_flow.test.cpp
     title: test/0_custom/bounded_flow/bounded_flow.test.cpp
@@ -456,6 +462,7 @@ data:
   - Graph/bipolar_orientation.hpp
   - Graph/ECC.hpp
   - Graph/dominator_tree.hpp
+  - Graph/ReportAndRun.hpp
   - Graph/bfs01.hpp
   - Graph/Matching.hpp
   - Graph/eulerian_trail.hpp
@@ -470,6 +477,7 @@ data:
   - test/2_aoj/minimum_cost_flow_dijkstra.test.cpp
   - test/2_aoj/minimum_cost_flow.test.cpp
   - test/0_custom/max_bounded_flow/max_bounded_flow.test.cpp
+  - test/0_custom/ReportAndRun.test.cpp
   - test/0_custom/min_bounded_flow/min_bounded_flow.test.cpp
   - test/0_custom/bounded_flow/bounded_flow.test.cpp
   - test/1_library_checker/other/two_sat.test.cpp

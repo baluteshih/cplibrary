@@ -251,6 +251,9 @@ data:
       path: DataStructure/Convex/DynamicHull.hpp
       title: Dynamic Convex Hull
     - icon: ':heavy_check_mark:'
+      path: DataStructure/Convex/GeneralSlopeTrick.hpp
+      title: General Slope Trick
+    - icon: ':heavy_check_mark:'
       path: DataStructure/Convex/SlopeTrick.hpp
       title: Slope Trick
   - name: Enumerate
@@ -372,6 +375,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/Matching.hpp
       title: Graph/Matching.hpp
+    - icon: ':heavy_check_mark:'
+      path: Graph/ReportAndRun.hpp
+      title: Report-and-Run
     - icon: ':heavy_check_mark:'
       path: Graph/SCC.hpp
       title: Graph/SCC.hpp
@@ -663,6 +669,9 @@ data:
   - name: test/0_custom
     pages:
     - icon: ':heavy_check_mark:'
+      path: test/0_custom/GeneralSlopeTrick.test.cpp
+      title: test/0_custom/GeneralSlopeTrick.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/0_custom/LARSCH.test.cpp
       title: test/0_custom/LARSCH.test.cpp
     - icon: ':heavy_check_mark:'
@@ -674,6 +683,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/0_custom/OfflineBichromaticNearest.test.cpp
       title: test/0_custom/OfflineBichromaticNearest.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/0_custom/ReportAndRun.test.cpp
+      title: test/0_custom/ReportAndRun.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/0_custom/monge_k_link_shortest_path.test.cpp
       title: test/0_custom/monge_k_link_shortest_path.test.cpp
