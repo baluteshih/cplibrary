@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 
+from math_pipes import prepare_math
 from prepare_docs import prepare_docs
 
 
@@ -38,6 +39,7 @@ def main():
             subprocess.run(['oj-verify', 'docs', '-j', '2'], env=env, check=True)
     shutil.copytree(root / '.verify-helper/docs/static', source, dirs_exist_ok=True)
     # Keep the helper's generated config: it includes the merged docs/_config.yml.
+    prepare_math(source.rglob('*.md'))
     destination = args.output.resolve() / 'cplibrary'
     subprocess.run(['jekyll', 'build', '--source', str(source), '--destination', str(destination)], env=env, check=True)
     print('Built:', destination, flush=True)

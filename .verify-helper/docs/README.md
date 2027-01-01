@@ -6,7 +6,7 @@ The homepage uses `.verify-helper/docs/index.md`. UI copy is English; Chinese al
 
 ## Preview
 
-Requirements: Python with online-judge-verify-helper and setuptools<81; Ruby with Jekyll 4, kramdown-parser-gfm, and Rouge. The current Python environment is `/tmp/cplibrary-docs-venv`; Jekyll uses the existing local installation.
+Requirements: Python with online-judge-verify-helper, markdown-it-py and setuptools<81; Ruby with Jekyll 4, kramdown-parser-gfm, and Rouge. The current Python environment is `/tmp/cplibrary-docs-venv`; Jekyll uses the existing local installation.
 
 From the repository root:
 
@@ -33,6 +33,7 @@ The helper scans sources before applying documentation exclusions. Draft tmt pac
 - Fuse.js 7.1.0 is bundled with its license. Search uses names, paths, documented function signatures, summaries, and aliases. It does not parse every C++ API or send queries to a search service.
 - Aliases are maintained in `aliases.yml`, without editing JavaScript. See the example below.
 - Verification statuses come from the helper. Local and remote records may differ; preview does not rerun tests.
+- The local preview protects literal pipes in inline TeX such as `$|x|$` before Jekyll runs, including inside table cells.
 - MathJax retains the helper's CDN dependency. CSS, search, and fonts do not depend on a CDN.
 - Every page credits [online-judge-tools/verification-helper](https://github.com/online-judge-tools/verification-helper).
 
@@ -69,6 +70,7 @@ Run preview to rebuild locally, or commit the YAML changes and let CI regenerate
 ```sh
 python3 .verify-helper/prepare_docs.py
 oj-verify docs
+python3 .verify-helper/preview_docs.py --build-only
 ```
 
 Preparation requires PyYAML, which is already installed by the workflow. Invalid alias configuration fails the metadata step before documentation generation.
