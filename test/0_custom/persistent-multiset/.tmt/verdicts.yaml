@@ -1,0 +1,16 @@
+- filename: sol.cpp
+  verdict: accepted
+- filename: linear-history.cpp
+  verdict: wrong-answer
+- filename: unique-keys.cpp
+  verdict: wrong-answer
+- filename: erase-all.cpp
+  verdict: wrong-answer
+- filename: undo-missing.cpp
+  verdict: wrong-answer
+- filename: inclusive-neighbors.cpp
+  verdict: wrong-answer
+- filename: one-based.cpp
+  verdict: wrong-answer
+- filename: dfs-output.cpp
+  verdict: wrong-answer

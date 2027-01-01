@@ -1,0 +1,29 @@
+@global-validation validator
+
+@testset samples
+manual sample1.in
+manual sample2.in
+
+@testset boundaries
+manual single.in
+manual direction.in
+manual gaps.in
+gen equal 100 150
+gen negative 40 200
+gen extreme 102 300
+gen plateau 137 260
+
+@testset sequences
+gen ascending 99 400
+gen descending 150 500
+gen nested 250 500
+gen scan 300 1000
+gen wide 500 1200
+gen random 350 1500
+gen scan 4000 10000
+
+@testset stress
+gen plateau 50000 20000
+gen nested 50000 50000
+gen long 100000 100000
+gen wide 100000 100000

@@ -1,0 +1,29 @@
+@global-validation validator
+
+@testset samples
+manual sample1.in
+manual sample2.in
+
+@testset boundaries
+manual edits.in
+manual branch.in
+manual drain.in
+gen empty 25 0
+gen ends 100 0
+gen random 130 1
+gen nested 180 43
+
+@testset versions
+gen fork 256 80
+gen history 500 180
+gen random 888 0
+gen chain 1080 500
+gen large 1400 800
+gen nested 2000 1023
+gen history 6400 2500
+
+@testset stress
+gen large 20000 8500
+gen nested 24000 12345
+gen fork 50000 18000
+gen chain 50000 20000

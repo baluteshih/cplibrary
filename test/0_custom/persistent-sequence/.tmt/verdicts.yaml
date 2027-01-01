@@ -1,0 +1,16 @@
+- filename: sol.cpp
+  verdict: accepted
+- filename: alias-siblings.cpp
+  verdict: wrong-answer
+- filename: reverse-sum.cpp
+  verdict: wrong-answer
+- filename: wrong-compose.cpp
+  verdict: wrong-answer
+- filename: no-shift.cpp
+  verdict: wrong-answer
+- filename: global-index.cpp
+  verdict: wrong-answer
+- filename: stale-values.cpp
+  verdict: wrong-answer
+- filename: int-moment.cpp
+  verdict: wrong-answer

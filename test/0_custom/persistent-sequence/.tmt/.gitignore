@@ -1,0 +1,10 @@
+generator/build/
+validator/build/
+checker/build/
+interactor/build/
+manager/build/
+solutions/build/
+logs/
+sandbox/
+testcases/*
+!testcases/hash.json

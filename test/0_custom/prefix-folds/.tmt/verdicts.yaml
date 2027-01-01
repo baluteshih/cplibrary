@@ -1,0 +1,16 @@
+- filename: sol.cpp
+  verdict: accepted
+- filename: strict-cut.cpp
+  verdict: wrong-answer
+- filename: filter.cpp
+  verdict: wrong-answer
+- filename: move-only.cpp
+  verdict: wrong-answer
+- filename: reverse-only.cpp
+  verdict: wrong-answer
+- filename: stale-direction.cpp
+  verdict: wrong-answer
+- filename: non-strict.cpp
+  verdict: wrong-answer
+- filename: no-join-check.cpp
+  verdict: wrong-answer

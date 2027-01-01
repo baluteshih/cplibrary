@@ -1,0 +1,20 @@
+title: 多版本序列的加權和
+short_name: persistent-sequence
+input_extension: .in
+output_extension: .ans
+judge_convention: icpc
+problem_type: batch
+validator:
+  type: default
+solution:
+  type: default
+  time_limit: 3 s
+  memory_limit: 1024 MiB
+  output_limit: 8 MiB
+answer_generation:
+  type: solution
+  filename: sol.cpp
+checker:
+  type: custom
+  filename: checker.cpp
+tmt_version: 0.1.0
