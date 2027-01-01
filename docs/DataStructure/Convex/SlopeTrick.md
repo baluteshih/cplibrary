@@ -7,9 +7,11 @@ A data structure that maintains a continuous, convex, piecewise linear function 
 
 The function is represented as:
 
-$$f(x) = f_{\text{min}} + \sum_{l \in L} (l - x)_+ + \sum_{r \in R} (x - r)_+$$
+$$f(x) = c + sx + \sum_{l \in L} (l - x)_+ + \sum_{r \in R} (x - r)_+$$
 
-where $L$ and $R$ are multisets of slope change points, implemented as a max-heap and a min-heap respectively.
+The max-heap $L$ and min-heap $R$ contain finite breakpoints, with every left breakpoint at most every right breakpoint. The tail slopes are $s-|L|$ and $s+|R|$. The residual slope $s$ is the slope in this interval closest to zero. Thus a positive $s$ implies an empty $L$, and a negative $s$ implies an empty $R$. When $s=0$, $c$ is the minimum.
+
+A nonzero $s$ gives a finite function with infimum $-\infty$. Subsequent changes of slope can restore a finite minimum. A separate flag represents the identically $-\infty$ function produced by a one-sided infimum. All updates preserve this latter state.
 
 ## Template Parameters
 
@@ -22,6 +24,8 @@ class SlopeTrick;
 * `INF`: A value representing infinity. Defaults to `std::numeric_limits<T>::max() / 2`.
 
 ---
+
+Finite arithmetic (including lazy offsets and products) must fit its arithmetic types, the residual slope must fit `long long`, and heap counts must fit the public `int` size API. Use finite values strictly between the sentinels when distinguishing infinity with `is_inf`.
 
 ## Constructor
 
@@ -57,7 +61,7 @@ int size();
 
 * $O(1)$ time
 
-Returns the number of slope changes on the left (slopes $< 0$), on the right (slopes $> 0$), or in total.
+Returns the number of finite breakpoints in the left heap, the right heap, or both, counting multiplicities.
 
 ---
 
@@ -69,7 +73,7 @@ T top();
 
 * $O(1)$ time
 
-Returns the minimum value of $f(x)$.
+Returns the finite minimum, or `-INF` when the infimum is $-\infty$.
 
 ---
 
@@ -81,7 +85,7 @@ std::pair<T, T> top_interval();
 
 * $O(1)$ time
 
-Returns the interval $[L, R]$ where $f(x)$ achieves its minimum value. If the interval is unbounded on one side, returns `-INF` or `INF` accordingly.
+Returns the interval $[L, R]$ where $f(x)$ achieves its minimum value. If the interval is unbounded on one side, returns `-INF` or `INF` accordingly. Returns the empty interval `{INF, -INF}` when no finite minimum is attained.
 
 ---
 
@@ -177,7 +181,7 @@ SlopeTrick& prefix_min();
 
 * $O(N_R)$ time, where $N_R$ is the size of the right heap.
 
-Replaces $f(x)$ with $g(x) = \min_{y \le x} f(y)$. This effectively clears the right priority queue (slope changes for $x > R$).
+Replaces $f(x)$ with $g(x) = \min_{y \le x} f(y)$. Positive residual slope gives the identically $-\infty$ function. Otherwise this clears the right heap.
 
 ---
 
@@ -189,7 +193,7 @@ SlopeTrick& suffix_min();
 
 * $O(N_L)$ time, where $N_L$ is the size of the left heap.
 
-Replaces $f(x)$ with $g(x) = \min_{y \ge x} f(y)$. This effectively clears the left priority queue (slope changes for $x < L$).
+Replaces $f(x)$ with $g(x) = \min_{y \ge x} f(y)$. Negative residual slope gives the identically $-\infty$ function. Otherwise this clears the left heap.
 
 ---
 
@@ -201,4 +205,4 @@ T eval(T x);
 
 * $O(N \log N)$ time
 
-Computes the value $f(x)$ at a given point $x$. Note that this operation is slow because it copies the internal priority queues and drains them.
+Returns `-INF` for the identically $-\infty$ function. Otherwise computes the finite value $f(x)$ at $x$, including the residual term $sx$. Note that this operation is slow because it copies the internal priority queues and drains them.

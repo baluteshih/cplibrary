@@ -5,9 +5,9 @@ documentation_of: ../../../DataStructure/Convex/ConjugateSlopeTrick.hpp
 
 Conjugate Slope Trick maintains a convex function $f(x)$ using its convex conjugate (Fenchel conjugate) $f^*(p) = \sup_x (px - f(x))$. 
 
-The conjugate function $f^*(p)$ is internally maintained using a standard `SlopeTrick`. 
+The internal `SlopeTrick` represents $h=f^*$. Its tail slopes give the closed domain $[s-|L|,s+|R|]$ of $f$. Moving this interval away from zero makes `f0()` infinite while values elsewhere remain available. If $h$ is identically $-\infty$, the domain is empty and all future primal values and minima are `INF`.
 
-This enables efficient operations like min-convolution (which corresponds to addition in the conjugate domain) and additions of certain functions like $c(x-a)_+$ or $c\lvert x-a\rvert$ in $O(\lvert a \rvert \log n)$ time.
+This enables efficient operations like min-convolution (which corresponds to addition in the conjugate domain) and additions of certain functions like $\max(0,c(x-a))$ or $\lvert c(x-a)\rvert$ in $O(\lvert a \rvert \log n)$ time.
 
 ## Template Parameters
 
@@ -20,6 +20,8 @@ class ConjugateSlopeTrick;
 * `INF`: A value representing infinity. Defaults to `std::numeric_limits<T>::max() / 2`.
 
 ---
+
+Primal translations, hinge centers and window endpoints are integral coordinates in the signed 64-bit range. The stored residual slope, including during translations to a hinge center, must fit in `long long`. Costs and hinge weights can be fractional with floating-point `T`. Finite intermediate values must be representable as described in `SlopeTrick`.
 
 ## Constructor
 
@@ -55,7 +57,7 @@ T f0();
 
 * $O(1)$ time
 
-Returns $-f^*(0)$, which is the value of the primal function at $x = 0$ if the conjugate function's minimum value corresponds to $p = 0$.
+Returns $f(0)=-\inf_p h(p)$, or `INF` when zero lies outside the domain.
 
 ---
 
@@ -79,7 +81,7 @@ ConjugateSlopeTrick& add_x_minus_a(T c, T a = 0);
 
 * $O(\lvert a\rvert\log N)$ time
 
-Adds the function $c(x - a)_+ = \max(0, c(x - a))$ to the function.
+Adds the function $\max(0, c(x - a))$ to the function.
 
 ---
 
@@ -91,7 +93,7 @@ ConjugateSlopeTrick& add_abs(T c, T a = 0);
 
 * $O(\lvert a\rvert\log N)$ time
 
-Adds $c\lvert x - a\rvert$ to the function. Equivalent to `add_x_minus_a(c, a).add_x_minus_a(-c, a)`.
+Adds $\lvert c\rvert\lvert x - a\rvert$ to the function. Equivalent to `add_x_minus_a(c, a).add_x_minus_a(-c, a)`.
 
 ---
 
@@ -115,7 +117,7 @@ ConjugateSlopeTrick& shift(int a);
 
 * $O(\lvert a\rvert \log N)$ time, where $N$ is the number of slope changes in the conjugate function.
 
-Translates the function horizontally: $f(x) \leftarrow f(x - a)$ (shifted by right).
+Translates the function by $-a$, giving $f_{\rm new}(x)=f_{\rm old}(x+a)$. For example, `shift(-1)` moves the initial singleton from 0 to 1.
 
 ---
 
@@ -137,9 +139,9 @@ Replaces $f(x)$ with $g(x) = \min_{x - b \le y \le x - a} f(y)$. Requires $a \le
 ConjugateSlopeTrick& convolve(const std::vector<T>& g, int base = 0);
 ```
 
-* $O(\lvert g\rvert \log N)$ time, where $N$ is the number of slope changes in the conjugate function.
+* $O((\lvert g\rvert + |\mathrm{base}|)\log(N+2))$ time, where $N$ is the number of slope changes in the conjugate function.
 
-Computes the min-convolution $f(x) \leftarrow \min_{i} (f(x + i + \text{base}) + g[i])$. The sequence $g$ must be convex (i.e., $g[i+1] - g[i] \ge g[i] - g[i-1]$).
+Computes the min-convolution $f(x) \leftarrow \min_{i} (f(x + i + \text{base}) + g[i])$. This specifies the values on the integer grid, extended linearly between grid points. The sequence $g$ must be nonempty and convex (i.e., $g[i+1] - g[i] \ge g[i] - g[i-1]$).
 
 ---
 
@@ -151,7 +153,7 @@ ConjugateSlopeTrick& clear_left();
 
 * $O(N_L)$ time, where $N_L$ is the number of slope changes on the left.
 
-Clears the slope changes on the left, corresponding to replacing $f(x)$ with $\min_{y \ge x} f(y)$ in the primal domain.
+Restricts the primal domain to $x\ge 0$, preserving values there. An empty intersection gives the absorbing empty domain.
 
 ---
 
@@ -163,7 +165,7 @@ ConjugateSlopeTrick& clear_right();
 
 * $O(N_R)$ time, where $N_R$ is the number of slope changes on the right.
 
-Clears the slope changes on the right, corresponding to replacing $f(x)$ with $\min_{y \le x} f(y)$ in the primal domain.
+Restricts the primal domain to $x\le 0$, preserving values there. An empty intersection gives the absorbing empty domain.
 
 ---
 
@@ -187,4 +189,4 @@ T eval(T x);
 
 * $O(\lvert x\rvert \log N)$ time
 
-Computes the value $f(x)$ at a given point $x$.
+Returns `INF` outside the domain. Inside it, returns $f(x)$. For floating-point queries the function is linear between adjacent integer coordinates.
