@@ -1,11 +1,5 @@
 #pragma once
 
-#include <algorithm>
-#include <cassert>
-#include <cmath>
-#include <utility>
-#include <vector>
-
 class SqrtDecomposition {
     std::vector<int> cut, id;
 public:

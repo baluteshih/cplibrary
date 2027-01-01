@@ -79,9 +79,6 @@ The traversal takes $O(k+1)$ time excluding callback costs and $O(1)$ extra spac
 For each position `i` in block `b`, the current value is `a[i] + lazy[b]`. Each `sorted[b]` stores the raw values of `a` in sorted order. Adding to a whole block changes only its lazy tag. A partial update changes the raw values and rebuilds the sorted copy, leaving the tag in place.
 
 ```cpp
-#include <algorithm>
-#include <iostream>
-#include <vector>
 #include "DataStructure/SqrtDecomposition.hpp"
 
 int main() {
