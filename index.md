@@ -37,13 +37,13 @@ data:
     - icon: ':heavy_check_mark:'
       path: Algebra/NullFunc.hpp
       title: Algebra/NullFunc.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Algebra/ValidOperation.hpp
       title: Algebra/ValidOperation.hpp
     - icon: ':heavy_check_mark:'
       path: Algebra/infinity.hpp
       title: Algebra/infinity.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Algebra/size_value.hpp
       title: Algebra/size_value.hpp
   - name: Algebra/Monoid
@@ -167,7 +167,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: DataStructure/CatTree.hpp
       title: Cat Tree
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/DefaultAllocator.hpp
       title: Default Allocator
     - icon: ':heavy_check_mark:'
@@ -233,7 +233,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: DataStructure/SwagQueue.hpp
       title: SWAG Queue
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/Treap.hpp
       title: Treap
     - icon: ':warning:'
@@ -604,6 +604,9 @@ data:
       path: String/RollingHash.hpp
       title: String/RollingHash.hpp
     - icon: ':heavy_check_mark:'
+      path: String/Trie.hpp
+      title: Trie
+    - icon: ':heavy_check_mark:'
       path: String/XorTrie.hpp
       title: XOR Trie
     - icon: ':warning:'
@@ -696,6 +699,9 @@ data:
       path: test/0_custom/ReportAndRun.test.cpp
       title: test/0_custom/ReportAndRun.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/0_custom/Trie.test.cpp
+      title: test/0_custom/Trie.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/0_custom/XorTrie.test.cpp
       title: test/0_custom/XorTrie.test.cpp
     - icon: ':heavy_check_mark:'
@@ -759,6 +765,16 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/0_custom/min_bounded_flow/min_bounded_flow.test.cpp
       title: test/0_custom/min_bounded_flow/min_bounded_flow.test.cpp
+  - name: test/0_custom/persistent-multiset
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: test/0_custom/persistent-multiset/persistent-multiset.test.cpp
+      title: test/0_custom/persistent-multiset/persistent-multiset.test.cpp
+  - name: test/0_custom/persistent-sequence
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: test/0_custom/persistent-sequence/persistent-sequence.test.cpp
+      title: test/0_custom/persistent-sequence/persistent-sequence.test.cpp
   - name: test/0_custom/polygon-containment
     pages:
     - icon: ':heavy_check_mark:'
@@ -774,6 +790,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/0_custom/polygon-outline/polygon-outline.test.cpp
       title: test/0_custom/polygon-outline/polygon-outline.test.cpp
+  - name: test/0_custom/prefix-folds
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: test/0_custom/prefix-folds/prefix-folds.test.cpp
+      title: test/0_custom/prefix-folds/prefix-folds.test.cpp
   - name: test/1_library_checker/biginteger
     pages:
     - icon: ':heavy_check_mark:'
@@ -1349,19 +1370,6 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/7_loj/2302.test.cpp
       title: test/7_loj/2302.test.cpp
-  - name: test/8_luogu
-    pages:
-    - icon: ':x:'
-      path: test/8_luogu/P3835.test.cpp
-      title: test/8_luogu/P3835.test.cpp
-    - icon: ':x:'
-      path: test/8_luogu/P5055.test.cpp
-      title: test/8_luogu/P5055.test.cpp
-  - name: test/9_qoj
-    pages:
-    - icon: ':x:'
-      path: test/9_qoj/17153.test.cpp
-      title: test/9_qoj/17153.test.cpp
 layout: toppage
 ---
 A personal library for competitive programming.

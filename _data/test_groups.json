@@ -10,8 +10,11 @@
   "test/0_custom/half-plane-intersection": "test/0_custom",
   "test/0_custom/max_bounded_flow": "test/0_custom",
   "test/0_custom/min_bounded_flow": "test/0_custom",
+  "test/0_custom/persistent-multiset": "test/0_custom",
+  "test/0_custom/persistent-sequence": "test/0_custom",
   "test/0_custom/polygon-containment": "test/0_custom",
   "test/0_custom/polygon-cover": "test/0_custom",
   "test/0_custom/polygon-outline": "test/0_custom",
+  "test/0_custom/prefix-folds": "test/0_custom",
   "test/4_codeforces/106033E": "test/4_codeforces"
 }

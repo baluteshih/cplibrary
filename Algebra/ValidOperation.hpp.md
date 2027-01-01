@@ -59,7 +59,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: DataStructure/Splay.hpp
     title: Splay
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/Treap.hpp
     title: Treap
   - icon: ':heavy_check_mark:'
@@ -135,6 +135,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/OfflineBichromaticNearest.test.cpp
     title: test/0_custom/OfflineBichromaticNearest.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/persistent-multiset/persistent-multiset.test.cpp
+    title: test/0_custom/persistent-multiset/persistent-multiset.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/persistent-sequence/persistent-sequence.test.cpp
+    title: test/0_custom/persistent-sequence/persistent-sequence.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/prefix-folds/prefix-folds.test.cpp
+    title: test/0_custom/prefix-folds/prefix-folds.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/data_structure/dynamic_point_set_rectangle_affine_rectangle_sum.test.cpp
     title: test/1_library_checker/data_structure/dynamic_point_set_rectangle_affine_rectangle_sum.test.cpp
@@ -345,18 +354,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/tree/vertex_set_path_composite.test.cpp
     title: test/1_library_checker/tree/vertex_set_path_composite.test.cpp
-  - icon: ':x:'
-    path: test/8_luogu/P3835.test.cpp
-    title: test/8_luogu/P3835.test.cpp
-  - icon: ':x:'
-    path: test/8_luogu/P5055.test.cpp
-    title: test/8_luogu/P5055.test.cpp
-  - icon: ':x:'
-    path: test/9_qoj/17153.test.cpp
-    title: test/9_qoj/17153.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: '#line 2 "Algebra/ValidOperation.hpp"
@@ -472,12 +472,13 @@ data:
   - Enumerate/distinct_subsequences.hpp
   - Enumerate/trees.hpp
   timestamp: '2026-11-02 10:56:38+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/8_luogu/P3835.test.cpp
-  - test/8_luogu/P5055.test.cpp
+  - test/0_custom/persistent-sequence/persistent-sequence.test.cpp
   - test/0_custom/GeneralSlopeTrick.test.cpp
   - test/0_custom/OfflineBichromaticNearest.test.cpp
+  - test/0_custom/prefix-folds/prefix-folds.test.cpp
+  - test/0_custom/persistent-multiset/persistent-multiset.test.cpp
   - test/1_library_checker/other/longest_increasing_subsequence.test.cpp
   - test/1_library_checker/geometry/count_points_in_triangle.test.cpp
   - test/1_library_checker/geometry/euclidean_mst.test.cpp
@@ -548,7 +549,6 @@ data:
   - test/1_library_checker/data_structure/range_reverse_range_sum_splay.test.cpp
   - test/1_library_checker/data_structure/range_add_range_min.test.cpp
   - test/1_library_checker/data_structure/range_affine_range_sum_pointer.test.cpp
-  - test/9_qoj/17153.test.cpp
 documentation_of: Algebra/ValidOperation.hpp
 layout: document
 redirect_from:

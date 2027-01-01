@@ -7,7 +7,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Algebra/Monoid/max_v.hpp
     title: Algebra/Monoid/max_v.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Algebra/ValidOperation.hpp
     title: Algebra/ValidOperation.hpp
   - icon: ':heavy_check_mark:'

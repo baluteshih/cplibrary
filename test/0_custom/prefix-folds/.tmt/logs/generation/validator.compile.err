@@ -1,0 +1,129 @@
+---- build/validator.compile.log ----
+In file included from validator.cpp:1:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In member function ‘bool pattern::matches(const std::string&) const’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1313:42: warning: declaration of ‘s’ shadows a member of ‘pattern’ [-Wshadow]
+ 1313 | bool pattern::matches(const std::string &s) const {
+      |                       ~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:749:17: note: shadowed declaration is here
+  749 |     std::string s;
+      |                 ^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In member function ‘bool pattern::matches(const std::string&, size_t) const’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1367:42: warning: declaration of ‘s’ shadows a member of ‘pattern’ [-Wshadow]
+ 1367 | bool pattern::matches(const std::string &s, size_t pos) const {
+      |                       ~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:749:17: note: shadowed declaration is here
+  749 |     std::string s;
+      |                 ^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In constructor ‘pattern::pattern(std::string)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1547:30: warning: declaration of ‘s’ shadows a member of ‘pattern’ [-Wshadow]
+ 1547 | pattern::pattern(std::string s) : s(s), from(0), to(0) {
+      |                  ~~~~~~~~~~~~^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:749:17: note: shadowed declaration is here
+  749 |     std::string s;
+      |                 ^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In member function ‘int FileInputStreamReader::getc(FILE*)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1793:20: warning: declaration of ‘file’ shadows a member of ‘FileInputStreamReader’ [-Wshadow]
+ 1793 |     int getc(FILE *file) {
+      |              ~~~~~~^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1779:16: note: shadowed declaration is here
+ 1779 |     std::FILE *file;
+      |                ^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In constructor ‘FileInputStreamReader::FileInputStreamReader(FILE*, const std::string&)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1825:63: warning: declaration of ‘name’ shadows a member of ‘FileInputStreamReader’ [-Wshadow]
+ 1825 |     FileInputStreamReader(std::FILE *file, const std::string &name) : file(file), name(name), line(1) {
+      |                                            ~~~~~~~~~~~~~~~~~~~^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1780:17: note: shadowed declaration is here
+ 1780 |     std::string name;
+      |                 ^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1825:38: warning: declaration of ‘file’ shadows a member of ‘FileInputStreamReader’ [-Wshadow]
+ 1825 |     FileInputStreamReader(std::FILE *file, const std::string &name) : file(file), name(name), line(1) {
+      |                           ~~~~~~~~~~~^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1779:16: note: shadowed declaration is here
+ 1779 |     std::FILE *file;
+      |                ^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In constructor ‘BufferedFileInputStreamReader::BufferedFileInputStreamReader(FILE*, const std::string&)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1939:71: warning: declaration of ‘name’ shadows a member of ‘BufferedFileInputStreamReader’ [-Wshadow]
+ 1939 |     BufferedFileInputStreamReader(std::FILE *file, const std::string &name) : file(file), name(name), line(1) {
+      |                                                    ~~~~~~~~~~~~~~~~~~~^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1898:17: note: shadowed declaration is here
+ 1898 |     std::string name;
+      |                 ^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1939:46: warning: declaration of ‘file’ shadows a member of ‘BufferedFileInputStreamReader’ [-Wshadow]
+ 1939 |     BufferedFileInputStreamReader(std::FILE *file, const std::string &name) : file(file), name(name), line(1) {
+      |                                   ~~~~~~~~~~~^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:1897:16: note: shadowed declaration is here
+ 1897 |     std::FILE *file;
+      |                ^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In constructor ‘ValidatorBoundsHit::ValidatorBoundsHit(bool, bool)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2412:50: warning: declaration of ‘maxHit’ shadows a member of ‘ValidatorBoundsHit’ [-Wshadow]
+ 2412 |     ValidatorBoundsHit(bool minHit = false, bool maxHit = false) : minHit(minHit), maxHit(maxHit) {
+      |                                             ~~~~~^~~~~~~~~~~~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2410:10: note: shadowed declaration is here
+ 2410 |     bool maxHit;
+      |          ^~~~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2412:29: warning: declaration of ‘minHit’ shadows a member of ‘ValidatorBoundsHit’ [-Wshadow]
+ 2412 |     ValidatorBoundsHit(bool minHit = false, bool maxHit = false) : minHit(minHit), maxHit(maxHit) {
+      |                        ~~~~~^~~~~~~~~~~~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2409:10: note: shadowed declaration is here
+ 2409 |     bool minHit;
+      |          ^~~~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In member function ‘void InStream::init(std::string, TMode)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:3301:49: warning: declaration of ‘mode’ shadows a member of ‘InStream’ [-Wshadow]
+ 3301 | void InStream::init(std::string fileName, TMode mode) {
+      |                                           ~~~~~~^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2034:11: note: shadowed declaration is here
+ 2034 |     TMode mode;
+      |           ^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In member function ‘void InStream::init(FILE*, TMode)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:3325:41: warning: declaration of ‘mode’ shadows a member of ‘InStream’ [-Wshadow]
+ 3325 | void InStream::init(std::FILE *f, TMode mode) {
+      |                                   ~~~~~~^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2034:11: note: shadowed declaration is here
+ 2034 |     TMode mode;
+      |           ^~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In function ‘void setAppesModeEncoding(std::string)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:4665:39: warning: declaration of ‘appesModeEncoding’ shadows a global declaration [-Wshadow]
+ 4665 | void setAppesModeEncoding(std::string appesModeEncoding) {
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2398:13: note: shadowed declaration is here
+ 2398 | std::string appesModeEncoding = "windows-1251";
+      |             ^~~~~~~~~~~~~~~~~
+In function ‘std::string vtos(const T&) [with T = long unsigned int]’,
+    inlined from ‘std::string toString(const T&) [with T = long unsigned int]’ at /home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:663:18,
+    inlined from ‘std::string __testlib_indexToArgv(int)’ at /home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:5628:23:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:597:41: warning: ‘<anonymous>’ may be used uninitialized [-Wmaybe-uninitialized]
+  597 |     return vtos(t, std::is_integral<T>());
+      |                                         ^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In function ‘std::string __testlib_indexToArgv(int)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:5628:23: note: ‘<anonymous>’ was declared here
+ 5628 |             + toString(__testlib_argv.size()) + ")");
+      |               ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+In function ‘std::string vtos(const T&) [with T = int]’,
+    inlined from ‘std::string toString(const T&) [with T = int]’ at /home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:663:18,
+    inlined from ‘void Validator::writeTestMarkup()’ at /home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2697:43:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:597:41: warning: ‘<anonymous>’ may be used uninitialized [-Wmaybe-uninitialized]
+  597 |     return vtos(t, std::is_integral<T>());
+      |                                         ^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In member function ‘void Validator::writeTestMarkup()’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:2697:43: note: ‘<anonymous>’ was declared here
+ 2697 |                         markup += toString(c - 256);
+      |                                   ~~~~~~~~^~~~~~~~~
+In function ‘std::string vtos(const T&) [with T = int]’,
+    inlined from ‘char InStream::readChar(char)’ at /home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:3375:61:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:597:41: warning: ‘<anonymous>’ may be used uninitialized [-Wmaybe-uninitialized]
+  597 |     return vtos(t, std::is_integral<T>());
+      |                                         ^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In member function ‘char InStream::readChar(char)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:3375:61: note: ‘<anonymous>’ was declared here
+ 3375 |             quit(_pe, ("Unexpected character " + ("#" + vtos(int(found))) + ", but '" + std::string(1, c) +
+      |                                                         ~~~~^~~~~~~~~~~~
+In function ‘std::string vtos(const T&) [with T = long long int]’,
+    inlined from ‘std::string toString(const T&) [with T = long long int]’ at /home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:663:18,
+    inlined from ‘void registerValidation(int, char**)’ at /home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:4804:35:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:597:41: warning: ‘testCase’ may be used uninitialized [-Wmaybe-uninitialized]
+  597 |     return vtos(t, std::is_integral<T>());
+      |                                         ^
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h: In function ‘void registerValidation(int, char**)’:
+/home/runner/work/cplibrary/cplibrary/test/0_custom/prefix-folds/.tmt/include/testlib.h:4801:27: note: ‘testCase’ was declared here
+ 4801 |                 long long testCase = stringToLongLong(inf, argv[++i]);
+      |                           ^~~~~~~~

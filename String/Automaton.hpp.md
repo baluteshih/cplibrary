@@ -3,12 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: String/Trie.hpp
+    title: Trie
+  - icon: ':heavy_check_mark:'
     path: String/XorTrie.hpp
     title: XOR Trie
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/Automaton.test.cpp
     title: test/0_custom/Automaton.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/Trie.test.cpp
+    title: test/0_custom/Trie.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/0_custom/XorTrie.test.cpp
     title: test/0_custom/XorTrie.test.cpp
@@ -146,12 +152,14 @@ data:
   isVerificationFile: false
   path: String/Automaton.hpp
   requiredBy:
+  - String/Trie.hpp
   - String/XorTrie.hpp
   timestamp: '2027-01-02 02:13:07+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/0_custom/Automaton.test.cpp
   - test/0_custom/XorTrie.test.cpp
+  - test/0_custom/Trie.test.cpp
   - test/1_library_checker/data_structure/set_xor_min.test.cpp
 documentation_of: String/Automaton.hpp
 layout: document

@@ -28,6 +28,9 @@ data:
     path: test/0_custom/ReportAndRun.test.cpp
     title: test/0_custom/ReportAndRun.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/0_custom/Trie.test.cpp
+    title: test/0_custom/Trie.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/0_custom/XorTrie.test.cpp
     title: test/0_custom/XorTrie.test.cpp
   - icon: ':heavy_check_mark:'
@@ -70,6 +73,12 @@ data:
     path: test/0_custom/outerTangentBetweenConvex.test.cpp
     title: test/0_custom/outerTangentBetweenConvex.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/0_custom/persistent-multiset/persistent-multiset.test.cpp
+    title: test/0_custom/persistent-multiset/persistent-multiset.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/persistent-sequence/persistent-sequence.test.cpp
+    title: test/0_custom/persistent-sequence/persistent-sequence.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/0_custom/polygon-containment/polygon-containment.test.cpp
     title: test/0_custom/polygon-containment/polygon-containment.test.cpp
   - icon: ':heavy_check_mark:'
@@ -78,6 +87,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/polygon-outline/polygon-outline.test.cpp
     title: test/0_custom/polygon-outline/polygon-outline.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/prefix-folds/prefix-folds.test.cpp
+    title: test/0_custom/prefix-folds/prefix-folds.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
     title: test/1_library_checker/biginteger/addition_of_big_integers.test.cpp
@@ -615,15 +627,6 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/7_loj/2302.test.cpp
     title: test/7_loj/2302.test.cpp
-  - icon: ':x:'
-    path: test/8_luogu/P3835.test.cpp
-    title: test/8_luogu/P3835.test.cpp
-  - icon: ':x:'
-    path: test/8_luogu/P5055.test.cpp
-    title: test/8_luogu/P5055.test.cpp
-  - icon: ':x:'
-    path: test/9_qoj/17153.test.cpp
-    title: test/9_qoj/17153.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
   _verificationStatusIcon: ':question:'
@@ -653,8 +656,6 @@ data:
   timestamp: '2026-06-19 13:11:38+08:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/8_luogu/P3835.test.cpp
-  - test/8_luogu/P5055.test.cpp
   - test/2_aoj/type_of_circle.test.cpp
   - test/2_aoj/minimum_cost_flow_dijkstra.test.cpp
   - test/2_aoj/cross_points_of_circles.test.cpp
@@ -681,11 +682,13 @@ data:
   - test/0_custom/half-plane-intersection/half-plane-intersection.test.cpp
   - test/0_custom/Automaton.test.cpp
   - test/0_custom/convex-hull-3d/convex-hull-3d.test.cpp
+  - test/0_custom/persistent-sequence/persistent-sequence.test.cpp
   - test/0_custom/max_bounded_flow/max_bounded_flow.test.cpp
   - test/0_custom/polygon-outline/polygon-outline.test.cpp
   - test/0_custom/GeneralSlopeTrick.test.cpp
   - test/0_custom/outerTangentBetweenConvex.test.cpp
   - test/0_custom/XorTrie.test.cpp
+  - test/0_custom/Trie.test.cpp
   - test/0_custom/ReportAndRun.test.cpp
   - test/0_custom/convex-minkowski/convex-minkowski.test.cpp
   - test/0_custom/monge_k_link_shortest_path.test.cpp
@@ -693,10 +696,12 @@ data:
   - test/0_custom/LARSCH.test.cpp
   - test/0_custom/convex-queries/convex-queries.test.cpp
   - test/0_custom/OfflineBichromaticNearest.test.cpp
+  - test/0_custom/prefix-folds/prefix-folds.test.cpp
   - test/0_custom/MonotoneConvex1D1D.test.cpp
   - test/0_custom/convex-hulls/convex-hulls.test.cpp
   - test/0_custom/min_bounded_flow/min_bounded_flow.test.cpp
   - test/0_custom/MonotoneConcave1D1D.test.cpp
+  - test/0_custom/persistent-multiset/persistent-multiset.test.cpp
   - test/0_custom/polygon-cover/polygon-cover.test.cpp
   - test/0_custom/convex-hull-3d-distance/convex-hull-3d-distance.test.cpp
   - test/0_custom/circle-coverage/circle-coverage.test.cpp
@@ -855,7 +860,6 @@ data:
   - test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp
   - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
   - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k.test.cpp
-  - test/9_qoj/17153.test.cpp
   - test/4_codeforces/106033E/106033E.test.cpp
   - test/3_yukicoder/1077.test.cpp
   - test/3_yukicoder/2114.test.cpp

@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Algebra/ValidOperation.hpp
     title: Algebra/ValidOperation.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Algebra/size_value.hpp
     title: Algebra/size_value.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/DefaultAllocator.hpp
     title: Default Allocator
   _extendedRequiredBy:
@@ -18,6 +18,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/0_custom/GeneralSlopeTrick.test.cpp
     title: test/0_custom/GeneralSlopeTrick.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/persistent-multiset/persistent-multiset.test.cpp
+    title: test/0_custom/persistent-multiset/persistent-multiset.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/persistent-sequence/persistent-sequence.test.cpp
+    title: test/0_custom/persistent-sequence/persistent-sequence.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/0_custom/prefix-folds/prefix-folds.test.cpp
+    title: test/0_custom/prefix-folds/prefix-folds.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum.test.cpp
     title: test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum.test.cpp
@@ -36,18 +45,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_library_checker/data_structure/range_reverse_range_sum.test.cpp
     title: test/1_library_checker/data_structure/range_reverse_range_sum.test.cpp
-  - icon: ':x:'
-    path: test/8_luogu/P3835.test.cpp
-    title: test/8_luogu/P3835.test.cpp
-  - icon: ':x:'
-    path: test/8_luogu/P5055.test.cpp
-    title: test/8_luogu/P5055.test.cpp
-  - icon: ':x:'
-    path: test/9_qoj/17153.test.cpp
-    title: test/9_qoj/17153.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"DataStructure/Treap.hpp\"\n\n#line 2 \"DataStructure/DefaultAllocator.hpp\"\
@@ -627,18 +627,18 @@ data:
   requiredBy:
   - DataStructure/Convex/GeneralSlopeTrick.hpp
   timestamp: '2027-01-01 23:22:16+08:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/8_luogu/P3835.test.cpp
-  - test/8_luogu/P5055.test.cpp
+  - test/0_custom/persistent-sequence/persistent-sequence.test.cpp
   - test/0_custom/GeneralSlopeTrick.test.cpp
+  - test/0_custom/prefix-folds/prefix-folds.test.cpp
+  - test/0_custom/persistent-multiset/persistent-multiset.test.cpp
   - test/1_library_checker/data_structure/ordered_set_treap.test.cpp
   - test/1_library_checker/data_structure/persistent_queue_stackpool.test.cpp
   - test/1_library_checker/data_structure/persistent_queue_pool.test.cpp
   - test/1_library_checker/data_structure/dynamic_sequence_range_affine_range_sum.test.cpp
   - test/1_library_checker/data_structure/range_reverse_range_sum.test.cpp
   - test/1_library_checker/data_structure/persistent_queue.test.cpp
-  - test/9_qoj/17153.test.cpp
 documentation_of: DataStructure/Treap.hpp
 layout: document
 title: Treap

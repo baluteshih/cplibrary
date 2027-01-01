@@ -10,7 +10,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Algebra/Tag/linear_transform_tag.hpp
     title: Algebra/Tag/linear_transform_tag.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Algebra/ValidOperation.hpp
     title: Algebra/ValidOperation.hpp
   - icon: ':heavy_check_mark:'
