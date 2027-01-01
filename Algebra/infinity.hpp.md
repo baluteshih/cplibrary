@@ -19,6 +19,9 @@ data:
     title: Sequence/longest_increasing_subsequence.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp
+    title: test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
     title: test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
   - icon: ':heavy_check_mark:'
@@ -74,19 +77,20 @@ data:
   isVerificationFile: false
   path: Algebra/infinity.hpp
   requiredBy:
-  - Enumerate/distinct_subsequences.hpp
   - Algebra/Monoid/max_v.hpp
   - Algebra/Monoid/min_v.hpp
   - Algebra/Acted_Monoid/min_v-add.hpp
   - Sequence/longest_increasing_subsequence.hpp
+  - Enumerate/distinct_subsequences.hpp
   timestamp: '2026-12-17 01:10:42+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_library_checker/other/longest_increasing_subsequence.test.cpp
-  - test/1_library_checker/data_structure/range_add_range_min_zkw2.test.cpp
-  - test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
+  - test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp
   - test/1_library_checker/data_structure/static_rmq_zkw.test.cpp
   - test/1_library_checker/data_structure/static_rmq.test.cpp
+  - test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
+  - test/1_library_checker/data_structure/range_add_range_min_zkw2.test.cpp
 documentation_of: Algebra/infinity.hpp
 layout: document
 redirect_from:

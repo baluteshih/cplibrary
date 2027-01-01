@@ -239,8 +239,8 @@ data:
   isVerificationFile: false
   path: Geometry/centers.hpp
   requiredBy:
-  - Geometry/minimum_enclosing_circle.hpp
   - Geometry/DelaunayTriangulation.hpp
+  - Geometry/minimum_enclosing_circle.hpp
   timestamp: '2026-11-08 14:42:51+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

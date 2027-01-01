@@ -59,8 +59,8 @@ data:
   timestamp: '2026-06-18 21:28:00+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/convolution/gcd_convolution.test.cpp
   - test/1_library_checker/convolution/lcm_convolution.test.cpp
+  - test/1_library_checker/convolution/gcd_convolution.test.cpp
 documentation_of: Numeric/prime_work.hpp
 layout: document
 redirect_from:

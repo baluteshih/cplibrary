@@ -434,12 +434,12 @@ data:
   verifiedWith:
   - test/2_aoj/convex_cut.test.cpp
   - test/0_custom/outerTangentBetweenConvex.test.cpp
-  - test/0_custom/convex-queries/convex-queries.test.cpp
-  - test/0_custom/convex-line-intersection/convex-line-intersection.test.cpp
   - test/0_custom/convex-minkowski/convex-minkowski.test.cpp
+  - test/0_custom/convex-queries/convex-queries.test.cpp
   - test/0_custom/convex-hulls/convex-hulls.test.cpp
-  - test/1_library_checker/geometry/furthest_pair.test.cpp
+  - test/0_custom/convex-line-intersection/convex-line-intersection.test.cpp
   - test/1_library_checker/geometry/static_convex_hull.test.cpp
+  - test/1_library_checker/geometry/furthest_pair.test.cpp
 documentation_of: Geometry/convex.hpp
 layout: document
 redirect_from:

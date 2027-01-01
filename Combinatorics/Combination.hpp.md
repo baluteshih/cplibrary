@@ -11,6 +11,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: Combinatorics/bernoulli_number.hpp
     title: Combinatorics/bernoulli_number.hpp
+  - icon: ':warning:'
+    path: Combinatorics/permutation_rank.hpp
+    title: Combinatorics/permutation_rank.hpp
   - icon: ':heavy_check_mark:'
     path: Combinatorics/stirling_first_kind.hpp
     title: Combinatorics/stirling_first_kind.hpp
@@ -175,26 +178,27 @@ data:
   isVerificationFile: false
   path: Combinatorics/Combination.hpp
   requiredBy:
-  - Combinatorics/stirling_second_kind.hpp
-  - Combinatorics/stirling_second_kind_row.hpp
-  - Combinatorics/stirling_first_kind.hpp
-  - Combinatorics/stirling_first_kind_row.hpp
-  - Combinatorics/bernoulli_number.hpp
-  - Combinatorics/bell_number.hpp
-  - Polynomial/lagrange_interpolate_iota.hpp
   - Polynomial/shift.hpp
+  - Polynomial/lagrange_interpolate_iota.hpp
+  - Combinatorics/stirling_first_kind_row.hpp
+  - Combinatorics/permutation_rank.hpp
+  - Combinatorics/stirling_first_kind.hpp
+  - Combinatorics/bernoulli_number.hpp
+  - Combinatorics/stirling_second_kind.hpp
+  - Combinatorics/bell_number.hpp
+  - Combinatorics/stirling_second_kind_row.hpp
   timestamp: '2026-12-17 00:37:36+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp
-  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k.test.cpp
-  - test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp
-  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind.test.cpp
-  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
-  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
   - test/1_library_checker/number_theory/bernoulli_number.test.cpp
-  - test/1_library_checker/polynomial/shift_of_sampling_points_of_polynomial.test.cpp
   - test/1_library_checker/polynomial/polynomial_taylor_shift.test.cpp
+  - test/1_library_checker/polynomial/shift_of_sampling_points_of_polynomial.test.cpp
+  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k.test.cpp
+  - test/1_library_checker/enumerative_combinatorics/binomial_coefficient_prime_mod.test.cpp
+  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_first_kind.test.cpp
+  - test/1_library_checker/enumerative_combinatorics/bell_number.test.cpp
+  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
+  - test/1_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k.test.cpp
 documentation_of: Combinatorics/Combination.hpp
 layout: document
 redirect_from:

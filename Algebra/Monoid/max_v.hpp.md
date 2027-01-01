@@ -58,8 +58,8 @@ data:
   isVerificationFile: false
   path: Algebra/Monoid/max_v.hpp
   requiredBy:
-  - Enumerate/distinct_subsequences.hpp
   - Sequence/longest_increasing_subsequence.hpp
+  - Enumerate/distinct_subsequences.hpp
   timestamp: '2026-12-17 01:10:42+08:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

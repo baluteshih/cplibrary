@@ -106,6 +106,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: Combinatorics/partition_number.hpp
       title: Combinatorics/partition_number.hpp
+    - icon: ':warning:'
+      path: Combinatorics/permutation_rank.hpp
+      title: Combinatorics/permutation_rank.hpp
     - icon: ':heavy_check_mark:'
       path: Combinatorics/stirling_first_kind.hpp
       title: Combinatorics/stirling_first_kind.hpp
@@ -218,6 +221,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: DataStructure/Splay.hpp
       title: Splay
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/SqrtDecomposition.hpp
+      title: Square Root Decomposition
     - icon: ':heavy_check_mark:'
       path: DataStructure/StackPoolAllocator.hpp
       title: Stack Pool Allocator
@@ -864,6 +870,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/data_structure/range_add_range_min.test.cpp
       title: test/1_library_checker/data_structure/range_add_range_min.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp
+      title: test/1_library_checker/data_structure/range_add_range_min_sqrt.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
       title: test/1_library_checker/data_structure/range_add_range_min_zkw.test.cpp
