@@ -303,7 +303,7 @@ ReportAndRun<long long> g(4);
 g.add_edge(0, 1, 3);
 g.add_edge(1, 2, 0);
 g.add_edge(0, 3, 5);
-g.solve(3);                  // nearest[0] = {{0, 0}, {1, 3}, {2, 3}}
+g.solve(3);                  // nearest[0] = { {0, 0}, {1, 3}, {2, 3} }
 auto p = g.path(0, 2);       // {0, 1, 2}
 auto e = g.path(0, 2, false); // {0, 1}, original edge IDs
 g.solve();                   // dis[0][3] = 5, parent_edge[0][3] = 2
