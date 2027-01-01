@@ -14,7 +14,8 @@ template<
     typename Tag = void, 
     bool Rev = false,
     template<typename> class Allocator = DefaultAllocator,
-    bool persistent = false
+    bool persistent = false,
+    bool managed = false
 >
 class Treap;
 ```
@@ -34,7 +35,27 @@ class Treap;
 * `Rev`: If `true`, supports range reversals (`range_reverse`).
     * If `Value` has a `reverse()` member function, it is called for the node value and composed value during propagation.
 * `Allocator`: The allocator used for node management.
-* `persistent`: If `true`, operations create new nodes to maintain previous versions. Iterators and parent-pointer-based methods are disabled.
+* `persistent` enables path copying for previous versions. Randomized merges require `Value::size()` to count the nodes in a subtree. Iterator movement and parent-pointer-based methods are disabled.
+* `managed` enables automatic ownership and deallocation of tree nodes. It defaults to `false` for compatibility.
+
+## Ownership
+
+With `managed = false`, copying a tree copies its root pointer. Destruction leaves the nodes allocated. In nonpersistent mode, avoid using a second handle after mutating or freeing the same nodes through the first one.
+
+With `managed = true`, each copy can be updated independently.
+
+* Nonpersistent trees deep-copy all $N$ nodes in $O(N)$ time.
+* Persistent trees share a root in $O(1)$ time. A write copies shared nodes along the modified path and reuses nodes with a single owner. Use tree operations for updates, since directly writing through a node pointer bypasses copy-on-write.
+* Moving transfers the root in $O(1)$ time. Merges consume their inputs. A tree calls `Allocator::deallocate` for each node whose last reference disappears. Add $O(k)$ time for reclaiming $k$ nodes, including when a split result is discarded or an existing tree is overwritten.
+
+```cpp
+using Tree = Treap<int, size_v, void, false, DefaultAllocator, true, true>;
+Tree a;
+a.push_back(5, 1);
+auto b = a;
+b.push_back(8, 1);
+assert(a.size() == 1 && b.size() == 2);
+```
 
 ---
 
@@ -52,6 +73,7 @@ struct node {
     Tag lazy;       // Present only if Tag is not void
     int rev;        // Present only if Rev is true
     unsigned pri;   // Present only if persistent is false
+    unsigned extra; // Present only if managed and persistent are true
 };
 ```
 
@@ -64,6 +86,7 @@ struct node {
 * `rev`: A flag indicating if the subtree needs to be reversed.
 * `pri`: A random priority used to maintain the Treap's balanced heap property.
     * To change the seed of the random engine, define the variable `RNGSEED` before including header.
+* `extra` counts references to the node beyond its first owner.
 
 ### `operator<<`
 
@@ -355,7 +378,7 @@ void destruct();
 * $O(N)$ time
 
 Functionalities:
-* Recursively deallocates all nodes in the Treap. Essential for manual memory management when not using a pool allocator.
+* Available for nonpersistent trees. Recursively deallocates the nodes and clears the root. With `managed = true`, the destructor does this automatically.
 
 ---
 
@@ -449,7 +472,7 @@ Functionalities:
 ### product
 
 ```cpp
-Value product();
+Value product() const;
 ```
 
 * $O(1)$ time
@@ -462,7 +485,7 @@ Functionalities:
 ```cpp
 Value prefix_product_key_lt(const K &k, ...);
 Value prefix_product_key_leq(const K &k, ...);
-Value prefix_product_cond(const auto &condition);
+Value prefix_product_cond(const auto &condition) const;
 ```
 
 * $O(\log N)$ time

@@ -13,7 +13,8 @@ template<typename Key = void,
          typename Tag = void, 
          bool Rev = false,
          template<typename> class Allocator = DefaultAllocator,
-         bool persistent = false
+         bool persistent = false,
+         bool managed = false
 >
 class Treap {
     static constexpr bool hasKey = !std::is_void_v<Key>;
@@ -48,6 +49,7 @@ class Treap {
         [[no_unique_address]] std::conditional_t<hasTag, Tag, Empty> lazy = get_default<hasTag, Tag>();
         [[no_unique_address]] std::conditional_t<Rev, int, Empty> rev = get_default<Rev, int>();
         [[no_unique_address]] std::conditional_t<usePri, unsigned, Empty> pri = get_pri<usePri>();
+        [[no_unique_address]] std::conditional_t<managed && persistent, unsigned, Empty> extra{};
         void up() {
             if constexpr (hasValue) {
                 val = org;
@@ -88,12 +90,12 @@ class Treap {
             }
             if (!need_rev && !need_tag) return;
             if (l) {
-                if constexpr (persistent) l = NodeAlloc::allocate(*l);
+                if constexpr (persistent) l = writable(l);
                 if constexpr (hasTag) if (need_tag) l->give_tag(lazy);
                 if constexpr (Rev) if (need_rev) l->reverse();
             }
             if (r) {
-                if constexpr (persistent) r = NodeAlloc::allocate(*r);
+                if constexpr (persistent) r = writable(r);
                 if constexpr (hasTag) if (need_tag) r->give_tag(lazy);
                 if constexpr (Rev) if (need_rev) r->reverse();
             }
@@ -128,9 +130,35 @@ class Treap {
     };
     using NodeAlloc = Allocator<node>;
     node *root = nullptr;
+    static node *copy_tree(node *p, node *parent = nullptr) requires (managed) {
+        if (!p) return nullptr;
+        if constexpr (persistent) {
+            ++p->extra;
+            return p;
+        }
+        else {
+            node *q = NodeAlloc::allocate(*p);
+            q->l = copy_tree(p->l, q);
+            q->r = copy_tree(p->r, q);
+            q->f = parent;
+            return q;
+        }
+    }
+    static node *writable(node *p) requires (persistent) {
+        if constexpr (!managed) return NodeAlloc::allocate(*p);
+        else {
+            if (!p->extra) return p;
+            node *q = NodeAlloc::allocate(*p);
+            --p->extra;
+            q->extra = 0;
+            q->l = copy_tree(p->l);
+            q->r = copy_tree(p->r);
+            return q;
+        }
+    }
     static void split(node *source, node *&left, node *&right, const auto &condition) {
         if (!source) return left = right = nullptr, void();
-        if constexpr (persistent) source = NodeAlloc::allocate(*source); 
+        if constexpr (persistent) source = writable(source);
         if constexpr (hasTag || Rev) source->down();
         if (condition(source)) {
             left = source;
@@ -145,7 +173,7 @@ class Treap {
     }
     static void split_value(node *source, node *&left, node *&right, const auto &left_product, const auto &condition) requires (hasValue) {
         if (!source) return left = right = nullptr, void();
-        if constexpr (persistent) source = NodeAlloc::allocate(*source); 
+        if constexpr (persistent) source = writable(source);
         if constexpr (hasTag || Rev) source->down();
         Value current = left_product + get_val(source->l) + source->org;
         if (condition(current)) {
@@ -182,13 +210,13 @@ class Treap {
         else
             useleft = rng() % (get_size(left) + get_size(right)) < get_size(left);
         if (useleft) {
-            if constexpr (persistent) left = NodeAlloc::allocate(*left); 
+            if constexpr (persistent) left = writable(left);
             if constexpr (hasTag || Rev) left->down();
             left->r = merge(left->r, right);
             left->up();
             return left;
         }
-        if constexpr (persistent) right = NodeAlloc::allocate(*right);
+        if constexpr (persistent) right = writable(right);
         if constexpr (hasTag || Rev) right->down();
         right->l = merge(left, right->l);
         right->up();
@@ -215,8 +243,15 @@ class Treap {
     static size_t get_size(node *a) requires (hasSize) { 
         return a ? a->val.size() : 0;
     }
-    static void free(node *&ptr) requires (!persistent) {
+    static void free(node *&ptr) requires (!persistent || managed) {
         if (ptr == nullptr) return;
+        if constexpr (persistent) {
+            if (ptr->extra) {
+                --ptr->extra;
+                ptr = nullptr;
+                return;
+            }
+        }
         free(ptr->l);
         free(ptr->r);
         NodeAlloc::deallocate(ptr);
@@ -306,6 +341,16 @@ class Treap {
     }
 public:
     Treap() = default;
+    Treap(const Treap&) requires (!managed) = default;
+    Treap& operator=(const Treap&) requires (!managed) = default;
+    ~Treap() requires (!managed) = default;
+    Treap(const Treap &rhs) requires (managed) : root(copy_tree(rhs.root)) {}
+    Treap(Treap &&rhs) noexcept requires (managed) : root(std::exchange(rhs.root, nullptr)) {}
+    Treap& operator=(Treap rhs) requires (managed) {
+        swap(rhs);
+        return *this;
+    }
+    ~Treap() requires (managed) { free(root); }
     Treap(node *root_) : root(root_) {}
     Treap(const auto &v) requires (!hasKey || !hasValue) : root(NodeAlloc::allocate(v)) {}
     Treap(const auto &k, const auto &v) requires (hasKey && hasValue) : root(NodeAlloc::allocate(k, v)) {}
@@ -314,13 +359,13 @@ public:
     }
     void reverse() requires (Rev) {
         if (root) {
-            if constexpr (persistent) root = NodeAlloc::allocate(*root);
+            if constexpr (persistent) root = writable(root);
             root->reverse();
         }
     }
     void transform(const auto &tag) requires (hasTag) {
         if (root) {
-            if constexpr (persistent) root = NodeAlloc::allocate(*root);
+            if constexpr (persistent) root = writable(root);
             root->give_tag(tag);
         }
     }
@@ -337,8 +382,8 @@ public:
     static Treap merge(auto&& left, auto&& right) 
         requires (std::same_as<std::decay_t<decltype(left)>, Treap> &&
                   std::same_as<std::decay_t<decltype(right)>, Treap>) {
-        Treap res(left.merge(right));
-        left.root = nullptr;
+        Treap res(merge(left.root, right.root));
+        left.root = right.root = nullptr;
         return res;
     }
     void swap(Treap &rhs) {
@@ -477,7 +522,7 @@ public:
     Key get_key() requires (hasKey) {
         return get_key(root);
     }
-    Value product() requires (hasValue) {
+    Value product() const requires (hasValue) {
         return get_val(root);
     }
     template<typename K, typename Comp = std::less<Key>>
@@ -492,7 +537,7 @@ public:
             return !cmp(k, src->key);
         });
     }
-    Value prefix_product_cond(const auto &condition) requires (hasValue) {
+    Value prefix_product_cond(const auto &condition) const requires (hasValue) {
         return prefix_product_cond(root, Value(), condition);
     }
     std::array<Treap, 2> split_range(int l, int r) requires (hasSize) {
@@ -500,7 +545,7 @@ public:
         Treap left = split_size(l);
         Treap right = split_size(r - l);
         swap(right);
-        return {left, right};
+        return {std::move(left), std::move(right)};
     }
     Value range_prod(int l, int r) requires (hasValue && hasSize) {
         auto [left, right] = split_range(l, r);
